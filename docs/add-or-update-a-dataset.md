@@ -23,6 +23,7 @@ On a new branch, add one row to `config/datasets.csv`:
 | `source_file` | The file name on the page's **Data** tab. It must be a CSV |
 | `expected_rows`, `sha256` | Leave blank for now. Step 3 gives you both |
 | `expected_paid_total` | Leave blank for now. Step 4 says how to work it out |
+| `region_detail` | `all` to commit every region's results, or `top10` for only the ten largest. Use `top10` if a region can hold a single claim |
 | `required_columns` | The source columns you map in step 2, spelled as in the header and separated by a vertical bar |
 
 ### 2. Map the columns
