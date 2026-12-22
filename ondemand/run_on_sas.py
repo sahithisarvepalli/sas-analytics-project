@@ -3,7 +3,7 @@
 Run it on your own computer with ``make sas-run``; docs/setup-sas-ondemand.md has the one-time
 setup. The login stays in your home folder and is only used to sign in to SAS.
 
-1. Check that the branch is not ``main``, has no uncommitted changes and is not behind GitHub.
+1. Check that the branch is not ``main``, has no uncommitted code and is not behind GitHub.
 2. Copy the SAS code and config to ``~/sas-analytics-run`` in SAS OnDemand. The Kaggle files
    under ``data/`` there are kept, so they are downloaded once.
 3. Run the SAS tests and the pipeline through ``ondemand/save_logs.sas``.
@@ -31,6 +31,7 @@ from sascfg_oda import REGIONS, find_region  # noqa: E402
 
 RUN_FOLDER = "sas-analytics-run"
 SOURCES = ("config/*.csv", "src/*.sas", "tests/*.sas", "ondemand/save_logs.sas")
+CODE_FOLDERS = ("config", "src", "tests", "ondemand")
 AUTHINFO = "_authinfo" if os.name == "nt" else ".authinfo"
 
 
@@ -50,8 +51,9 @@ def check_branch(root: Path) -> str:
     branch = git(root, "branch", "--show-current")
     if branch in ("", "main"):
         raise RunError("Switch to the pull request branch first; this never pushes to main.")
-    if git(root, "status", "--porcelain", "--", ".", ":(exclude)results"):
-        raise RunError("Commit your changes first, so the logs belong to a commit.")
+    changed = git(root, "status", "--porcelain", "--untracked-files=all", "--", *CODE_FOLDERS)
+    if changed:
+        raise RunError(f"Commit these files first, so the logs belong to a commit:\n{changed}")
     ref = f"refs/heads/{branch}"  # a full ref can never be read as a git option
     if git(root, "ls-remote", "origin", ref):
         git(root, "fetch", "--quiet", "origin", ref)

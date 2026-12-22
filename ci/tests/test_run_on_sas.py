@@ -166,11 +166,11 @@ def test_main_branch_is_refused(clone: Path) -> None:
         run.check_branch(clone)
 
 
-def test_uncommitted_code_is_refused_but_old_logs_are_not(clone: Path) -> None:
+def test_uncommitted_code_is_refused_but_other_files_are_not(clone: Path) -> None:
     write(clone, "results/logs/tests/test_a.log", "from a failed run\n")
     assert run.check_branch(clone) == "feat/x"
     write(clone, "src/macros/a.sas", "changed\n")
-    with pytest.raises(run.RunError, match="Commit your changes"):
+    with pytest.raises(run.RunError, match="Commit these files first.*\n.*src/macros/a.sas"):
         run.check_branch(clone)
 
 
@@ -198,6 +198,7 @@ def test_login_others_can_read_is_refused(tmp_path: Path) -> None:
 
 
 def test_folders_with_data_are_never_emptied() -> None:
+    write(clone, ".devcontainer/devcontainer-lock.json", "{}\n")
     code = run.prepare_folders_code("/home/x/run", ["config/a.csv", "src/macros/a.sas"])
     emptied = re.findall(r"filename\('_dir', '([^']+)'\)", code)
     assert emptied == ["/home/x/run/config", "/home/x/run/src/macros"]
