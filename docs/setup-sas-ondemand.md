@@ -49,7 +49,8 @@ Run `make sas-run` when the SAS code or `config/` changed. Docs and CI changes n
 2. Open and submit `sas-analytics-project/ondemand/check_setup.sas`. It ends with
    `NOTE: [check_setup] DONE`.
 3. Submit `ondemand/save_logs.sas`. It runs the SAS tests and the pipeline, and says how many
-   `ERROR` and `WARNING` lines each log has. There should be none.
+   `ERROR` and `WARNING` lines each log has. There should be none, except one `ERROR` that
+   `test_fetch_macros` causes on purpose.
 4. Submit `ondemand/zip_results.sas`, then download `sas-analytics-results.zip` from
    **Files (Home)**.
 5. In your clone, on the branch you ran:

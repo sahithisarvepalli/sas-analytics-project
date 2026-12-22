@@ -44,6 +44,7 @@ Usage:   Every pipeline program includes this file first. To change a setting
    is not read again when its file changes. After a pull in the same SAS
    Studio session the old version would run, so include the files instead. */
 %include "&PROJECT_ROOT./src/macros/pipeline_fail.sas";
+%include "&PROJECT_ROOT./src/macros/fail_on_sas_error.sas";
 %include "&PROJECT_ROOT./src/macros/make_folders.sas";
 %include "&PROJECT_ROOT./src/macros/read_kaggle_login.sas";
 %include "&PROJECT_ROOT./src/macros/download_file.sas";

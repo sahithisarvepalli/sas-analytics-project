@@ -10,10 +10,16 @@ Usage:   Submit ondemand/save_logs.sas, which runs this file and saves its log.
 */
 %include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
 
+/* REMEMBER: a macro cannot be defined again while it runs. Each program below
+   includes pipeline_config.sas, so RUN_STEP must stay out of src/macros/. */
 %macro run_step(program);
   %if &PIPELINE_STATUS. = OK %then %do;
     %put NOTE: [run_pipeline] Starting &program..;
+    %let syscc = 0;
     %include "&PROJECT_ROOT./src/pipeline/&program..sas";
+    /* Ends a statement the program left open, or it would swallow the check. */
+    ;
+    %fail_on_sas_error(source=&program.)
   %end;
   %else %put NOTE: [run_pipeline] Skipped &program.: an earlier step failed.;
 %mend run_step;

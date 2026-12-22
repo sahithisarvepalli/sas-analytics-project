@@ -51,7 +51,7 @@ ever asks for one, see
 Signing in to SAS OnDemand (region apse1-2)...
 Copying <n> files to ~/sas-analytics-run...
 Running the SAS tests and the pipeline. This can take a few minutes...
-NOTE: [save_logs] tests/test_fetch_macros: 0 ERROR and 0 WARNING line(s).
+NOTE: [save_logs] tests/test_fetch_macros: 1 ERROR and 0 WARNING line(s).
 NOTE: [save_logs] tests/test_staging: 0 ERROR and 0 WARNING line(s).
 NOTE: [save_logs] tests/test_kpi_tables: 0 ERROR and 0 WARNING line(s).
 NOTE: [save_logs] tests/test_star_schema: 0 ERROR and 0 WARNING line(s).
@@ -60,7 +60,8 @@ NOTE: [save_logs] src/pipeline/run_pipeline: 0 ERROR and 0 WARNING line(s).
 Pushed the logs and results to feat/my-change. CI checks them on the pull request.
 ```
 
-Any `ERROR` or `WARNING` stops the run before it commits.
+The one `ERROR` is on purpose: that test checks that an error stops the pipeline. Any other `ERROR`
+or `WARNING` stops the run before it commits.
 
 ## Next
 

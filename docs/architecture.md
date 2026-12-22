@@ -16,7 +16,7 @@ logs and results, checks them and pushes them. The SAS login stays on your compu
 | Step | Program | What it does |
 | --- | --- | --- |
 | Settings | `src/pipeline/pipeline_config.sas` | Paths, run date, options; includes the macros |
-| Run | `src/pipeline/run_pipeline.sas` | Runs the steps in order; skips the rest after a failure |
+| Run | `src/pipeline/run_pipeline.sas` | Runs the steps in order; skips the rest after a failed check or any SAS error |
 | 1 | `src/pipeline/fetch_kaggle_data.sas` | Downloads, unzips and checks each file in `config/datasets.csv` |
 | 2 | `src/pipeline/ingest_source_files.sas` | Reads each CSV into the common columns through `config/column_map.csv` |
 | 3 | `src/pipeline/load_staging.sas` | Builds the shared claim, member and provider tables in `data/processed/staging/` |
@@ -33,7 +33,8 @@ logs and results, checks them and pushes them. The SAS login stays on your compu
    `kaggle.json` from the SAS OnDemand home folder.
 3. Kaggle answers with a redirect to a storage server. The program follows it by hand and sends
    the login to Kaggle only.
-4. The file must be a zip, hold the named CSV, and match the row count and SHA-256 in `config/datasets.csv`. The row count and SHA-256 go to the log.
+4. The file must be a zip, hold the named CSV, and match the row count and SHA-256 in
+   `config/datasets.csv`. The row count and SHA-256 go to the log.
 
 `dataset_version` is blank, so Kaggle sends its latest version. The SHA-256 is what pins the data:
 a new version fails the run until someone checks it and updates `config/datasets.csv`.
@@ -129,4 +130,6 @@ has one page with up to six reports, and an Excel workbook with one sheet per re
 - Anything under `data/`: the Kaggle files and the SAS datasets built from them.
 - Region tables of a client whose `region_detail` is not `all` in `config/datasets.csv`. The regions
   of `client_b` are hospitals, and a hospital with one claim would show that claim's amount.
+- A group of fewer than 11 claims. `hide_small_groups.sas` leaves it out, with the next smallest group
+  when the total would give the hidden one away. CI checks the files again.
 - Any login. CI fails on a committed `kaggle.json`, or on a token in any file or log.
