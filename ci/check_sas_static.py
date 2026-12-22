@@ -8,15 +8,15 @@ from pathlib import Path
 
 REQUIRED_HEADERS = ("Purpose:", "Inputs:", "Outputs:", "Usage:")
 ABSOLUTE_LIBNAME_PATTERN = re.compile(
-    r"^\s*libname\s+\w+\s+['\"](/|[A-Za-z]:\\)", re.IGNORECASE | re.MULTILINE
+    r"^\s*libname\s+\w+\s+['\"](/|[a-z]:\\)", re.IGNORECASE | re.MULTILINE
 )
 # Hardcoded roots: an absolute path in a %LET value or a quoted %INCLUDE path,
 # plus dev container and SAS OnDemand home paths anywhere.
 HARDCODED_PATH_PATTERNS = {
     "absolute path in %let": re.compile(
-        r"^\s*%let\s+\w+\s*=\s*(/|[A-Za-z]:\\)", re.IGNORECASE | re.MULTILINE
+        r"^\s*%let\s+\w+\s*=\s*(/|[a-z]:\\)", re.IGNORECASE | re.MULTILINE
     ),
-    "absolute path in %include": re.compile(r"%include\s+['\"](/|[A-Za-z]:\\)", re.IGNORECASE),
+    "absolute path in %include": re.compile(r"%include\s+['\"](/|[a-z]:\\)", re.IGNORECASE),
     "dev container path": re.compile(r"/workspaces/"),
     "SAS OnDemand home path": re.compile(r"/home/u\d+"),
 }

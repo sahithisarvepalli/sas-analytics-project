@@ -15,6 +15,7 @@ HEADER = "/*\nPurpose: a\nInputs: b\nOutputs: c\nUsage: d\n*/\n"
     [
         ("%let a = %sysget(PROJECT_ROOT);\n", 0),
         ("%let a = /tmp/x;\n", 1),
+        ("%let a = C:\\x;\n", 1),
         ('%include "/tmp/x.sas";\n', 1),
         ('filename a "/home/u12345678/x.csv";\n', 1),
         ('libname a "/tmp";\n', 1),

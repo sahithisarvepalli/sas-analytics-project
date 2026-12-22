@@ -246,7 +246,7 @@ def check_pipeline_data(root: Path, log: Path, lines: list[str]) -> list[str]:
                     f"{log}: {row['client_id']} was not loaded with {row['expected_rows']} rows"
                 )
     outputs = {m.group(1): m.groups()[1:] for line in lines if (m := OUTPUT_LINE.match(line))}
-    for path in sorted(p for p in (root / OUTPUT_ROOT).rglob("*.csv")):
+    for path in sorted((root / OUTPUT_ROOT).rglob("*.csv")):
         name = path.relative_to(root).as_posix()
         with path.open(newline="", encoding="utf-8") as f:
             rows = max(sum(1 for _ in csv.reader(f)) - 1, 0)
