@@ -72,6 +72,12 @@ def test_unfinished_log_fails(repo: Path) -> None:
     assert "did not reach DONE" in problems(repo)
 
 
+def test_case_that_did_not_run_fails(repo: Path) -> None:
+    write(repo, f"{PROGRAM}.sas", "%expect(case=1)\n%expect(case=2)\n")
+    save_log(repo, "NOTE: [run_pipeline] PASS 1")
+    assert "1 of 2 test cases passed" in problems(repo)
+
+
 def test_result_file_that_was_not_committed_fails(repo: Path) -> None:
     save_log(
         repo, f"NOTE: [export_results] OUTPUT results/data/a/kpis.csv rows=1 sha256={'0' * 64}"

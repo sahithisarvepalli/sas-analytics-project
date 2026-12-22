@@ -11,6 +11,7 @@ proof that they work, and CI checks that the log is there, is clean and belongs 
 | Log is for this code | A source file's SHA-256 in the log differs from the file in the repo, or the file is not in the repo |
 | Log is complete | There is no `END` line, or the pipeline did not reach `DONE` |
 | Messages | An `ERROR`, a `WARNING` or a note from the list below is not declared |
+| Test cases | A test log has fewer `PASS` lines than the program has `%expect` calls |
 | Input rows | A dataset did not load with the rows in `config/datasets.csv` |
 | Results | A file in `results/data/` differs in rows or SHA-256 from its `OUTPUT` line in the log, or a file the log lists is missing |
 | Source data | A file under `data/` is committed, a data file (CSV, Excel, SAS dataset, zip) is outside `config/` and `results/data/`, or a log shows a row of data |
