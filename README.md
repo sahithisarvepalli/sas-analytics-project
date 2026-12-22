@@ -13,11 +13,6 @@ by SAS programs. They run in SAS OnDemand for Academics.
 
 **See the results: [sahithisarvepalli.github.io/sas-analytics-project](https://sahithisarvepalli.github.io/sas-analytics-project/)**
 
-| Client (made-up name) | Kaggle dataset | Claims |
-| --- | --- | --- |
-| Acme Health Plans, `client_a` | [mirichoi0218/insurance](https://www.kaggle.com/datasets/mirichoi0218/insurance) | 1,338 |
-| MedTrust Group, `client_b` | [prasad22/healthcare-dataset](https://www.kaggle.com/datasets/prasad22/healthcare-dataset) | 55,500 |
-
 ```text
 Kaggle ──► SAS OnDemand ──► logs and results in this repo ──► GitHub Actions
            runs the SAS     committed by make sas-run          checks them, draws the site
@@ -25,8 +20,10 @@ Kaggle ──► SAS OnDemand ──► logs and results in this repo ──► 
 
 ## Step by Step
 
-**1. Kaggle: choose the data.** Nothing to do for the two datasets already set up. SAS downloads
-them in step 2. To add one, follow [Add or update a dataset](docs/add-or-update-a-dataset.md).
+**1. Kaggle: choose the data.** Two datasets are already set up:
+[insurance](https://www.kaggle.com/datasets/mirichoi0218/insurance) and
+[healthcare](https://www.kaggle.com/datasets/prasad22/healthcare-dataset). SAS downloads them in
+step 2. To add one, follow [Add or update a dataset](docs/add-or-update-a-dataset.md).
 
 **2. SAS OnDemand: run the SAS code.**
 
@@ -57,7 +54,7 @@ and are never committed.
 | Shared claim, member and provider tables | Built; SAS checks claims and paid totals |
 | KPI tables and result files | Built; every table must add up to the claims |
 | Star schema | Built; replaced only when every key check passes |
-| High-cost model | Built. AUC on members it has not seen: 0.95 for `client_a` (0.52 without smoking) and 0.50 for `client_b`, which is no better than guessing |
+| High-cost model | Built. AUC on members it has not seen: 0.95 for the insurance data and 0.50, no better than guessing, for the healthcare data |
 | Dashboard and Excel workbooks | Built; `make site` draws them, GitHub Pages shows them |
 
 ## Documentation
