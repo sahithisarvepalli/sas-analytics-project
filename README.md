@@ -11,9 +11,16 @@ A SAS version of [`insurance-analytics-project`](https://github.com/sahithisarve
 the same Kaggle data, business rules and output files, with the Python data processing replaced
 by SAS programs. They run in SAS OnDemand for Academics.
 
+**See the results: [sahithisarvepalli.github.io/sas-analytics-project](https://sahithisarvepalli.github.io/sas-analytics-project/)**
+
+| Client (made-up name) | Kaggle dataset | Claims |
+| --- | --- | --- |
+| Acme Health Plans, `client_a` | [mirichoi0218/insurance](https://www.kaggle.com/datasets/mirichoi0218/insurance) | 1,338 |
+| MedTrust Group, `client_b` | [prasad22/healthcare-dataset](https://www.kaggle.com/datasets/prasad22/healthcare-dataset) | 55,500 |
+
 ```text
 Kaggle ──► SAS OnDemand ──► logs and results in this repo ──► GitHub Actions
-           runs the SAS     committed by make sas-run          checks them (charts later)
+           runs the SAS     committed by make sas-run          checks them, draws the site
 ```
 
 ## Step by Step
@@ -50,7 +57,7 @@ and are never committed.
 | Shared claim, member and provider tables | Built; SAS checks claims and paid totals |
 | KPI tables and result files | Built; every table must add up to the claims |
 | Star schema | Built; replaced only when every key check passes |
-| High-cost model | Built; tested on members it has not seen |
+| High-cost model | Built. AUC on members it has not seen: 0.95 for `client_a` (0.52 without smoking) and 0.50 for `client_b`, which is no better than guessing |
 | Dashboard and Excel workbooks | Built; `make site` draws them, GitHub Pages shows them |
 
 ## Documentation
@@ -64,7 +71,7 @@ and are never committed.
 | [Running in SAS OnDemand](docs/setup-sas-ondemand.md) | `make sas-run`, running by hand |
 | [Troubleshooting](docs/troubleshooting.md) | `make sas-login`, `make sas-check`, regions, error messages |
 | [SAS execution options](docs/sas-execution-options.md) | What we compared and why we chose SASPy |
-| [Architecture](docs/architecture.md) | Programs, data flow, what is planned |
+| [Architecture](docs/architecture.md) | Programs, data flow, the model, the site |
 | [Star schema](docs/star-schema.md) | What it is, our tables, an example query |
 | [Python to SAS mapping](docs/python-to-sas-mapping.md) | Which program replaces which Python part |
 | [Quality checks](docs/quality-checks.md) | What CI fails on |

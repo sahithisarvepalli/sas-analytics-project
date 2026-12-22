@@ -1,11 +1,11 @@
 # Architecture
 
 SAS does all the data work in SAS OnDemand for Academics. GitHub holds the code, the logs and
-the results; GitHub Actions has no SAS, so it only checks them and, later, draws them.
+the results; GitHub Actions has no SAS, so it only checks and draws them.
 
 ```text
 Kaggle ──► SAS OnDemand: run_pipeline.sas ──► your clone ──► GitHub Actions
-           data/ stays here                   results/       checks (charts later)
+           data/ stays here                   results/       checks, draws the site
 ```
 
 `make sas-run` drives this from your computer: it sends the code to SAS OnDemand, brings back the
@@ -82,6 +82,14 @@ network and smoking.
 Read the scores together. Calling nobody high-cost is already 90% accurate, so look at sensitivity,
 the share of high-cost members found, and AUC, where 0.5 is guessing and 1 is perfect. Predictions
 for single members are never saved.
+
+| Client | AUC | Sensitivity | What it means |
+| --- | --- | --- | --- |
+| `client_a` | 0.95 | 93% | Useful. Without smoking the AUC was 0.52 |
+| `client_b` | 0.50 | 50% | No better than guessing: only age is left to predict from |
+
+Neither file has a member ID, so each row counts as one member with one claim. The model therefore
+finds costly rows, not people whose costs add up over several claims.
 
 ## The Star Schema
 
