@@ -15,16 +15,7 @@ Usage:   %summarize_claims(claims=staging.claim, members=staging.member,
   %local i tables n_clients n_matched;
   %let KPI_PROBLEM =;
 
-  /* REMEMBER: 18<-30 means above 18, up to 30. An age of 0 is outside the
-     first band, so it gets a blank band. */
-  proc format;
-    value age_band 0<-18 = '0-18'
-                   18<-30 = '19-30'
-                   30<-45 = '31-45'
-                   45<-60 = '46-60'
-                   60<-200 = '60+'
-                   other = ' ';
-  run;
+  %make_age_band_format()
 
   proc sql;
     create table work._claims as
