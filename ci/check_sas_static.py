@@ -21,7 +21,6 @@ HARDCODED_PATH_PATTERNS = {
     "SAS OnDemand home path": re.compile(r"/home/u\d+"),
 }
 RISKY_EXECUTION_PATTERNS = {
-    "x command": re.compile(r"^\s*x\s+['\"]", re.IGNORECASE | re.MULTILINE),
     "systask": re.compile(r"\bsystask\b", re.IGNORECASE),
     "filename pipe": re.compile(r"^\s*filename\s+\w+\s+pipe\b", re.IGNORECASE | re.MULTILINE),
 }

@@ -13,6 +13,7 @@ log is missing, or when a saved log:
 - was made from other code: ``save_logs.sas`` prints the SHA-256 of each source file, and
   each one must match the file in the repo now;
 - stops before its ``END`` line;
+- for a test, has fewer ``PASS`` lines than the program has ``%expect`` calls;
 - for the pipeline, does not show every dataset in ``config/datasets.csv`` with the expected
   rows, or does not record a committed file in ``results/data/`` with its rows and SHA-256;
 - still contains a SAS OnDemand user ID (``--fix`` replaces it; the pre-commit hook does
@@ -82,6 +83,7 @@ REVIEW_NOTES = re.compile(
 )
 # SAS prints the whole row after a data error.
 ROW_OF_DATA = re.compile(r"\b_ERROR_=\d+ _N_=\d+")
+EXPECT_CALL = re.compile(r"^%expect\(", re.MULTILINE)
 SOURCE_LINE = re.compile(r"^NOTE: \[save_log\] SOURCE (\S+) sha256=([0-9a-f]{64})\b")
 OUTPUT_LINE = re.compile(r"^NOTE: \[\w+\] OUTPUT (\S+) rows=(\d+) sha256=([0-9a-f]{64})\b")
 # SAS Studio writes the user ID in home paths and in "Owner Name=" file notes.
@@ -239,6 +241,10 @@ def check_run(root: Path, log: Path, program: Path, lines: list[str]) -> list[st
             problems.append(f"{log}: ran with {name}, which is not in the repo")
     if f"NOTE: [save_log] END {program.with_suffix('').as_posix()}" not in lines:
         problems.append(f"{log}: no END line, so the run was cut off")
+    cases = len(EXPECT_CALL.findall((root / program).read_text(encoding="utf-8")))
+    passed = sum(line.startswith(f"NOTE: [{program.stem}] PASS ") for line in lines)
+    if passed < cases:
+        problems.append(f"{log}: {passed} of {cases} test cases passed")
     return problems
 
 
