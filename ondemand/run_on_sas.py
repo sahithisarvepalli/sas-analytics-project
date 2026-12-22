@@ -52,8 +52,9 @@ def check_branch(root: Path) -> str:
         raise RunError("Switch to the pull request branch first; this never pushes to main.")
     if git(root, "status", "--porcelain", "--", ".", ":(exclude)results"):
         raise RunError("Commit your changes first, so the logs belong to a commit.")
-    if git(root, "ls-remote", "--heads", "origin", branch):
-        git(root, "fetch", "--quiet", "origin", branch)
+    ref = f"refs/heads/{branch}"  # a full ref can never be read as a git option
+    if git(root, "ls-remote", "origin", ref):
+        git(root, "fetch", "--quiet", "origin", ref)
         if git(root, "rev-list", "HEAD..FETCH_HEAD"):
             raise RunError(f"GitHub has newer commits. Run: git pull origin {branch}")
     return branch
