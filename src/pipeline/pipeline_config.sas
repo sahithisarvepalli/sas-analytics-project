@@ -1,7 +1,8 @@
 /*
 Purpose: The one settings file. Sets PROJECT_ROOT, the run date, folders and
          options, and loads the shared macros.
-Inputs:  PROJECT_ROOT environment variable (set by ondemand/save_logs.sas).
+Inputs:  PROJECT_ROOT environment variable (set by ondemand/save_logs.sas and
+         ondemand/check_setup.sas).
 Outputs: Global macro variables PROJECT_ROOT, RUN_DATE, FORCE_DOWNLOAD,
          PIPELINE_DEBUG, KAGGLE_LOGIN_FILE, RAW_DIR and PIPELINE_STATUS.
 Usage:   Every pipeline program includes this file first. To change a setting
@@ -15,7 +16,7 @@ Usage:   Every pipeline program includes this file first. To change a setting
   /* SYSEXIST first: %SYSGET on an unset variable writes a WARNING. */
   %if %sysfunc(sysexist(PROJECT_ROOT)) %then %let PROJECT_ROOT = %sysget(PROJECT_ROOT);
   %if %length(&PROJECT_ROOT.) = 0 %then %do;
-    %put %str(E)RROR: [pipeline_config] PROJECT_ROOT is not set. Run the pipeline with make sas-run.;
+    %put %str(E)RROR: [pipeline_config] PROJECT_ROOT is not set. Submit ondemand/check_setup.sas first.;
     %abort cancel;
   %end;
 %mend set_project_root;

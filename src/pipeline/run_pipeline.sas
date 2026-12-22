@@ -4,7 +4,7 @@ Purpose: Run the pipeline end to end. The run order lives here, so program
 Inputs:  config/datasets.csv and the Kaggle datasets it names.
 Outputs: data/raw/<client>/ (git-ignored). Ends with NOTE: [run_pipeline] DONE
          or an ERROR line; after a failed step the later steps are skipped.
-Usage:   make sas-run, which runs this file and saves its log.
+Usage:   Submit ondemand/save_logs.sas, which runs this file and saves its log.
 */
 %include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
 

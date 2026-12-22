@@ -11,7 +11,7 @@ has no SAS and only checks what comes back.
 | `src/pipeline/` | Pipeline programs | Named by intent; run order lives only in `run_pipeline.sas` |
 | `src/macros/` | One macro per file | File name equals macro name; include it in `pipeline_config.sas` |
 | `tests/` | SAS tests `test_<what>.sas` | PASS NOTE or FAIL ERROR line per case; no network, no Kaggle data |
-| `ondemand/` | What `make sas-login`, `sas-check` and `sas-run` run | `save_logs.sas` lists what runs; add each new test there |
+| `ondemand/` | What `make sas-login`, `sas-check` and `sas-run` run, and the SAS Studio programs for running by hand | `save_logs.sas` lists what runs; add each new test there |
 | `.devcontainer/` | VS Code dev container | Installs what the `make` targets need, nothing else |
 | `results/logs/` | Saved SAS OnDemand logs | `results/logs/<program path>.log` |
 | `data/` | Source files and SAS datasets | Git-ignored; CI fails if anything in it is committed |

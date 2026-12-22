@@ -2,14 +2,22 @@
 Purpose: Run SAS programs from this repo in SAS OnDemand and save each log
          under results/logs/ at the same path as its program, for the CI
          log check (ci/check_sas_logs.py).
-Inputs:  REPO_DIR (folder with the uploaded code) and RUN_COMMIT (its commit),
-         both set by run_on_sas.py.
+Inputs:  The repo in your SAS OnDemand home folder as
+         sas-analytics-project (put there by get_repo.sas). Change REPO_DIR
+         below if it is elsewhere.
 Outputs: results/logs/<path of program>.log for each program that was run,
          for example results/logs/src/pipeline/run_pipeline.log, and one NOTE
-         per program in the session log with its ERROR and WARNING counts.
-Usage:   "make sas-run" on your computer uploads the code, submits this file
-         and brings the logs back (docs/setup-sas-ondemand.md).
+         per program in the LOG tab with its ERROR and WARNING counts.
+Usage:   "make sas-run" on your computer runs this file for you. To run it by
+         hand, open it in SAS Studio and submit it. As written it runs the
+         SAS tests and then the pipeline. To run fewer, delete lines at the
+         bottom. Then submit zip_results.sas, download the zip and unzip it at
+         the top of your clone (steps: docs/setup-sas-ondemand.md).
 */
+/* run_on_sas.py sets REPO_DIR and RUN_COMMIT before it includes this file. */
+%if not %symexist(REPO_DIR) %then %do;
+  %let REPO_DIR = %sysget(HOME)/sas-analytics-project;
+%end;
 /* pipeline_config.sas and the tests find the repo through PROJECT_ROOT. */
 options set=PROJECT_ROOT="&REPO_DIR.";
 
@@ -30,7 +38,24 @@ options set=PROJECT_ROOT="&REPO_DIR.";
    REMEMBER: a commit ID alone does not prove what ran, because a file edited
    in SAS Studio keeps the same commit. A hash of the file does. */
 %macro save_logs_run_info(program);
-  %put NOTE: [save_log] START &program. commit=&RUN_COMMIT. sas=&sysvlong.;
+  data _null_;
+    length file line $ 400 commit $ 40;
+    commit = 'unknown';
+    if symexist('RUN_COMMIT') then commit = symget('RUN_COMMIT');
+    file = "&REPO_DIR./.git/HEAD";
+    if commit = 'unknown' and fileexist(file) then do;
+      /* FILEVAR= opens the file named in FILE, and the next one when it changes. */
+      infile git filevar=file truncover;
+      input line $400.;
+      if line =: 'ref: ' then do;
+        file = cats("&REPO_DIR./.git/", substr(line, 6));
+        if fileexist(file) then input line $400.;
+      end;
+      if prxmatch('/^[0-9a-f]{40}\s*$/', line) then commit = line;
+    end;
+    put "NOTE: [save_log] START &program. commit=" commit "sas=&sysvlong.";
+    stop;
+  run;
   data _null_;
     length folder $ 40 path $ 400 sha256 $ 64;
     path = "&program..sas";
@@ -70,7 +95,7 @@ options set=PROJECT_ROOT="&REPO_DIR.";
   /* CI fails without this line: the log was cut off. */
   %put NOTE: [save_log] END &program.;
   proc printto; run;
-  /* The program wrote to its own log, so say here how it went. */
+  /* The LOG tab shows nothing while a program runs, so say how it went. */
   data _null_;
     infile "&REPO_DIR./results/logs/&program..log" truncover end=last;
     input line $char8.;

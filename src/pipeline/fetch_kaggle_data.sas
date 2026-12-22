@@ -8,8 +8,7 @@ Outputs: data/raw/<client_id>/<source_file>, git-ignored, and one NOTE per
 Usage:   Runs as the first step of run_pipeline.sas. A file that is already
          there is checked, not downloaded again; to replace it, submit
          %let FORCE_DOWNLOAD = 1; first. If Kaggle is unreachable, upload the
-         CSV to sas-analytics-run/data/raw/<client_id>/ in SAS Studio and
-         run again.
+         CSV to data/raw/<client_id>/ in SAS Studio and run again.
 */
 %include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
 
