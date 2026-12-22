@@ -1,5 +1,5 @@
-member_region,billed_total,allowed_total,paid_total,loss_ratio_pct
-southeast,0.00,0.00,5363689.80,
-northeast,0.00,0.00,4343668.64,
-northwest,0.00,0.00,4035711.93,
-southwest,0.00,0.00,4012754.82,
+member_region,claims,billed_total,allowed_total,paid_total,loss_ratio_pct
+southeast,364,0.00,0.00,5363689.80,
+northeast,324,0.00,0.00,4343668.64,
+northwest,325,0.00,0.00,4035711.93,
+southwest,325,0.00,0.00,4012754.82,

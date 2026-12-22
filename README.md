@@ -49,7 +49,8 @@ and are never committed.
 | Kaggle download, CI checks, dev container, `make sas-run` | Working; logs in `results/logs/` |
 | Shared claim, member and provider tables | Built; SAS checks claims and paid totals |
 | KPI tables and result files | Built; every table must add up to the claims |
-| Star schema, high-cost model, dashboard | Planned |
+| Star schema | Built; replaced only when every key check passes |
+| High-cost model, dashboard | Planned |
 
 ## Documentation
 
@@ -63,6 +64,7 @@ and are never committed.
 | [Troubleshooting](docs/troubleshooting.md) | `make sas-login`, `make sas-check`, regions, error messages |
 | [SAS execution options](docs/sas-execution-options.md) | What we compared and why we chose SASPy |
 | [Architecture](docs/architecture.md) | Programs, data flow, what is planned |
+| [Star schema](docs/star-schema.md) | What it is, our tables, an example query |
 | [Python to SAS mapping](docs/python-to-sas-mapping.md) | Which program replaces which Python part |
 | [Quality checks](docs/quality-checks.md) | What CI fails on |
 | [Output contract](docs/output-contract.md) | Files a run hands back |

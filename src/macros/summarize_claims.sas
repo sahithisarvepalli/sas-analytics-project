@@ -15,16 +15,7 @@ Usage:   %summarize_claims(claims=staging.claim, members=staging.member,
   %local i tables n_clients n_matched;
   %let KPI_PROBLEM =;
 
-  /* REMEMBER: 18<-30 means above 18, up to 30. An age of 0 is outside the
-     first band, so it gets a blank band. */
-  proc format;
-    value age_band 0<-18 = '0-18'
-                   18<-30 = '19-30'
-                   30<-45 = '31-45'
-                   45<-60 = '46-60'
-                   60<-200 = '60+'
-                   other = ' ';
-  run;
+  %make_age_band_format()
 
   proc sql;
     create table work._claims as
@@ -116,9 +107,10 @@ Usage:   %summarize_claims(claims=staging.claim, members=staging.member,
       group by client_id, month
       order by client_id, month;
 
-    /* Position 5 is paid_total. */
+    /* Position 6 is paid_total. */
     create table work._regions as
       select client_id, member_region,
+             count(*) as claims format=12.,
              round(sum(billed_amount), 0.01) as billed_total format=20.2,
              round(sum(allowed_amount), 0.01) as allowed_total format=20.2,
              round(sum(paid_amount), 0.01) as paid_total format=20.2,
@@ -127,7 +119,7 @@ Usage:   %summarize_claims(claims=staging.claim, members=staging.member,
                else . end as loss_ratio_pct format=12.2
       from work._claims
       group by client_id, member_region
-      order by 1, 5 desc, 2;
+      order by 1, 6 desc, 2;
   quit;
 
   /* The charts show the 10 regions with the highest paid total. */

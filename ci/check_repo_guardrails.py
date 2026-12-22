@@ -61,11 +61,12 @@ def result_problems(name: str, path: Path) -> list[str]:
         extra = [c for c in rows.fieldnames or [] if not RESULT_COLUMN.fullmatch(c)]
         if extra:
             return [f"{name}: not a summary column: {', '.join(extra)}"]
+        if "claims" not in (rows.fieldnames or []):
+            return [f"{name}: no claims column, so the size of its groups is unknown"]
         return [
             f"{name}:{rows.line_num}: a group of fewer than {MIN_CLAIMS} claims"
             for row in rows
-            if "claims" in row
-            and not (str(row["claims"]).isdigit() and int(row["claims"]) >= MIN_CLAIMS)
+            if not (str(row["claims"]).isdigit() and int(row["claims"]) >= MIN_CLAIMS)
         ]
 
 

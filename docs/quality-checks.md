@@ -14,7 +14,7 @@ proof that they work, and CI checks that the log is there, is clean and belongs 
 | Input rows | A dataset did not load with the rows in `config/datasets.csv` |
 | Results | A file in `results/data/` differs in rows or SHA-256 from its `OUTPUT` line in the log, or a file the log lists is missing |
 | Source data | A file under `data/` is committed, a data file (CSV, Excel, SAS dataset, zip) is outside `config/` and `results/data/`, or a log shows a row of data |
-| Small groups | A result file has a column that is not a group or a total, or a group of fewer than 11 claims |
+| Small groups | A result file has a column that is not a group or a total, no `claims` column, or a group of fewer than 11 claims |
 | Logins | Any file holds a login or a token, or a log holds a user ID |
 | Source style | The SAS linter, header, path or shell-command checks fail, a macro is defined without `()`, a SAS line is over 120 characters, or a file in `src/macros/` does not match its macro or is not loaded |
 | Docs, scripts and workflow | A link between docs is broken, or the Markdown, shell or workflow lint fails |

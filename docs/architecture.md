@@ -22,12 +22,12 @@ logs and results, checks them and pushes them. The SAS login stays on your compu
 | 3 | `src/pipeline/load_staging.sas` | Builds the shared claim, member and provider tables in `data/processed/staging/` |
 | 4 | `src/pipeline/build_kpi_tables.sas` | Builds the KPI and chart tables in `data/processed/kpi/` |
 | 5 | `src/pipeline/export_results.sas` | Writes the tables that are committed to `results/data/<client_id>/` |
+| 6 | `src/pipeline/load_star_schema.sas` | Builds and checks the star schema in `data/processed/dw/` |
 
 ## Planned, Not Built
 
 | Step | Program |
 | --- | --- |
-| 6 | `load_star_schema.sas` |
 | 7 | `score_high_cost_members.sas` |
 | 8 | The workbook and the published dashboard, drawn by CI from `results/data/` |
 
@@ -70,6 +70,23 @@ provider IDs must be numbers for now.
   which neither Kaggle file has.
 - The run stops if a KPI table's claims or paid total differ from the staged claims, so a claim
   lost or doubled in a join cannot go unnoticed.
+
+## The Star Schema
+
+`data/processed/dw/` stays in SAS OnDemand. `client_id` is part of every key except `date_key`,
+because two clients can use the same ID. [Star schema](star-schema.md) explains the idea, with an example
+query.
+
+| Table | One row per | Holds |
+| --- | --- | --- |
+| `fact_claims` | Claim | Member, provider and date keys, amounts, codes |
+| `dim_member` | Member | Birth date, gender, region, age band |
+| `dim_provider` | Provider | Specialty, network, region |
+| `dim_date` | Day, from 2010 to a year after the run date | Year, quarter, month, weekday |
+| `dw_checks` | Check | Number of failures, always 0 after a good run |
+
+The new tables replace the old ones only when no claim is missing or changed, no key repeats, and
+every claim has its member, provider and date. A failed run keeps the last good tables.
 
 ## What Is Never Committed
 
