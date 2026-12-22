@@ -80,6 +80,8 @@ REVIEW_NOTES = re.compile(
     r"|No observations were selected",
     re.IGNORECASE,
 )
+# SAS prints the whole row after a data error.
+ROW_OF_DATA = re.compile(r"\b_ERROR_=\d+ _N_=\d+")
 SOURCE_LINE = re.compile(r"^NOTE: \[save_log\] SOURCE (\S+) sha256=([0-9a-f]{64})\b")
 OUTPUT_LINE = re.compile(r"^NOTE: \[\w+\] OUTPUT (\S+) rows=(\d+) sha256=([0-9a-f]{64})\b")
 # SAS Studio writes the user ID in home paths and in "Owner Name=" file notes.
@@ -168,18 +170,26 @@ def messages(lines: list[str]) -> list[tuple[int, str, str]]:
     return found
 
 
+def check_private_data(log: Path, lines: list[str]) -> list[str]:
+    """Find user IDs, logins and rows of data in a log."""
+    problems = []
+    for n, line in enumerate(lines, start=1):
+        if any(pattern.search(line) for pattern, _ in USER_IDS):
+            problems.append(f"{log}:{n}: SAS OnDemand user ID; run with --fix")
+        if line.startswith("RULE: ") or ROW_OF_DATA.search(line):
+            problems.append(f"{log}:{n}: SAS printed a row of data; fix the data error above it")
+        # Name the kind of secret only: CI output is public.
+        problems.extend(f"{log}:{n}: looks like a {label}" for label in find_secrets(line))
+    return problems
+
+
 def check_messages(
     log: Path, lines: list[str], expected: list[Expected]
 ) -> tuple[list[str], list[str]]:
     """Return (problems, notes a person should read)."""
-    problems = []
+    problems = check_private_data(log, lines)
     review = []
     seen = [0] * len(expected)
-    for n, line in enumerate(lines, start=1):
-        if any(pattern.search(line) for pattern, _ in USER_IDS):
-            problems.append(f"{log}:{n}: SAS OnDemand user ID; run with --fix")
-        # Name the kind of secret only: CI output is public.
-        problems.extend(f"{log}:{n}: looks like a {label}" for label in find_secrets(line))
     for n, kind, text in messages(lines):
         hit = next((i for i, e in enumerate(expected) if e.kind == kind and e.text in text), None)
         if hit is not None:

@@ -13,9 +13,16 @@ proof that they work, and CI checks that the log is there, is clean and belongs 
 | Messages | An `ERROR`, a `WARNING` or a note from the list below is not declared |
 | Input rows | A dataset did not load with the rows in `config/datasets.csv` |
 | Results | A file in `results/data/` differs in rows or SHA-256 from its `OUTPUT` line in the log, or a file the log lists is missing |
-| Privacy | A log holds a user ID or a login, or a file under `data/` is committed |
+| Source data | A file under `data/` is committed, a data file (CSV, Excel, SAS dataset, zip) is outside `config/` and `results/data/`, or a log shows a row of data |
+| Small groups | A result file has a column that is not a group or a total, or a group of fewer than 11 claims |
+| Logins | Any file holds a login or a token, or a log holds a user ID |
 | Source style | The SAS linter, header, path or shell-command checks fail, a macro is defined without `()`, a SAS line is over 120 characters, or a file in `src/macros/` does not match its macro or is not loaded |
 | Docs, scripts and workflow | A link between docs is broken, or the Markdown, shell or workflow lint fails |
+
+The source data, small group and login checks also run before each commit and inside `make sas-run`,
+so they stop a problem before it reaches GitHub. The limit of 11 is the US Medicare
+[cell size rule](https://www.hhs.gov/guidance/document/cms-cell-suppression-policy): a count of 1 to
+10 could point to one person.
 
 SAS itself compares each paid total with `config/datasets.csv`. A difference is an `ERROR` in the log.
 
