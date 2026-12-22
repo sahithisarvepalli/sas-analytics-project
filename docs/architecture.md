@@ -24,12 +24,12 @@ logs and results, checks them and pushes them. The SAS login stays on your compu
 | 5 | `src/pipeline/score_high_cost_members.sas` | Fits and tests the high-cost model for each client |
 | 6 | `src/pipeline/export_results.sas` | Writes the tables that are committed to `results/data/<client_id>/` |
 | 7 | `src/pipeline/load_star_schema.sas` | Builds and checks the star schema in `data/processed/dw/` |
+| Site | `ci/render/build_site.py` | Draws `results/data/` as web pages and Excel workbooks |
 
 ## Planned, Not Built
 
-| Step | Program |
-| --- | --- |
-| 8 | The workbook and the published dashboard, drawn by CI from `results/data/` |
+- Checks on a client's own file: each problem is listed and the run stops.
+- Next stage: the `smoker` column of `client_a` as a predictor in the high-cost model.
 
 ## The Kaggle Download
 
@@ -103,6 +103,17 @@ query.
 
 The new tables replace the old ones only when no claim is missing or changed, no key repeats, and
 every claim has its member, provider and date. A failed run keeps the last good tables.
+
+## The Site
+
+`make site` writes `site/`, which is never committed. Open `site/index.html` in a browser. Each client
+has one page with six reports, and an Excel workbook with one sheet per result file.
+
+- Every number is read from `results/data/`. Python formats and draws it, and calculates nothing.
+- `.github/workflows/publish-site.yml` publishes to GitHub Pages when results, config or the page
+  change on `main`, and only after `make validate` passes. In the repo settings, **Pages > Source**
+  must be **GitHub Actions**.
+- Each pull request has a `site-preview` file to download from its `Validate` run.
 
 ## What Is Never Committed
 

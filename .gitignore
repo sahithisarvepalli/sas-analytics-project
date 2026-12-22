@@ -16,6 +16,9 @@ sascfg_personal.py
 *.lst
 sas-analytics-results.zip
 
+# Built by make site
+/site/
+
 # Python and Node
 __pycache__/
 .pytest_cache/

@@ -43,7 +43,7 @@ NOTE: [run_pipeline] DONE. All steps passed for RUN_DATE=<date>.
 | `dash_loss_ratio_region.csv` | `member_region`, `claims`, `billed_total`, `allowed_total`, `paid_total`, `loss_ratio_pct` | Every client, top 10 regions |
 | `model_evaluation.csv` | `claims`, `train_members`, `test_members`, `accuracy_pct`, `sensitivity_pct`, `specificity_pct`, `auc` | Every client, one row |
 
-The `dash_` files feed the planned charts, so CI never has to sum anything. The top 10 regions are
+The `dash_` files feed the charts, so CI never has to sum anything. The top 10 regions are
 those with the highest paid total.
 
 - `month` is the first day of the month, `YYYY-MM-DD`. `in_network` is `True` or `False`.

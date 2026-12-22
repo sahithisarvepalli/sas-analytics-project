@@ -16,6 +16,7 @@ only checks what comes back.
 | `results/logs/` | Saved SAS OnDemand logs | `results/logs/<program path>.log` |
 | `data/` | Source files and SAS datasets | Git-ignored; CI fails if anything in it is committed |
 | `ci/` | Python checks, and one short test of the log and privacy checks | Standard library only; never recalculates a KPI. No client data and no list of SAS programs |
+| `ci/render/` | Draws `results/data/` as the site and workbooks | Only formats and draws; no calculations. `site/` is never committed |
 
 ## SAS First
 
