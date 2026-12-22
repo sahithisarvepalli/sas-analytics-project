@@ -26,10 +26,6 @@ logs and results, checks them and pushes them. The SAS login stays on your compu
 | 7 | `src/pipeline/load_star_schema.sas` | Builds and checks the star schema in `data/processed/dw/` |
 | Site | `ci/render/build_site.py` | Draws `results/data/` as web pages and Excel workbooks |
 
-## Planned, Not Built
-
-- Next stage: the `smoker` column of `client_a` as a predictor in the high-cost model.
-
 ## The Kaggle Download
 
 1. A file already in `data/raw/<client_id>/` is checked, not downloaded again.
@@ -72,7 +68,8 @@ provider IDs must be numbers for now.
 
 ## The High-Cost Model
 
-`PROC LOGISTIC` predicts which members are in the top 10% by paid total, from age, region and network.
+`PROC LOGISTIC` predicts which members are in the top 10% by paid total, from age, region,
+network and smoking.
 
 - A fifth of the members, taken from both classes with a fixed seed, is held back. The scores come
   only from them, and a second run gives the same scores.

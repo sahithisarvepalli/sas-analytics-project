@@ -22,7 +22,7 @@ Usage:   Runs after build_kpi_tables.sas and before export_results.sas in
     /* One row per member. In network means every claim was. */
     proc sql;
       create table work.model_members as
-        select c.member_id, m.age, m.region as member_region,
+        select c.member_id, m.age, m.region as member_region, m.smoker,
                min(p.in_network) as in_network, count(*) as claims,
                round(sum(c.paid_amount), 0.01) as paid_total
         from staging.claim as c
@@ -31,7 +31,7 @@ Usage:   Runs after build_kpi_tables.sas and before export_results.sas in
           inner join staging.provider as p
             on c.client_id = p.client_id and c.provider_id = p.provider_id
         where c.client_id = "&&client&i."
-        group by c.member_id, m.age, m.region;
+        group by c.member_id, m.age, m.region, m.smoker;
     quit;
     %fit_high_cost_model(data=work.model_members, out=work.client_evaluation)
     data work.client_evaluation;

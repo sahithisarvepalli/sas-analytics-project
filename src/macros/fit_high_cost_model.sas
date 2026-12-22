@@ -1,9 +1,10 @@
 /*
 Purpose: Predict which members are in the top 10% by paid total, from age,
-         region and network, and test it on members the model has not seen.
+         region, network and smoking, and test it on members the model has not
+         seen.
 Inputs:  data= one row per member of one client: MEMBER_ID, AGE,
-         MEMBER_REGION, IN_NETWORK, CLAIMS, PAID_TOTAL. Members without an
-         age are left out.
+         MEMBER_REGION, IN_NETWORK, SMOKER, CLAIMS, PAID_TOTAL. Members
+         without an age are left out.
 Outputs: out= one row for model_evaluation.csv. Globals MODEL_PREDICTORS, the
          columns used, and MODEL_PROBLEM: why there is no model, or blank.
          Without a model the scores in the row are missing.
@@ -64,7 +65,7 @@ Usage:   %fit_high_cost_model(data=work.members, out=work.evaluation)
       where selected = 0
       group by member_region;
     create table work._grouped as
-      select s.member_id, s.age, s.in_network, s.high_cost, s.selected,
+      select s.member_id, s.age, s.in_network, s.smoker, s.high_cost, s.selected,
              case when r.n_members >= 100 then s.member_region
                   when (select sum(n_members) from work._regions where n_members < 100) >= 100
                     then 'Other'
@@ -90,8 +91,8 @@ Usage:   %fit_high_cost_model(data=work.members, out=work.evaluation)
 
   /* A column with one value cannot explain anything. */
   %let classes =;
-  %do i = 1 %to 3;
-    %let column = %scan(age member_region in_network, &i.);
+  %do i = 1 %to 4;
+    %let column = %scan(age member_region in_network smoker, &i.);
     proc sql noprint;
       select count(distinct &column.) into :n_values trimmed from work._train;
     quit;
@@ -101,7 +102,7 @@ Usage:   %fit_high_cost_model(data=work.members, out=work.evaluation)
     %end;
   %end;
   %if %length(&MODEL_PREDICTORS.) = 0 %then %do;
-    %let MODEL_PROBLEM = every member has the same age and region and network;
+    %let MODEL_PROBLEM = every predictor has a single value;
     %return;
   %end;
 

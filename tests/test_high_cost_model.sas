@@ -40,12 +40,13 @@ proc sql noprint;
 quit;
 %expect(case=3 scores match the ones worked out by hand, actual=&SCORES., expected=75 50 100 0.875)
 
-/* 1,000 members whose cost rises with age. Everyone is in network, and one
-   member is alone in a region. */
+/* 1,000 members whose cost rises with age. Everyone is in network, nobody
+   has a smoking status, and one member is alone in a region. */
 data work.t_members;
-  length member_region $ 50;
+  length member_region $ 50 smoker $ 7;
   call streaminit(1);
   in_network = 1;
+  smoker = 'Unknown';
   claims = 1;
   do member_id = 1 to 1000;
     age = 20 + mod(member_id, 50);
