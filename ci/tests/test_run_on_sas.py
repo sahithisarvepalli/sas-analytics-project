@@ -205,6 +205,20 @@ def test_uncommitted_code_is_refused_but_other_files_are_not(clone: Path) -> Non
         run.check_branch(clone)
 
 
+def test_missing_git_identity_stops_before_sas(
+    clone: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    for key in ("AUTHOR", "COMMITTER"):
+        monkeypatch.delenv(f"GIT_{key}_NAME")
+        monkeypatch.delenv(f"GIT_{key}_EMAIL")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", "/dev/null")
+    monkeypatch.setenv("GIT_CONFIG_SYSTEM", "/dev/null")
+    git(clone, "config", "user.useConfigOnly", "true")
+    monkeypatch.setattr(run, "connect", lambda root: pytest.fail("SAS was started"))
+    assert run.main([]) == 1
+    assert "git config user.email" in capsys.readouterr().err
+
+
 def test_branch_behind_github_is_refused(clone: Path) -> None:
     git(clone, "commit", "--allow-empty", "-m", "newer")
     git(clone, "push", "origin", "feat/x")

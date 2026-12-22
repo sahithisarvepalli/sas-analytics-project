@@ -3,7 +3,8 @@
 Run it on your own computer with ``make sas-run``; docs/setup-sas-ondemand.md has the one-time
 setup. The login stays in your home folder and is only used to sign in to SAS.
 
-1. Check that the branch is not ``main``, has no uncommitted code and is not behind GitHub.
+1. Check that the branch is not ``main``, has no uncommitted code and is not behind GitHub,
+   and that Git knows who commits.
 2. Copy the SAS code and config to ``~/sas-analytics-run`` in SAS OnDemand. The Kaggle files
    under ``data/`` there are kept, so they are downloaded once.
 3. Run the SAS tests and the pipeline through ``ondemand/save_logs.sas``.
@@ -60,6 +61,19 @@ def check_branch(root: Path) -> str:
         if git(root, "rev-list", "HEAD..FETCH_HEAD"):
             raise RunError(f"GitHub has newer commits. Run: git pull origin {branch}")
     return branch
+
+
+def check_identity(root: Path) -> None:
+    """Fail now, not when the finished run is committed."""
+    try:
+        git(root, "var", "GIT_AUTHOR_IDENT")
+        git(root, "var", "GIT_COMMITTER_IDENT")
+    except RunError:
+        raise RunError(
+            "Git does not know who you are, so it could not commit the logs. Run:\n"
+            '  git config user.name "Your Name"\n'
+            '  git config user.email "you@example.com"'
+        ) from None
 
 
 def check_login(home: Path) -> None:
@@ -286,6 +300,8 @@ def main(argv: list[str] | None = None) -> int:
             check_connection()
             return 0
         branch = check_branch(ROOT)
+        if not args.no_push:
+            check_identity(ROOT)
         commit = git(ROOT, "rev-parse", "HEAD")
         check_login(Path.home())
         sas = connect(ROOT)
