@@ -9,7 +9,7 @@ setup. The login stays in your home folder and is only used to sign in to SAS.
    under ``data/`` there are kept, so they are downloaded once.
 3. Run the SAS tests and the pipeline through ``ondemand/save_logs.sas``.
 4. Download the logs, and the result files they list, into ``results/``.
-5. Replace the SAS user ID in the logs and run the CI log checks.
+5. Replace the SAS user ID in the logs and run the CI log and privacy checks.
 6. Commit ``results/`` and push. If a check fails, nothing is committed.
 """
 
@@ -27,6 +27,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "ci"))
 
+import check_repo_guardrails  # noqa: E402
 import check_sas_logs  # noqa: E402
 from sascfg_oda import REGIONS, find_region  # noqa: E402
 
@@ -272,10 +273,11 @@ def check_results(root: Path) -> None:
     result = check_sas_logs.check(root)
     for note in result.notes:
         print(f"review: {note}")
-    if result.violations:
-        problems = "\n".join(f"- {v}" for v in result.violations)
+    violations = result.violations + check_repo_guardrails.check(root)
+    if violations:
+        problems = "\n".join(f"- {v}" for v in violations)
         raise RunError(
-            f"The run finished, but the log checks failed:\n{problems}\n"
+            f"The run finished, but the checks failed:\n{problems}\n"
             "Nothing was committed. The logs are in results/logs/."
         )
 

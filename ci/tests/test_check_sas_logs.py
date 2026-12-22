@@ -1,9 +1,10 @@
-"""The log checker is the one script that could fail silently: a broken one passes a bad SAS run."""
+"""The checks that could fail silently: a broken one passes a bad SAS run or publishes data."""
 
 import hashlib
 import subprocess
 from pathlib import Path
 
+import check_repo_guardrails
 import check_sas_logs
 import pytest
 
@@ -83,3 +84,18 @@ def test_login_in_log_fails_without_printing_it(repo: Path) -> None:
     save_log(repo, f"NOTE: {secret}")
     assert "Kaggle token" in problems(repo)
     assert secret not in problems(repo)
+
+
+@pytest.mark.parametrize(
+    ("name", "text", "problem"),
+    [
+        ("results/data/a/ok.csv", "month,claims,paid_total\n2023-01-01,11,5.00\n", ""),
+        ("results/data/a/small.csv", "month,claims\n2023-01-01,10\n", "fewer than 11 claims"),
+        ("results/data/a/rows.csv", "age,sex,charges\n19,female,16884.92\n", "not a summary"),
+        ("docs/insurance.csv", "age,sex\n19,female\n", "never committed"),
+    ],
+)
+def test_source_data_and_small_groups_fail(repo: Path, name: str, text: str, problem: str) -> None:
+    write(repo, name, text)
+    found = "\n".join(check_repo_guardrails.check(repo, required=[]))
+    assert problem in found if problem else found == ""

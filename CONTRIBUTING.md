@@ -60,6 +60,7 @@ separate commits.
 ## Never Commit
 
 - Kaggle files, or anything else under `data/`.
+- A result with one row per person or claim, or a group of fewer than 11 claims.
 - A SAS or Kaggle login. If one gets out, change the password or key first, then remove it.
 - Employer or client names, code or data.
 

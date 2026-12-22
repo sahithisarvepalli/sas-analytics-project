@@ -1,7 +1,8 @@
-"""Check the repo layout, and that no source data or login is committed."""
+"""Check the repo layout, and that no source data, small group or login is committed."""
 
 from __future__ import annotations
 
+import csv
 import re
 import subprocess
 import sys
@@ -15,6 +16,16 @@ REQUIRED_PATHS = [
     "src/pipeline/pipeline_config.sas",
     "src/pipeline/run_pipeline.sas",
 ]
+DATA_SUFFIXES = {
+    *(".csv", ".tsv", ".xls", ".xlsx", ".parquet", ".zip", ".gz"),
+    *(".sas7bdat", ".xpt", ".cpt", ".sav", ".db", ".sqlite", ".duckdb"),
+}
+DATA_FOLDERS = re.compile(r"config/[^/]+\.csv|results/data/[^/]+/[^/]+\.csv")
+# Result files hold groups, never a person or a claim: other columns fail.
+RESULT_COLUMN = re.compile(
+    r"age_band|member_region|in_network|month|diagnosis_code|claims|\w+_(?:total|avg|pct)"
+)
+MIN_CLAIMS = 11  # CMS cell size suppression policy: never publish a count of 1 to 10
 LOGIN_FILES = {"kaggle.json", ".authinfo", "_authinfo", "sascfg_personal.py"}
 SECRET_PATTERNS = {
     "Kaggle token": re.compile(r"KGAT_[0-9A-Za-z]{16,}"),
@@ -32,10 +43,30 @@ def find_secrets(text: str) -> list[str]:
 
 
 def tracked_files(root: Path) -> list[str]:
+    """Files that are committed, or that git add would pick up."""
     out = subprocess.run(
-        ["git", "ls-files", "-z"], cwd=root, capture_output=True, text=True, check=True
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=True,
     )
-    return [name for name in out.stdout.split("\0") if name]
+    return sorted({name for name in out.stdout.split("\0") if name})
+
+
+def result_problems(name: str, path: Path) -> list[str]:
+    """Columns that are not totals of a group, and groups small enough to reveal a claim."""
+    with path.open(newline="", encoding="utf-8", errors="replace") as f:
+        rows = csv.DictReader(f)
+        extra = [c for c in rows.fieldnames or [] if not RESULT_COLUMN.fullmatch(c)]
+        if extra:
+            return [f"{name}: not a summary column: {', '.join(extra)}"]
+        return [
+            f"{name}:{rows.line_num}: a group of fewer than {MIN_CLAIMS} claims"
+            for row in rows
+            if "claims" in row
+            and not (str(row["claims"]).isdigit() and int(row["claims"]) >= MIN_CLAIMS)
+        ]
 
 
 def check(root: Path = Path("."), required: list[str] | None = None) -> list[str]:
@@ -45,6 +76,10 @@ def check(root: Path = Path("."), required: list[str] | None = None) -> list[str
         path = root / name
         if name.startswith("data/"):
             problems.append(f"{name}: files under data/ must not be committed")
+        elif path.suffix.lower() in DATA_SUFFIXES and not DATA_FOLDERS.fullmatch(name):
+            problems.append(f"{name}: data files belong in data/, which is never committed")
+        elif name.startswith("results/data/") and path.is_file():
+            problems.extend(result_problems(name, path))
         if path.name in LOGIN_FILES:
             problems.append(f"{name}: a login file must not be committed")
         if path.is_file():
