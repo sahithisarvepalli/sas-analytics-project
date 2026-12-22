@@ -47,12 +47,18 @@ which source column means the same thing:
 
 - **Match:** add a row to `config/column_map.csv`, such as `client_b,Billing Amount,paid_amount,`.
 - **No match:** add nothing. SAS uses the default, which is a placeholder and not real data.
+- **Not used:** add a row with `_IGNORE_`, such as `client_a,bmi,_IGNORE_,`. A column without any row
+  stops the run, because a new column may mean that the file changed or holds personal data.
 - **Another default for this client:** leave the source column empty, as in
   `client_b,,place_of_service,Hospital`.
 
 Some matches are a choice. `client_b` has no region column, so its `Hospital` column feeds `region`.
 
 IDs and amounts must be plain numbers, and dates must be `YYYY-MM-DD`.
+
+A file that breaks these rules stops the run. SAS first lists every missing and every new column. Once
+the columns are right, it lists every rule that a value breaks, with the first three data rows of
+each. The log never shows the value itself, because the log is public.
 
 ### 3. Get the row count and SHA-256
 

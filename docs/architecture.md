@@ -28,7 +28,6 @@ logs and results, checks them and pushes them. The SAS login stays on your compu
 
 ## Planned, Not Built
 
-- Checks on a client's own file: each problem is listed and the run stops.
 - Next stage: the `smoker` column of `client_a` as a predictor in the high-cost model.
 
 ## The Kaggle Download

@@ -4,8 +4,8 @@ Purpose: Turn one client's text columns into typed claim, member and provider
          date is derived from the age.
 Inputs:  source= dataset from read_mapped_csv.sas; as_of= run date,
          YYYY-MM-DD.
-Outputs: claims=, members= and providers= datasets. Global STAGE_PROBLEM
-         (blank when every row is usable).
+Outputs: claims=, members= and providers= datasets. Global STAGE_PROBLEM:
+         every rule that a row breaks, or blank when every row is usable.
 Usage:   %stage_client(source=work.source, claims=work.claim,
                        members=work.member, providers=work.provider,
                        as_of=&RUN_DATE.)
@@ -32,8 +32,18 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
            billed_amount allowed_amount paid_amount 8 place_of_service $ 20
            dob age 8 gender $ 10 region $ 50 effective_date 8
            specialty $ 80 in_network 8 provider_region $ 50
-           problem first_problem $ 200;
-    retain first_problem ' ' bad_rows 0;
+           problems $ 2000;
+    /* The log is public, so a problem names the rule and the first three rows,
+       never the value. */
+    array rule{11} $ 40 _temporary_ (
+      'member_id is not a number' 'provider_id is not a number'
+      'service_date is not YYYY-MM-DD' 'paid_amount is not a number'
+      'billed_amount is not a number' 'allowed_amount is not a number'
+      'age is not a number' 'dob is not YYYY-MM-DD' 'in_network is not yes or no'
+      'diagnosis_code is over 8 characters' 'procedure_code is over 8 characters');
+    array is_bad{11} _temporary_;
+    array n_bad{11} _temporary_ (11 * 0);
+    array bad_rows{11} $ 40 _temporary_;
     format service_date dob effective_date yymmdd10. billed_amount allowed_amount paid_amount 14.2;
 
     /* REMEMBER: ?? keeps a bad value from writing "Invalid data" notes, so
@@ -74,21 +84,22 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
     specialty = raw_specialty;
     provider_region = raw_provider_region;
 
-    if member_id = . then problem = 'member_id is not a number';
-    else if provider_id = . then problem = 'provider_id is not a number';
-    else if service_date = . then problem = 'service_date is not YYYY-MM-DD';
-    else if paid_amount = . then problem = 'paid_amount is not a number';
-    else if billed_amount = . then problem = 'billed_amount is not a number';
-    else if allowed_amount = . then problem = 'allowed_amount is not a number';
-    else if raw_age ne ' ' and age = . then problem = 'age is not a number';
-    else if raw_dob ne ' ' and dob = . then problem = 'dob is not YYYY-MM-DD';
-    else if in_network = . then problem = 'in_network is not yes or no';
-    else if lengthn(raw_diagnosis_code) > 8 then problem = 'diagnosis_code is over 8 characters';
-    else if lengthn(raw_procedure_code) > 8 then problem = 'procedure_code is over 8 characters';
-    else problem = ' ';
-    if problem ne ' ' then do;
-      bad_rows + 1;
-      if first_problem = ' ' then first_problem = catx(' ', 'row', source_row, problem);
+    is_bad{1} = (member_id = .);
+    is_bad{2} = (provider_id = .);
+    is_bad{3} = (service_date = .);
+    is_bad{4} = (paid_amount = .);
+    is_bad{5} = (billed_amount = .);
+    is_bad{6} = (allowed_amount = .);
+    is_bad{7} = (raw_age ne ' ' and age = .);
+    is_bad{8} = (raw_dob ne ' ' and dob = .);
+    is_bad{9} = (in_network = .);
+    is_bad{10} = (lengthn(raw_diagnosis_code) > 8);
+    is_bad{11} = (lengthn(raw_procedure_code) > 8);
+    do i = 1 to dim(is_bad);
+      if is_bad{i} then do;
+        n_bad{i} = n_bad{i} + 1;
+        if n_bad{i} <= 3 then bad_rows{i} = catx(' ', bad_rows{i}, source_row);
+      end;
     end;
 
     /* REMEMBER: whole days / 365, not YRDIF. It drifts from the birthday by
@@ -96,9 +107,11 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
     if dob ne . then age = floor((&as_of_date. - dob) / 365);
 
     if last then do;
-      if bad_rows = 0 then call symputx('STAGE_PROBLEM', ' ', 'G');
-      else call symputx('STAGE_PROBLEM',
-        catx(' ', 'unusable rows:', bad_rows, 'of', _n_, 'and the first is', first_problem), 'G');
+      do i = 1 to dim(is_bad);
+        if n_bad{i} > 0 then problems = catx(' - ', problems,
+          catx(' ', rule{i}, 'in', n_bad{i}, 'row(s) such as', bad_rows{i}));
+      end;
+      call symputx('STAGE_PROBLEM', problems, 'G');
     end;
   run;
 

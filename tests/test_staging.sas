@@ -77,28 +77,42 @@ quit;
 %expect(case=6 a repeated provider keeps the first network, actual=&PROVIDERS. &IN_NETWORK.,
         expected=2 1)
 
-/* A file that cannot be used says why. */
+/* A file that cannot be used lists every problem. Row 3 has two. */
 data _null_;
   file "&TEST_DIR./bad.csv";
   put 'Age,Gender,Date of Admission,Hospital,Billing Amount';
   put '40,Male,2024-01-31,Lee LLC,10';
   put '41,Male,2024-13-31,Lee LLC,10';
-  put '42,Male,2024-01-31,Lee LLC,ten';
+  put 'old,Male,2024-01-31,Lee LLC,ten';
+  put '43,Male,2024-02-30,Lee LLC,10';
 run;
 %read_mapped_csv(client=client_b, path=&TEST_DIR./bad.csv, out=work.bad_source)
 %stage_client(source=work.bad_source, claims=work.bad_claim, members=work.bad_member,
   providers=work.bad_provider, as_of=2026-12-08)
-%expect(case=7 unusable rows are counted and the first is named, actual=&STAGE_PROBLEM.,
-  expected=unusable rows: 2 of 3 and the first is row 2 service_date is not YYYY-MM-DD)
+data _null_;
+  length expected $ 300;
+  expected = catx(' - ', 'service_date is not YYYY-MM-DD in 2 row(s) such as 2 4',
+    'paid_amount is not a number in 1 row(s) such as 3',
+    'age is not a number in 1 row(s) such as 3');
+  call symputx('ALL_PROBLEMS', expected, 'G');
+run;
+%expect(case=7 every broken rule is listed with its rows, actual=&STAGE_PROBLEM.,
+  expected=&ALL_PROBLEMS.)
 
 data _null_;
   file "&TEST_DIR./short.csv";
-  put 'Age,Gender,Date of Admission,Billing Amount';
-  put '40,Male,2024-01-31,10';
+  put 'Age,Gender,Admitted,Billing Amount,"Copay, USD"';
+  put '40,Male,2024-01-31,10,5';
 run;
 %read_mapped_csv(client=client_b, path=&TEST_DIR./short.csv, out=work.short_source)
-%expect(case=8 a missing source column is named, actual=&MAP_PROBLEM.,
-        expected=Hospital not in the file)
+data _null_;
+  length expected $ 300;
+  expected = catx(' - ', 'missing column(s): Hospital and Date of Admission',
+    'not in config/column_map.csv: Admitted and Copay_ USD');
+  call symputx('ALL_PROBLEMS', expected, 'G');
+run;
+%expect(case=8 every missing and every new column is listed, actual=&MAP_PROBLEM.,
+  expected=&ALL_PROBLEMS.)
 
 /* Without a run date every birth date would be missing. */
 %stage_client(source=work.edge_source, claims=work.no_claim, members=work.no_member,
