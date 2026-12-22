@@ -39,3 +39,27 @@ def test_missing_header_fails(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -
     (tmp_path / "a.sas").write_text("run;\n")
     monkeypatch.chdir(tmp_path)
     assert static.main() == 1
+
+
+@pytest.mark.parametrize(
+    ("macro", "included", "problem"),
+    [
+        ("%macro load(a=);\n%mend load;\n", "load", None),
+        ("%macro other;\n%mend other;\n", "load", "must define only %macro load, found other"),
+        ("%macro load;\n%mend;\n%macro b;\n%mend;\n", "load", "found load, b"),
+        ("%macro load;\n%mend load;\n", "other", "not included"),
+    ],
+)
+def test_macro_files(tmp_path: Path, macro: str, included: str, problem: str | None) -> None:
+    (tmp_path / "src/macros").mkdir(parents=True)
+    (tmp_path / "src/pipeline").mkdir()
+    (tmp_path / "src/macros/load.sas").write_text(HEADER + macro)
+    (tmp_path / "src/pipeline/pipeline_config.sas").write_text(
+        f'%include "&PROJECT_ROOT./src/macros/{included}.sas";\n'
+    )
+    found = static.macro_file_violations(tmp_path)
+    if problem is None:
+        assert found == []
+    else:
+        assert len(found) == 1
+        assert problem in found[0]

@@ -58,6 +58,24 @@ def leftover_parentheses_violations(paths: list[Path]) -> list[str]:
     return violations
 
 
+def macro_file_violations(root: Path = Path(".")) -> list[str]:
+    """Each file in src/macros/ defines the macro it is named after, and the pipeline loads it."""
+    config = root / "src/pipeline/pipeline_config.sas"
+    loaded = BLOCK_COMMENT.sub("", config.read_text(encoding="utf-8")) if config.exists() else ""
+    violations = []
+    for path in sorted((root / "src/macros").glob("*.sas")):
+        name = path.relative_to(root).as_posix()
+        text = BLOCK_COMMENT.sub("", path.read_text(encoding="utf-8"))
+        defined = re.findall(r"%macro\s+(\w+)", text, re.IGNORECASE)
+        if defined != [path.stem]:
+            violations.append(
+                f"{name}: must define only %macro {path.stem}, found {', '.join(defined) or 'none'}"
+            )
+        if f'%include "&PROJECT_ROOT./{name}";' not in loaded:
+            violations.append(f"{name}: not included in src/pipeline/pipeline_config.sas")
+    return violations
+
+
 def hardcoded_path_violations(paths: list[Path]) -> list[str]:
     """Return one message per line with a hardcoded root in *paths* (any .sas file)."""
     violations = []
@@ -98,6 +116,7 @@ def main() -> int:
 
     violations.extend(hardcoded_path_violations(sas_files))
     violations.extend(leftover_parentheses_violations(sas_files))
+    violations.extend(macro_file_violations())
 
     if violations:
         print("SAS static checks failed:", file=sys.stderr)
