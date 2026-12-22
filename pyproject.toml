@@ -11,3 +11,4 @@ ignore = ["E501"]
 [tool.pytest.ini_options]
 addopts = "-ra -q --strict-markers --strict-config --cov=ci --cov-report=term-missing"
 testpaths = ["ci/tests"]
+pythonpath = ["ci"]

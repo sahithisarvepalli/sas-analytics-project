@@ -15,7 +15,7 @@ only checks what comes back.
 | `.devcontainer/` | VS Code dev container | Installs what the `make` targets need, nothing else |
 | `results/logs/` | Saved SAS OnDemand logs | `results/logs/<program path>.log` |
 | `data/` | Source files and SAS datasets | Git-ignored; CI fails if anything in it is committed |
-| `ci/` | Python checks and their tests | Standard library only; never recalculates a KPI. No client data and no list of SAS programs |
+| `ci/` | Python checks, and one short test of the log checker | Standard library only; never recalculates a KPI. No client data and no list of SAS programs |
 
 ## SAS First
 
