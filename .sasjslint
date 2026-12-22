@@ -1,0 +1,33 @@
+{
+  "noTrailingSpaces": true,
+  "noTabs": true,
+  "noEncodedPasswords": true,
+  "hasMacroNameInMend": true,
+  "hasMacroParentheses": false,
+  "hasDoxygenHeader": false,
+  "lowerCaseFileNames": true,
+  "noSpacesInFileNames": true,
+  "noNestedMacros": true,
+  "noNestedCommentsInHeader": true,
+  "noXcmd": true,
+  "strictMacroDefinition": false,
+  "noGremlins": true,
+  "bannedStrings": [],
+  "indentationMultiple": 1,
+  "maxLineLength": 200,
+  "lineEndings": "lf",
+  "severityLevel": {
+    "noTrailingSpaces": "error",
+    "noTabs": "error",
+    "noEncodedPasswords": "error",
+    "hasMacroNameInMend": "error",
+    "lowerCaseFileNames": "error",
+    "noSpacesInFileNames": "error",
+    "noNestedMacros": "error",
+    "noNestedCommentsInHeader": "error",
+    "noXcmd": "error",
+    "noGremlins": "error",
+    "maxLineLength": "error",
+    "lineEndings": "error"
+  }
+}

@@ -1,0 +1,35 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      # Saved SAS logs stay exactly as SAS wrote them.
+      - id: trailing-whitespace
+        exclude: \.log$
+      - id: end-of-file-fixer
+        exclude: \.log$
+      - id: check-yaml
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: mixed-line-ending
+        exclude: \.log$
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.5.7
+    hooks:
+      - id: ruff
+      - id: ruff-format
+
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.41.0
+    hooks:
+      - id: markdownlint
+        args: ["--disable", "MD013"]
+
+  - repo: local
+    hooks:
+      - id: sas-log-user-id
+        name: replace SAS OnDemand user IDs in saved SAS logs
+        entry: python ci/check_sas_logs.py --fix-only
+        language: system
+        files: \.log$
+        pass_filenames: false
