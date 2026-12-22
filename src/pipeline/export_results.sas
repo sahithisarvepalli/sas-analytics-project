@@ -3,13 +3,26 @@ Purpose: Write the results that are committed to the repo.
 Inputs:  data/processed/kpi/ from build_kpi_tables.sas and
          score_high_cost_members.sas; region_detail in config/datasets.csv.
 Outputs: results/data/<client_id>/<table>.csv, and one OUTPUT line per file
-         with its rows and SHA-256, which CI compares with the file.
+         with its rows and SHA-256, which CI compares with the file. Groups
+         of fewer than 11 claims are left out; a table with nothing else in it
+         is not written.
 Usage:   Runs after score_high_cost_members.sas in run_pipeline.sas.
 */
 %include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
 
 %macro export_results();
-  %local i j tables table file;
+  %local i j tables table file by_kpis by_monthly by_loss_ratio by_network_summary
+         by_diagnosis_summary by_dash_headline by_dash_monthly by_dash_region_network
+         by_dash_loss_ratio_region by_model_evaluation;
+  /* What each table is grouped by, outermost first. The others have one row. */
+  %let by_kpis = member_region in_network age_band;
+  %let by_monthly = month member_region in_network;
+  %let by_loss_ratio = member_region in_network;
+  %let by_network_summary = in_network;
+  %let by_diagnosis_summary = diagnosis_code;
+  %let by_dash_monthly = month;
+  %let by_dash_region_network = member_region in_network;
+  %let by_dash_loss_ratio_region = member_region;
 
   %do i = 1 %to &N_CLIENTS.;
     %let tables = network_summary diagnosis_summary dash_headline dash_monthly
@@ -23,14 +36,20 @@ Usage:   Runs after score_high_cost_members.sas in run_pipeline.sas.
     %do j = 1 %to %sysfunc(countw(&tables.));
       %let table = %scan(&tables., &j.);
       %let file = results/data/&&client_id&i../&table..csv;
-      %write_csv(data=kpi.&table., client=&&client_id&i., path=&PROJECT_ROOT./&file.)
-      /* Read the file back for its rows and SHA-256. */
-      %check_csv_file(path=&PROJECT_ROOT./&file., columns=claims)
-      %if %length(&CSV_PROBLEM.) > 0 %then %do;
-        %pipeline_fail(source=export_results, message=&file.: &CSV_PROBLEM..)
-        %return;
+      %hide_small_groups(data=kpi.&table., client=&&client_id&i., by=&&by_&table.,
+        out=work.export_rows)
+      %if &HIDDEN_ROWS. > 0 %then
+        %put NOTE: [export_results] &file. leaves out &HIDDEN_ROWS. row(s) to protect small groups.;
+      %if &VISIBLE_ROWS. > 0 %then %do;
+        %write_csv(data=work.export_rows, client=&&client_id&i., path=&PROJECT_ROOT./&file.)
+        /* Read the file back for its rows and SHA-256. */
+        %check_csv_file(path=&PROJECT_ROOT./&file., columns=claims)
+        %if %length(&CSV_PROBLEM.) > 0 %then %do;
+          %pipeline_fail(source=export_results, message=&file.: &CSV_PROBLEM..)
+          %return;
+        %end;
+        %put NOTE: [export_results] OUTPUT &file. rows=&CSV_ROWS. sha256=&CSV_SHA256.;
       %end;
-      %put NOTE: [export_results] OUTPUT &file. rows=&CSV_ROWS. sha256=&CSV_SHA256.;
     %end;
   %end;
 %mend export_results;

@@ -1,6 +1,7 @@
 /*
 Purpose: Test the KPI tables where they can go wrong: band edges, ratios,
-         shares per client, blanks, commas in names, lost claims.
+         shares per client, blanks, commas in names, lost claims, small
+         groups.
 Inputs:  src/macros/, through pipeline_config.sas. Makes its own claims.
 Outputs: One "NOTE: [test_kpi_tables] PASS" line per case, or an ERROR line
          with FAIL.
@@ -117,3 +118,28 @@ quit;
         expected=10 2)
 %expect(case=8 a claim without a member is reported, actual=&KPI_PROBLEM.,
         expected=the KPI tables do not add up to the claims)
+
+/* South is too small. North alone would then be the total minus the rest, so it
+   goes too. Inside East the same happens to both networks. */
+data _null_;
+  file "&TEST_DIR./groups.csv";
+  put 'a,West,True,30';
+  put 'a,West,False,15';
+  put 'a,East,True,20';
+  put 'a,East,False,4';
+  put 'a,North,True,11';
+  put 'a,South,True,10';
+  put 'b,South,True,50';
+run;
+data work.t_groups;
+  infile "&TEST_DIR./groups.csv" dsd truncover;
+  length client_id $ 32 member_region $ 50 in_network $ 5 claims 8;
+  input client_id member_region in_network claims;
+run;
+%hide_small_groups(data=work.t_groups, client=a, by=member_region in_network, out=work.t_visible)
+proc sql noprint;
+  select catx(' ', member_region, in_network, claims) into :VISIBLE separated by ' '
+    from work.t_visible;
+quit;
+%expect(case=9 a small group is hidden and cannot be worked out from the total,
+  actual=&VISIBLE. hidden &HIDDEN_ROWS., expected=West True 30 West False 15 hidden 4)

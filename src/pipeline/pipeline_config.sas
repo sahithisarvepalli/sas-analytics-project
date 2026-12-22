@@ -54,6 +54,7 @@ Usage:   Every pipeline program includes this file first. To change a setting
 %include "&PROJECT_ROOT./src/macros/stage_client.sas";
 %include "&PROJECT_ROOT./src/macros/make_age_band_format.sas";
 %include "&PROJECT_ROOT./src/macros/summarize_claims.sas";
+%include "&PROJECT_ROOT./src/macros/hide_small_groups.sas";
 %include "&PROJECT_ROOT./src/macros/write_csv.sas";
 %include "&PROJECT_ROOT./src/macros/build_star_schema.sas";
 %include "&PROJECT_ROOT./src/macros/check_star_schema.sas";
