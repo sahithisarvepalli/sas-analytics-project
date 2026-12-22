@@ -63,6 +63,9 @@ Usage:   Every pipeline program includes this file first. To change a setting
   %else %do;
     options nomprint nomlogic nosymbolgen;
   %end;
+  /* REMEMBER: a MERGE without BY pairs rows by position and says nothing. With
+     this option it is an ERROR. */
+  options mergenoby=error;
   /* YYYY-MM-DD only: a bad date must stop the run, not turn into today. */
   %if not %sysfunc(prxmatch(/^\d{4}-\d{2}-\d{2}$/, &RUN_DATE.)) %then
     %pipeline_fail(source=pipeline_config, message=RUN_DATE must be YYYY-MM-DD.);
