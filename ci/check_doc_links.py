@@ -11,23 +11,24 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote
 
-CODE = re.compile(r"^(```|~~~).*?^\1|`[^`\n]+`", re.DOTALL | re.MULTILINE)
-LINK = re.compile(r"\]\(([^)\s]+)[^)]*\)")
-HEADING = re.compile(r"^#{1,6} +(.+?)[ #]*$", re.MULTILINE)
+FENCED_CODE = re.compile(r"^(```|~~~).*?^\1", re.DOTALL | re.MULTILINE)
+INLINE_CODE = re.compile(r"`[^`\n]+`")
+LINK = re.compile(r"\]\(([^)\s]+)")
+HEADING = re.compile(r"^#{1,6} +(\S.*)", re.MULTILINE)
 WEB = re.compile(r"[a-z][a-z0-9+.-]*:", re.IGNORECASE)
 
 
 def blank_code(text: str) -> str:
     """Remove code, which may hold example links, but keep the line numbers."""
-    return CODE.sub(lambda m: "\n" * m.group().count("\n"), text)
+    text = FENCED_CODE.sub(lambda m: "\n" * m.group().count("\n"), text)
+    return INLINE_CODE.sub("", text)
 
 
 def anchors(text: str) -> set[str]:
     """The #anchors GitHub makes from the headings; a repeated heading gets -1, -2."""
-    fences_removed = re.sub(r"^(```|~~~).*?^\1", "", text, flags=re.DOTALL | re.MULTILINE)
     found: set[str] = set()
-    for heading in HEADING.findall(fences_removed):
-        words = re.sub(r"\[([^]]*)\]\([^)]*\)", r"\1", heading).lower()
+    for heading in HEADING.findall(FENCED_CODE.sub("", text)):
+        words = re.sub(r"\[([^]]*)\]\([^)]*\)", r"\1", heading.rstrip(" #")).lower()
         base = re.sub(r"[^\w\- ]", "", words).replace(" ", "-")
         name, copy = base, 0
         while name in found:
