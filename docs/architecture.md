@@ -74,7 +74,8 @@ provider IDs must be numbers for now.
 ## The Star Schema
 
 `data/processed/dw/` stays in SAS OnDemand. `client_id` is part of every key except `date_key`,
-because two clients can use the same ID.
+because two clients can use the same ID. [Star schema](star-schema.md) explains the idea, with an example
+query.
 
 | Table | One row per | Holds |
 | --- | --- | --- |
