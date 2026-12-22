@@ -2,15 +2,17 @@
 
 What a SAS OnDemand run hands back to this repo, and what CI checks.
 
-## Now
+## Files
 
 | Path | Written by | CI check |
 | --- | --- | --- |
 | `results/logs/tests/test_fetch_macros.log` | `save_logs.sas` | `ci/check_sas_logs.py` |
 | `results/logs/tests/test_staging.log` | `save_logs.sas` | `ci/check_sas_logs.py` |
+| `results/logs/tests/test_kpi_tables.log` | `save_logs.sas` | `ci/check_sas_logs.py` |
 | `results/logs/src/pipeline/run_pipeline.log` | `save_logs.sas` | `ci/check_sas_logs.py` |
+| `results/data/<client_id>/*.csv` | `export_results.sas` | `ci/check_sas_logs.py` |
 
-All three logs are required. [quality-checks.md](quality-checks.md) lists what CI fails on.
+All logs are required. [quality-checks.md](quality-checks.md) lists what CI fails on.
 `save_logs.sas` starts each log with the commit, the SAS release and the SHA-256 of every source
 file, and ends it with an `END` line.
 
@@ -24,15 +26,29 @@ NOTE: [load_staging] PASS client_b: claims=55500 members=55500 providers=1 paid_
 NOTE: [run_pipeline] DONE. All steps passed for RUN_DATE=<date>.
 ```
 
-## Planned
+## Result Files
 
-KPI files go to `results/data/<client_id>/` with the same columns as the Python project. For
-`client_b` only summaries and the top 10 hospitals are committed; the hospital-level tables stay
-in SAS OnDemand. The pipeline must log one line for each committed file, which CI compares with
-the file:
+| File | Columns | Committed for |
+| --- | --- | --- |
+| `kpis.csv` | `age_band`, `member_region`, `in_network`, `claims`, `paid_total`, `paid_avg` | `region_detail` = `all` |
+| `monthly.csv` | `month`, `member_region`, `in_network`, `claims`, `paid_total` | `region_detail` = `all` |
+| `loss_ratio.csv` | `member_region`, `in_network`, `claims`, `billed_total`, `allowed_total`, `paid_total`, `loss_ratio_pct`, `allowed_ratio_pct` | `region_detail` = `all` |
+| `network_summary.csv` | `in_network`, `claims`, `paid_total`, `paid_avg`, `utilization_pct` | Every client |
+| `diagnosis_summary.csv` | `diagnosis_code`, `claims`, `paid_total`, `paid_avg`, `billed_total` | Every client |
+| `dash_headline.csv` | `claims`, `paid_total`, `paid_avg` | Every client |
+| `dash_monthly.csv` | `month`, `claims`, `paid_total` | Every client |
+| `dash_region_network.csv` | `member_region`, `in_network`, `claims`, `paid_total` | Every client, top 10 regions |
+| `dash_loss_ratio_region.csv` | `member_region`, `billed_total`, `allowed_total`, `paid_total`, `loss_ratio_pct` | Every client, top 10 regions |
+
+The `dash_` files feed the planned charts, so CI never has to sum anything. The top 10 regions are
+those with the highest paid total.
+
+- `month` is the first day of the month, `YYYY-MM-DD`. `in_network` is `True` or `False`.
+- Totals and percentages have two decimals, averages six. A missing value is an empty field.
+- The files hold no run date, so a run on unchanged data leaves them unchanged.
+
+The log has one line for each file, which CI compares with the file:
 
 ```text
-NOTE: [export_results] OUTPUT results/data/client_a/<file>.csv rows=<n> sha256=<64 characters>
+NOTE: [export_results] OUTPUT results/data/client_a/kpis.csv rows=<n> sha256=<64 characters>
 ```
-
-The columns and tolerances are added here with the program that writes them.

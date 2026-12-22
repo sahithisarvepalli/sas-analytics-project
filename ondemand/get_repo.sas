@@ -69,7 +69,7 @@ Usage:   Paste this file once into a new SAS Studio program, save it in your
       call symputx('rc', rc, 'L');
     run;
     %if &rc. ne 0 %then %do;
-      %put %str(E)RROR: [get_repo] Pull failed (rc=&rc.). Usually saved logs changed files the pull also changes. Delete &dir. and submit again.;
+      %put %str(E)RROR: [get_repo] Pull failed (rc=&rc.). Delete &dir. and submit again.;
       %return;
     %end;
     %put NOTE: [get_repo] DONE. Pulled main into &dir..;
@@ -77,7 +77,7 @@ Usage:   Paste this file once into a new SAS Studio program, save it in your
   %end;
 
   %if %sysfunc(fileexist(&dir.)) %then %do;
-    %put %str(E)RROR: [get_repo] &dir. exists but is not a Git copy (uploaded by hand?). Rename or delete it and submit again.;
+    %put %str(E)RROR: [get_repo] &dir. is not a Git copy. Rename or delete it and submit again.;
     %return;
   %end;
 
@@ -87,7 +87,7 @@ Usage:   Paste this file once into a new SAS Studio program, save it in your
     call symputx('rc', rc, 'L');
   run;
   %if &rc. ne 0 %then %do;
-    %put %str(E)RROR: [get_repo] Clone failed (rc=&rc.). Check the URL, or use the upload steps in docs/setup-sas-ondemand.md.;
+    %put %str(E)RROR: [get_repo] Clone failed (rc=&rc.). Check the URL or see docs/troubleshooting.md.;
     %return;
   %end;
 

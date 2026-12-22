@@ -47,8 +47,9 @@ and are never committed.
 | Part | State |
 | --- | --- |
 | Kaggle download, CI checks, dev container, `make sas-run` | Working; logs in `results/logs/` |
-| Shared claim, member and provider tables | Built; CI checks claims and paid totals |
-| KPI files, star schema, high-cost model, dashboard | Planned |
+| Shared claim, member and provider tables | Built; SAS checks claims and paid totals |
+| KPI tables and result files | Built; every table must add up to the claims |
+| Star schema, high-cost model, dashboard | Planned |
 
 ## Documentation
 

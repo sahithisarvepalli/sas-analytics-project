@@ -59,7 +59,7 @@ def check_branch(root: Path) -> str:
     if git(root, "ls-remote", "origin", ref):
         git(root, "fetch", "--quiet", "origin", ref)
         if git(root, "rev-list", "HEAD..FETCH_HEAD"):
-            raise RunError(f"GitHub has newer commits. Run: git pull origin {branch}")
+            raise RunError(f"GitHub has newer commits. Run: git pull --rebase origin {branch}")
     return branch
 
 

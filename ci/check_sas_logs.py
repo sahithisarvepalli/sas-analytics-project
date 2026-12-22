@@ -246,6 +246,11 @@ def check_pipeline_data(root: Path, log: Path, lines: list[str]) -> list[str]:
                     f"{log}: {row['client_id']} was not loaded with {row['expected_rows']} rows"
                 )
     outputs = {m.group(1): m.groups()[1:] for line in lines if (m := OUTPUT_LINE.match(line))}
+    problems += [
+        f"{name}: listed in {log} but not in the repo; run git add results and commit"
+        for name in outputs
+        if not (root / name).is_file()
+    ]
     for path in sorted((root / OUTPUT_ROOT).rglob("*.csv")):
         name = path.relative_to(root).as_posix()
         with path.open(newline="", encoding="utf-8") as f:

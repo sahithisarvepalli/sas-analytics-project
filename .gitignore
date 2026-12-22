@@ -1,5 +1,5 @@
 # Source data and the datasets built from it stay in SAS OnDemand
-data/
+/data/
 
 # Logins
 kaggle.json

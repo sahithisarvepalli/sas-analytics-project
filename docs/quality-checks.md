@@ -12,9 +12,9 @@ proof that they work, and CI checks that the log is there, is clean and belongs 
 | Log is complete | There is no `END` line, or the pipeline did not reach `DONE` |
 | Messages | An `ERROR`, a `WARNING` or a note from the list below is not declared |
 | Input rows | A dataset did not load with the rows in `config/datasets.csv` |
-| Results | A file in `results/data/` differs in rows or SHA-256 from its `OUTPUT` line in the log |
+| Results | A file in `results/data/` differs in rows or SHA-256 from its `OUTPUT` line in the log, or a file the log lists is missing |
 | Privacy | A log holds a user ID or a login, or a file under `data/` is committed |
-| Source style | The SAS linter, header, path or shell-command checks fail, a macro defined as `%macro name;` is called as `%name()`, or a file in `src/macros/` does not match its macro or is not loaded |
+| Source style | The SAS linter, header, path or shell-command checks fail, a macro is defined without `()`, a SAS line is over 120 characters, or a file in `src/macros/` does not match its macro or is not loaded |
 | Docs, scripts and workflow | A link between docs is broken, or the Markdown, shell or workflow lint fails |
 
 SAS itself compares each paid total with `config/datasets.csv`. A difference is an `ERROR` in the log.

@@ -1,7 +1,7 @@
 /*
 Purpose: Turn one client's text columns into typed claim, member and provider
-         tables. The rules below are written in SAS; they follow
-         insurance-analytics-project, so the totals can be compared.
+         tables. Amounts are rounded to cents per row and a missing birth
+         date is derived from the age.
 Inputs:  source= dataset from read_mapped_csv.sas; as_of= run date,
          YYYY-MM-DD.
 Outputs: claims=, members= and providers= datasets. Global STAGE_PROBLEM
@@ -44,9 +44,9 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
     service_date = input(raw_service_date, ?? yymmdd10.);
     effective_date = input(raw_effective_date, ?? yymmdd10.);
 
-    /* REMEMBER: ROUND(x, 0.01) rounds halves away from zero, like the
-       NUMERIC(12,2) columns of the Python project. Each row is rounded before
-       any total, or the totals differ by cents. */
+    /* REMEMBER: ROUND(x, 0.01) rounds halves away from zero; ROUNDE
+       rounds them to the even digit. Each row is rounded before any total,
+       or the totals differ by cents. */
     billed_amount = input(raw_billed_amount, ?? 32.);
     allowed_amount = input(raw_allowed_amount, ?? 32.);
     paid_amount = input(raw_paid_amount, ?? 32.);
@@ -92,7 +92,7 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
     end;
 
     /* REMEMBER: whole days / 365, not YRDIF. It drifts from the birthday by
-       the leap days, but the Python project counts age this way. */
+       the leap days, but it matches a birth date derived from an age above. */
     if dob ne . then age = floor((&as_of_date. - dob) / 365);
 
     if last then do;

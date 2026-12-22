@@ -71,6 +71,13 @@ def test_unfinished_log_fails(repo: Path) -> None:
     assert "did not reach DONE" in problems(repo)
 
 
+def test_result_file_that_was_not_committed_fails(repo: Path) -> None:
+    save_log(
+        repo, f"NOTE: [export_results] OUTPUT results/data/a/kpis.csv rows=1 sha256={'0' * 64}"
+    )
+    assert "not in the repo" in problems(repo)
+
+
 def test_login_in_log_fails_without_printing_it(repo: Path) -> None:
     secret = "KGAT_" + "a1" * 12
     save_log(repo, f"NOTE: {secret}")

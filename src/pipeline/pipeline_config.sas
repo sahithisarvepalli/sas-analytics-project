@@ -52,6 +52,8 @@ Usage:   Every pipeline program includes this file first. To change a setting
 %include "&PROJECT_ROOT./src/macros/read_config.sas";
 %include "&PROJECT_ROOT./src/macros/read_mapped_csv.sas";
 %include "&PROJECT_ROOT./src/macros/stage_client.sas";
+%include "&PROJECT_ROOT./src/macros/summarize_claims.sas";
+%include "&PROJECT_ROOT./src/macros/write_csv.sas";
 %include "&PROJECT_ROOT./src/macros/expect.sas";
 
 %macro set_pipeline_options();
@@ -61,6 +63,9 @@ Usage:   Every pipeline program includes this file first. To change a setting
   %else %do;
     options nomprint nomlogic nosymbolgen;
   %end;
+  /* REMEMBER: a MERGE without BY pairs rows by position and says nothing. With
+     this option it is an ERROR. */
+  options mergenoby=error;
   /* YYYY-MM-DD only: a bad date must stop the run, not turn into today. */
   %if not %sysfunc(prxmatch(/^\d{4}-\d{2}-\d{2}$/, &RUN_DATE.)) %then
     %pipeline_fail(source=pipeline_config, message=RUN_DATE must be YYYY-MM-DD.);

@@ -3,8 +3,9 @@ Purpose: Run the pipeline end to end. The run order lives here, so program
          names say what each step does instead of carrying a number.
 Inputs:  config/datasets.csv, the Kaggle datasets it names, and
          config/column_map.csv.
-Outputs: data/raw/<client>/ and data/processed/staging/ (git-ignored). Ends with NOTE: [run_pipeline] DONE
-         or an ERROR line; after a failed step the later steps are skipped.
+Outputs: data/raw/<client>/ and data/processed/ (git-ignored), and
+         results/data/<client>/. Ends with NOTE: [run_pipeline] DONE or an
+         ERROR line; after a failed step the later steps are skipped.
 Usage:   Submit ondemand/save_logs.sas, which runs this file and saves its log.
 */
 %include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
@@ -22,6 +23,9 @@ Usage:   Submit ondemand/save_logs.sas, which runs this file and saves its log.
 /* 2. Read each file into the common columns, then build the shared tables. */
 %run_step(ingest_source_files)
 %run_step(load_staging)
+/* 3. Summarize the claims, then write the files that are committed. */
+%run_step(build_kpi_tables)
+%run_step(export_results)
 
 %macro finish_pipeline();
   %if &PIPELINE_STATUS. = OK %then
