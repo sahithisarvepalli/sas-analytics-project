@@ -1,0 +1,60 @@
+# Quality Checks
+
+CI has no SAS, so it cannot run the programs. A log saved from a real SAS OnDemand run is the
+proof that they work, and CI checks that the log is there, is clean and belongs to this code.
+
+## What CI Fails On
+
+| Check | Fails when |
+| --- | --- |
+| Log is there | `run_pipeline.sas` or a `tests/test_*.sas` program has no saved log |
+| Log is for this code | A source file's SHA-256 in the log differs from the file in the repo |
+| Log is complete | There is no `END` line, or the pipeline did not reach `DONE` |
+| Messages | An `ERROR`, a `WARNING` or a note from the list below is not declared |
+| Input rows | A dataset did not load with the rows in `config/datasets.csv` |
+| Results | A file in `results/data/` differs in rows or SHA-256 from its `OUTPUT` line in the log |
+| Privacy | A log holds a user ID or a login, or a file under `data/` is committed |
+| Source style | The SAS linter, header, path or shell-command checks fail |
+
+A change to docs or CI alone needs no new run, because the hashes still match. A change to a
+macro, `pipeline_config.sas` or a program needs one.
+
+The log also shows the commit and the SAS release. They are there for a reader; CI relies on the
+hashes, because a file edited in SAS Studio keeps the same commit. None of this stops someone who
+edits a log on purpose. It catches forgotten, outdated and partial runs.
+
+## Notes That Fail
+
+SAS reports many data bugs as a `NOTE`, not an `ERROR`:
+
+- `is uninitialized`
+- `repeats of BY values`
+- `values have been converted`
+- `Missing values were generated`
+- `Invalid data`, `Invalid argument`, `LOST CARD`
+- `Division by zero`, `Mathematical operations could not be performed`
+- `went to a new line`, `lines were truncated`, `W.D format was too small`
+- `Cartesian product`
+- `stopped processing this step`, `DATA STEP stopped`
+
+If the message is intended, declare it in the program with its count:
+
+```text
+EXPECT-LOG: 1 NOTE Missing values were generated
+```
+
+## Notes to Read
+
+CI prints these as `review:` lines and does not fail, because they are often correct: duplicate
+keys deleted, rows left out for missing values, `requires remerging`, and data sets with 0
+observations.
+
+Also look at the run time and at row counts that change between steps.
+
+## Where the Note List Comes From
+
+- [PharmaSUG 2026, AP-011](https://pharmasug.org/proceedings/2026/AP/PharmaSUG-2026-AP-011.pdf)
+- [PharmaSUG 2026, AP-267](https://pharmasug.org/proceedings/2026/AP/PharmaSUG-2026-AP-267.pdf)
+- [SAS Global Forum 2016, 10240](https://support.sas.com/resources/papers/proceedings16/10240-2016.pdf)
+
+The Cartesian product note and the split between failing and review are this project's choice.

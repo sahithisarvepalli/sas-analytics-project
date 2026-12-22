@@ -22,7 +22,9 @@ has no SAS and only checks what comes back.
   hardcode either.
 - Every `.sas` file starts with `Purpose:`, `Inputs:`, `Outputs:`, `Usage:`.
 - Report a failure with `%pipeline_fail`, not `%abort`, so the saved log is closed properly.
-- Declare each `ERROR:` or `WARNING:` a program triggers on purpose with `EXPECT-LOG:`.
+- Declare each `ERROR:`, `WARNING:` or failing `NOTE:` a program triggers on purpose with
+  `EXPECT-LOG:`. `docs/quality-checks.md` lists the notes.
+- After changing SAS code or `config/`, CI stays red until Kris reruns it and commits the logs.
 - Mark techniques worth remembering with `/* REMEMBER: ... */`.
 - Never write or edit a `.log`. Kris runs the program in SAS OnDemand.
 - Never print a login. Macro tracing stays off around the Kaggle step.

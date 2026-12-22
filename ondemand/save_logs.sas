@@ -29,6 +29,52 @@ options set=PROJECT_ROOT="&REPO_DIR.";
   %end;
 %mend save_logs_mkdirs;
 
+/* Start the log with what ran: the commit, the SAS release and the SHA-256 of
+   each source file. CI compares the hashes with the files in the repo.
+   REMEMBER: a commit ID alone does not prove what ran, because a file edited
+   in SAS Studio keeps the same commit. A hash of the file does. */
+%macro save_logs_run_info(program);
+  data _null_;
+    length file line $ 400 commit $ 40;
+    commit = 'unknown';
+    file = "&REPO_DIR./.git/HEAD";
+    if fileexist(file) then do;
+      /* FILEVAR= opens the file named in FILE, and the next one when it changes. */
+      infile git filevar=file truncover;
+      input line $400.;
+      if line =: 'ref: ' then do;
+        file = cats("&REPO_DIR./.git/", substr(line, 6));
+        if fileexist(file) then input line $400.;
+      end;
+      if prxmatch('/^[0-9a-f]{40}\s*$/', line) then commit = line;
+    end;
+    put "NOTE: [save_log] START &program. commit=" commit "sas=&sysvlong.";
+    stop;
+  run;
+  data _null_;
+    length folder $ 40 path $ 400 sha256 $ 64;
+    path = "&program..sas";
+    link print_hash;
+    do folder = 'src/pipeline', 'src/macros', 'config';
+      rc = filename('_src', cats("&REPO_DIR./", folder));
+      did = dopen('_src');
+      if did > 0 then do;
+        do i = 1 to dnum(did);
+          path = catx('/', folder, dread(did, i));
+          if scan(path, -1, '.') in ('sas', 'csv') and path ne "&program..sas" then link print_hash;
+        end;
+        rc = dclose(did);
+      end;
+      rc = filename('_src');
+    end;
+    stop;
+    print_hash:
+      sha256 = lowcase(hashing_file('sha256', cats("&REPO_DIR./", path)));
+      put 'NOTE: [save_log] SOURCE ' path 'sha256=' sha256;
+    return;
+  run;
+%mend save_logs_run_info;
+
 /* Run one program, path relative to the repo and without .sas. */
 %macro save_log(program);
   %local name folder;
@@ -36,8 +82,13 @@ options set=PROJECT_ROOT="&REPO_DIR.";
   %if %length(&name.) < %length(&program.) %then
     %let folder = %substr(&program., 1, %eval(%length(&program.) - %length(&name.) - 1));
   %save_logs_mkdirs(results/logs/&folder.)
+  /* 256 is the widest log line, so long messages are not split over lines. */
+  options linesize=256;
   proc printto log="&REPO_DIR./results/logs/&program..log" new; run;
+  %save_logs_run_info(&program.)
   %include "&REPO_DIR./&program..sas";
+  /* CI fails without this line: the log was cut off. */
+  %put NOTE: [save_log] END &program.;
   proc printto; run;
   /* The LOG tab shows nothing while a program runs, so say how it went. */
   data _null_;

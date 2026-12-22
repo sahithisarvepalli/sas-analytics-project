@@ -14,6 +14,7 @@ REQUIRED_PATHS = [
     "docs/architecture.md",
     "docs/output-contract.md",
     "docs/python-to-sas-mapping.md",
+    "docs/quality-checks.md",
     "docs/setup-sas-ondemand.md",
     "ondemand/check_setup.sas",
     "ondemand/get_repo.sas",

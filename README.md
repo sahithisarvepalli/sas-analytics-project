@@ -44,6 +44,7 @@ SAS downloads the Kaggle files itself. They stay in SAS OnDemand and are never c
 - **Architecture and Data Flow:** [docs/architecture.md](docs/architecture.md)
 - **SAS OnDemand Setup & Execution:** [docs/setup-sas-ondemand.md](docs/setup-sas-ondemand.md)
 - **Python-to-SAS Logic Mapping:** [docs/python-to-sas-mapping.md](docs/python-to-sas-mapping.md)
+- **Quality Checks:** [docs/quality-checks.md](docs/quality-checks.md)
 - **Output Schemas & CI Contract:** [docs/output-contract.md](docs/output-contract.md)
 
 ---

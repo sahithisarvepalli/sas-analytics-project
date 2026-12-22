@@ -70,4 +70,6 @@ Submit these before `save_logs.sas`:
 | `[get_repo] Clone failed` | On GitHub choose **Code**, **Download ZIP**, and upload the files to `sas-analytics-project` with the same folders |
 | `Download with the login failed too` | Download the dataset from Kaggle, upload the CSV to `data/raw/<client_id>/`, and run again |
 | `rows where config/datasets.csv expects` | Kaggle published a new version: check it, then update `config/datasets.csv` |
+| CI: `missing` or `stale` | Run `save_logs.sas` from this branch again and commit both logs |
+| CI: `not declared with EXPECT-LOG` | Fix the program, or declare the message if it is intended ([quality-checks.md](quality-checks.md)) |
 | The **LOG** tab stays empty | Submit `proc printto; run;` |
