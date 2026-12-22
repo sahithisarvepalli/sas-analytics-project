@@ -2,7 +2,7 @@
   "name": "SAS Analytics Project",
   "image": "mcr.microsoft.com/devcontainers/python:3.11",
   "features": {
-    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+    "ghcr.io/devcontainers/features/node:1": { "version": "24" }
   },
   "workspaceFolder": "/workspaces/sas-analytics-project",
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/sas-analytics-project,type=bind",
