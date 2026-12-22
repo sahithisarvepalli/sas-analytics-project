@@ -26,6 +26,8 @@ Usage:   Submit ondemand/save_logs.sas, which runs this file and saves its log.
 /* 3. Summarize the claims, then write the files that are committed. */
 %run_step(build_kpi_tables)
 %run_step(export_results)
+/* 4. Build the star schema that stays in SAS OnDemand. */
+%run_step(load_star_schema)
 
 %macro finish_pipeline();
   %if &PIPELINE_STATUS. = OK %then

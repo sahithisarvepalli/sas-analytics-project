@@ -114,4 +114,5 @@ options notes source;
 %save_log(tests/test_fetch_macros)
 %save_log(tests/test_staging)
 %save_log(tests/test_kpi_tables)
+%save_log(tests/test_star_schema)
 %save_log(src/pipeline/run_pipeline)

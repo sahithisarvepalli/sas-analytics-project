@@ -11,7 +11,7 @@ program is in this repo.
 | KPI tables | pandas | `build_kpi_tables.sas` with `PROC SQL` | Built |
 | Write the result files | pandas | `export_results.sas` with a `DATA` step | Built |
 | High-cost model | scikit-learn logistic regression | `score_high_cost_members.sas` with `PROC LOGISTIC` | Planned |
-| Star schema | DuckDB | `load_star_schema.sas` | Planned |
+| Star schema | DuckDB | `load_star_schema.sas` with `PROC SQL` checks | Built |
 | Dashboard | Plotly | CI draws the committed SAS results | Planned |
 
 The model makes its own train and test split in SAS and reads no split from Python.

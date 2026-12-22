@@ -9,6 +9,7 @@ What a SAS OnDemand run hands back to this repo, and what CI checks.
 | `results/logs/tests/test_fetch_macros.log` | `save_logs.sas` | `ci/check_sas_logs.py` |
 | `results/logs/tests/test_staging.log` | `save_logs.sas` | `ci/check_sas_logs.py` |
 | `results/logs/tests/test_kpi_tables.log` | `save_logs.sas` | `ci/check_sas_logs.py` |
+| `results/logs/tests/test_star_schema.log` | `save_logs.sas` | `ci/check_sas_logs.py` |
 | `results/logs/src/pipeline/run_pipeline.log` | `save_logs.sas` | `ci/check_sas_logs.py` |
 | `results/data/<client_id>/*.csv` | `export_results.sas` | `ci/check_sas_logs.py` |
 
