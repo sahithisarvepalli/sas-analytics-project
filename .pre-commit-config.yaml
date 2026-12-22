@@ -15,6 +15,13 @@ repos:
 
   - repo: local
     hooks:
+      # Stops source data, small groups and logins before they reach GitHub.
+      - id: guardrails
+        name: check for source data, small groups and logins
+        entry: python ci/check_repo_guardrails.py
+        language: system
+        always_run: true
+        pass_filenames: false
       # Tool versions live in the Makefile and ci/requirements.txt, so a commit and CI agree.
       - id: lint-python
         name: lint Python
