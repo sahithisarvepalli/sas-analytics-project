@@ -1,7 +1,6 @@
 # Dev Container
 
-A ready VS Code setup for editing, linting and running the SAS code. It follows the one in
-[`sas-modernization-lab`](https://github.com/sahithisarvepalli/sas-modernization-lab).
+A ready VS Code setup for editing, linting and running the SAS code.
 
 ## Start It
 
