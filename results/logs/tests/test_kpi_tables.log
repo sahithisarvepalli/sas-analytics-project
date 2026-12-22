@@ -1,274 +1,157 @@
 NOTE: PROCEDURE PRINTTO used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              113.82k
-      OS Memory           18864.00k
-      Timestamp           12/22/2026 01:14:13 PM
-      Step Count                        128  Switch Count  0
-      Page Faults                       0
-      Page Reclaims                     16
-      Page Swaps                        0
-      Voluntary Context Switches        8
-      Involuntary Context Switches      0
-      Block Input Operations            0
-      Block Output Operations           0
+      cpu time            0.00 seconds
       
 
 
-NOTE: [save_log] START tests/test_kpi_tables commit=ef68e57ba55f2b8a754a7f4fb10cf19ee21123b1 sas=9.04.01M9P060525
+NOTE: [save_log] START tests/test_kpi_tables commit=d6c5abdf76fc6d7dfe92b3e530749511982da192 sas=9.04.01M9P060525
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              414.32k
-      OS Memory           18864.00k
-      Timestamp           12/22/2026 01:14:13 PM
-      Step Count                        129  Switch Count  0
-      Page Faults                       0
-      Page Reclaims                     14
-      Page Swaps                        0
-      Voluntary Context Switches        0
-      Involuntary Context Switches      0
-      Block Input Operations            0
-      Block Output Operations           0
+      cpu time            0.00 seconds
       
 
 
-NOTE: [save_log] SOURCE tests/test_kpi_tables.sas sha256=27f176263cd5f96bcde6f787c16fb944e189814e7048c3b29707fd9cca03a639
-NOTE: [save_log] SOURCE src/pipeline/build_kpi_tables.sas sha256=805379884d0e8bc13b2ac6df71b296a75d5d0fd4e8204bb4f85a0015abd4eb31
-NOTE: [save_log] SOURCE src/pipeline/export_results.sas sha256=0766aad7661537928f6aa353bd99dd938a0944518afb079f1f8a59ada5c39bb6
-NOTE: [save_log] SOURCE src/pipeline/fetch_kaggle_data.sas sha256=d30b5a2e2e7ca39c58228abaa137dd2f49b934206890f18d1b0fc0e818834694
-NOTE: [save_log] SOURCE src/pipeline/ingest_source_files.sas sha256=76384e537bafe4863b8ef186a329322160926f7b4e268a0619446ba189b74d37
-NOTE: [save_log] SOURCE src/pipeline/load_staging.sas sha256=573470693b366fe26cb7f37056778804bcd5826e744991f907711784dff73d33
-NOTE: [save_log] SOURCE src/pipeline/load_star_schema.sas sha256=bf74d9b08faae4abadcdabf807bbe3e1d3bd223174c351a29767d587689368fd
-NOTE: [save_log] SOURCE src/pipeline/pipeline_config.sas sha256=2a79da581cc3d19c14cb1d6be409446ca23a629b816e939443384910e43e94a3
-NOTE: [save_log] SOURCE src/pipeline/run_pipeline.sas sha256=7c286af0dbdf5be06a2ca94b92396ae4d40670289bef9e752ba5bba001de8464
-NOTE: [save_log] SOURCE src/pipeline/score_high_cost_members.sas sha256=9f0ed6fcda5594abb53bc71ec639cff3c631f5f7dc5c06fda98721f6a92c5d68
+NOTE: [save_log] SOURCE tests/test_kpi_tables.sas sha256=6248f3bc4bbc6bf3c1043f92a28bfa687ec3c9ba84fb5a8ebc257bbb0d91516c
+NOTE: [save_log] SOURCE ondemand/save_logs.sas sha256=50f616a82a29648db245f61fee1f667adb8904b4a07b650121463833f994da5a
+NOTE: [save_log] SOURCE src/pipeline/build_kpi_tables.sas sha256=2093f587546ab037db67acfcaff861920e2a83a4682e524d7ddf526cf4557ed8
+NOTE: [save_log] SOURCE src/pipeline/export_results.sas sha256=131f2ac1f5f44668b8885ffe9f3588640b7fd058817ec315580e7dbfbe54ffca
+NOTE: [save_log] SOURCE src/pipeline/fetch_kaggle_data.sas sha256=bb3b670a480a9f68e958911beb2063a2f16e079b3206f5c6354061a06c836c38
+NOTE: [save_log] SOURCE src/pipeline/ingest_source_files.sas sha256=ef3c4c8278522d7ec80138d9c9991fff77a36c92a77e84ec134205f63e45ad47
+NOTE: [save_log] SOURCE src/pipeline/load_staging.sas sha256=fd624073d1032214abf7ae492ebf0e6ca0ebb48d41b6f26ea9208e5927d58467
+NOTE: [save_log] SOURCE src/pipeline/load_star_schema.sas sha256=fff012c5e57e9ba77f5fac7a2b84fa8ea9c350eab8e515edb020d7efe24ef542
+NOTE: [save_log] SOURCE src/pipeline/pipeline_config.sas sha256=de146e1f3cc63db8e7c3913214d93d4742b54428609be1a6133513293cea6ec8
+NOTE: [save_log] SOURCE src/pipeline/run_pipeline.sas sha256=21b501c103c433bd7810ce00d3c589afe20f330dfd07d8100a46fd1c8e37381d
+NOTE: [save_log] SOURCE src/pipeline/score_high_cost_members.sas sha256=16262f5bd92cbcbddc5547533dc25644b57aae41b777f436522a7c94e25932f3
 NOTE: [save_log] SOURCE src/macros/build_star_schema.sas sha256=066eca9fdaed6a7b84cf833074e3ca6db23c816b0be31e163dd17f2b397a8f36
-NOTE: [save_log] SOURCE src/macros/check_csv_file.sas sha256=bbf0a71315567a5d00db815ddc486d1a31c653bfe2d29d911610062080b4e334
+NOTE: [save_log] SOURCE src/macros/check_csv_file.sas sha256=70acf021a10731cdb197394710e92fdb29fd8f6d58fdcf3a23887c05f39a9454
 NOTE: [save_log] SOURCE src/macros/check_star_schema.sas sha256=576f7d1e28eafbae0ac56498272ce8802cb99f07b41ee12f8daf77b08d3a42a8
 NOTE: [save_log] SOURCE src/macros/download_file.sas sha256=80dac0235932ffdde2e96f0415073f8412970efc0b07907324c71740a3c48b30
 NOTE: [save_log] SOURCE src/macros/evaluate_predictions.sas sha256=0a39a4e42aa055fd26f11bc18479e4fd38019d138234fee34d8bb249b0c4c29d
 NOTE: [save_log] SOURCE src/macros/expect.sas sha256=20f402b661ed07218535f0af6eaf00f1b2b2579f3fc166568c1823f51f129046
 NOTE: [save_log] SOURCE src/macros/extract_from_zip.sas sha256=2a28838bfef5b69c168108056a7fa7f9f5bba630efb99483a994c5815493fff4
+NOTE: [save_log] SOURCE src/macros/fail_on_sas_error.sas sha256=607602ae26e5f9b262a203c3a66d468d9fd03092d27c58697ce98eb9806380e8
 NOTE: [save_log] SOURCE src/macros/fit_high_cost_model.sas sha256=9cc053fa48fbb5d81c254b7114347b0464d6317b4efa7083b9c64556f66c25f9
+NOTE: [save_log] SOURCE src/macros/hide_small_groups.sas sha256=756aa169b87792819e0a8421fb307661dcb2a341e2f5a5e996d4b3eeb2d5c6ab
 NOTE: [save_log] SOURCE src/macros/make_age_band_format.sas sha256=dc5246fda6a1b54981a76e83b379fe199d3429bc99fa722b1c3e6f3fae01549a
 NOTE: [save_log] SOURCE src/macros/make_folders.sas sha256=6fdbfc3fba7286e6a72ccc6940071b0e970642fd5cb5238f87ff76e62097c82f
 NOTE: [save_log] SOURCE src/macros/pipeline_fail.sas sha256=85137fb8b123771417c354f12c2461eb35c4086e235a7ffd71b4527f69378928
 NOTE: [save_log] SOURCE src/macros/quantile_linear.sas sha256=7cc7c6e53af4a93ca52fc9ee356597f8c1e9d814f2322f595daf685531a0e25d
-NOTE: [save_log] SOURCE src/macros/read_config.sas sha256=ac27a56a1fe1ef77934b21f0c5b26ab93ab83ba30dccbe5de82ee5f625b76650
+NOTE: [save_log] SOURCE src/macros/read_config.sas sha256=97f43ac9a2207bed0842117d4b32b78ba6119a39b83b006aabc27d7fce8431a0
 NOTE: [save_log] SOURCE src/macros/read_kaggle_login.sas sha256=08a2ac973c02b75624f0047579f5069cf4237f96bddb9d23141690eda7d2883e
-NOTE: [save_log] SOURCE src/macros/read_mapped_csv.sas sha256=7fcc63bdc2d690624ac5ce185dfc56054ea40ab38a7cbc5b5e2040ea7037c964
+NOTE: [save_log] SOURCE src/macros/read_mapped_csv.sas sha256=b12a98c5b67202211c40ab1b8b7135ccad7957a03ab6dc687947c95ccc08401f
 NOTE: [save_log] SOURCE src/macros/replace_star_schema.sas sha256=44141ff09f0d620b4acaa709ee789d1d678760bfb6eeab4621955fcc13657f51
-NOTE: [save_log] SOURCE src/macros/stage_client.sas sha256=69ce50158fc484a7ccb60edf36ce1314457f3c46776d1772bfecafdb54f5f1b3
-NOTE: [save_log] SOURCE src/macros/summarize_claims.sas sha256=0bd6e48996990e44eafb6590f1b14c82b58918fdc0c7526217d9cc8f3bb6ad41
+NOTE: [save_log] SOURCE src/macros/stage_client.sas sha256=e4b4af68cbe98348fbacc221b1df3033609c0f9a4d82424e6ac905a5a89d0198
+NOTE: [save_log] SOURCE src/macros/summarize_claims.sas sha256=b22570f1ec30fbf3c6da9b6eb2c29ccb0cee17578a1e3a8555c5c7889499d9ac
 NOTE: [save_log] SOURCE src/macros/write_csv.sas sha256=6c1fb0d4be24c89d2e4713368eccc4743926d7d384a4da9f29ac25be7588507c
-NOTE: [save_log] SOURCE config/column_map.csv sha256=af06959a5ec74e0e9c2fb937cc813774b86331f9b3e07381ffdbf742107efd4a
-NOTE: [save_log] SOURCE config/datasets.csv sha256=6f200525e13fb9fb8740c63a1f7f7c550dd56c374860ff66e825d8365d4401ef
+NOTE: [save_log] SOURCE config/column_map.csv sha256=a445a5824d28279b75ac23441dbb88732e64d5666275acc16e747b5c700b0675
+NOTE: [save_log] SOURCE config/datasets.csv sha256=60e4c07baa79a4d5dc5e01d11367e36bf21b3d7ff8d0fe2b5f4f3ab594108dfa
 NOTE: DATA statement used (Total process time):
       real time           0.01 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.01 seconds
-      memory              613.56k
-      OS Memory           18864.00k
-      Timestamp           12/22/2026 01:14:13 PM
-      Step Count                        130  Switch Count  0
-      Page Faults                       0
-      Page Reclaims                     69
-      Page Swaps                        0
-      Voluntary Context Switches        73
-      Involuntary Context Switches      0
-      Block Input Operations            0
-      Block Output Operations           16
+      cpu time            0.01 seconds
       
 
 NOTE: [pipeline_config] PROJECT_ROOT=~/sas-analytics-run RUN_DATE=2026-12-22 status=OK
+NOTE: Format AGE_BAND has been output.
 
-NOTE: The file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/member.csv" is:
-      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/member.csv,
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/member.csv" is:
+      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/member.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:14:13
+      Last Modified=22Dec2026:14:51:43
 
-NOTE: 6 records were written to the file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/member.csv".
+NOTE: 6 records were written to the file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/member.csv".
       The minimum record length was 10.
       The maximum record length was 21.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              317.07k
-      OS Memory           19120.00k
-      Timestamp           12/22/2026 01:14:13 PM
-      Step Count                        131  Switch Count  0
-      Page Faults                       0
-      Page Reclaims                     14
-      Page Swaps                        0
-      Voluntary Context Switches        0
-      Involuntary Context Switches      0
-      Block Input Operations            0
-      Block Output Operations           8
+      cpu time            0.01 seconds
       
 
 
-NOTE: The infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/member.csv" is:
-      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/member.csv,
+NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/member.csv" is:
+      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/member.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:14:13,
+      Last Modified=22Dec2026:14:51:43,
       File Size (bytes)=91
 
-NOTE: 6 records were read from the infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/member.csv".
+NOTE: 6 records were read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/member.csv".
       The minimum record length was 10.
       The maximum record length was 21.
-NOTE: The data set WORK.T_MEMBER has 6 observations and 4 variables.
+NOTE: The data set WORK.T_MEMBER has 6 observations and 5 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              611.78k
-      OS Memory           19380.00k
-      Timestamp           12/22/2026 01:14:13 PM
-      Step Count                        132  Switch Count  2
-      Page Faults                       0
-      Page Reclaims                     78
-      Page Swaps                        0
-      Voluntary Context Switches        8
-      Involuntary Context Switches      0
-      Block Input Operations            0
-      Block Output Operations           264
+      cpu time            0.00 seconds
       
 
 
-NOTE: The file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/provider.csv" is:
-      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/provider.csv,
+NOTE: The file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/provider.csv" is:
+      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/provider.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:14:13
+      Last Modified=22Dec2026:14:51:43
 
-NOTE: 3 records were written to the file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/provider.csv".
+NOTE: 3 records were written to the file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/provider.csv".
       The minimum record length was 5.
       The maximum record length was 5.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              316.20k
-      OS Memory           19120.00k
-      Timestamp           12/22/2026 01:14:13 PM
-      Step Count                        133  Switch Count  0
-      Page Faults                       0
-      Page Reclaims                     14
-      Page Swaps                        0
-      Voluntary Context Switches        0
-      Involuntary Context Switches      0
-      Block Input Operations            0
-      Block Output Operations           8
+      cpu time            0.00 seconds
       
 
 
-NOTE: The infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/provider.csv" is:
-      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/provider.csv,
+NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/provider.csv" is:
+      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/provider.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:14:13,
+      Last Modified=22Dec2026:14:51:43,
       File Size (bytes)=18
 
-NOTE: 3 records were read from the infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/provider.csv".
+NOTE: 3 records were read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/provider.csv".
       The minimum record length was 5.
       The maximum record length was 5.
 NOTE: The data set WORK.T_PROVIDER has 3 observations and 3 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              609.89k
-      OS Memory           19380.00k
-      Timestamp           12/22/2026 01:14:13 PM
-      Step Count                        134  Switch Count  2
-      Page Faults                       0
-      Page Reclaims                     78
-      Page Swaps                        0
-      Voluntary Context Switches        8
-      Involuntary Context Switches      0
-      Block Input Operations            0
-      Block Output Operations           264
+      cpu time            0.00 seconds
       
 
 
-NOTE: The file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/claim.csv" is:
-      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/claim.csv,
+NOTE: The file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/claim.csv" is:
+      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/claim.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:14:13
+      Last Modified=22Dec2026:14:51:43
 
-NOTE: 6 records were written to the file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/claim.csv".
+NOTE: 6 records were written to the file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/claim.csv".
       The minimum record length was 29.
       The maximum record length was 33.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              317.07k
-      OS Memory           19120.00k
-      Timestamp           12/22/2026 01:14:13 PM
-      Step Count                        135  Switch Count  0
-      Page Faults                       0
-      Page Reclaims                     14
-      Page Swaps                        0
-      Voluntary Context Switches        0
-      Involuntary Context Switches      0
-      Block Input Operations            0
-      Block Output Operations           8
+      cpu time            0.00 seconds
       
 
 
-NOTE: The infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/claim.csv" is:
-      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/claim.csv,
+NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/claim.csv" is:
+      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/claim.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:14:13,
+      Last Modified=22Dec2026:14:51:43,
       File Size (bytes)=191
 
-NOTE: 6 records were read from the infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/claim.csv".
+NOTE: 6 records were read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/claim.csv".
       The minimum record length was 29.
       The maximum record length was 33.
 NOTE: The data set WORK.T_CLAIM has 6 observations and 9 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              616.65k
-      OS Memory           19380.00k
-      Timestamp           12/22/2026 01:14:13 PM
-      Step Count                        136  Switch Count  2
-      Page Faults                       0
-      Page Reclaims                     78
-      Page Swaps                        0
-      Voluntary Context Switches        8
-      Involuntary Context Switches      0
-      Block Input Operations            0
-      Block Output Operations           272
-      
-
-NOTE: Format AGE_BAND has been output.
-
-NOTE: PROCEDURE FORMAT used (Total process time):
-      real time           0.00 seconds
-      user cpu time       0.01 seconds
-      system cpu time     0.00 seconds
-      memory              156.23k
-      OS Memory           19120.00k
-      Timestamp           12/22/2026 01:14:13 PM
-      Step Count                        137  Switch Count  2
-      Page Faults                       0
-      Page Reclaims                     23
-      Page Swaps                        0
-      Voluntary Context Switches        13
-      Involuntary Context Switches      0
-      Block Input Operations            0
-      Block Output Operations           56
+      cpu time            0.01 seconds
       
 
 NOTE: Table WORK._CLAIMS created, with 6 rows and 10 columns.
@@ -293,19 +176,7 @@ NOTE: Table WORK._REGIONS created, with 3 rows and 7 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.03 seconds
-      user cpu time       0.02 seconds
-      system cpu time     0.02 seconds
-      memory              6118.12k
-      OS Memory           25024.00k
-      Timestamp           12/22/2026 01:14:13 PM
-      Step Count                        138  Switch Count  21
-      Page Faults                       0
-      Page Reclaims                     1835
-      Page Swaps                        0
-      Voluntary Context Switches        116
-      Involuntary Context Switches      10
-      Block Input Operations            0
-      Block Output Operations           2720
+      cpu time            0.04 seconds
       
 
 
@@ -313,19 +184,7 @@ NOTE: There were 3 observations read from the data set WORK._REGIONS.
 NOTE: The data set WORK.DASH_LOSS_RATIO_REGION has 3 observations and 7 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              876.10k
-      OS Memory           19640.00k
-      Timestamp           12/22/2026 01:14:13 PM
-      Step Count                        139  Switch Count  2
-      Page Faults                       0
-      Page Reclaims                     112
-      Page Swaps                        0
-      Voluntary Context Switches        8
-      Involuntary Context Switches      0
-      Block Input Operations            0
-      Block Output Operations           264
+      cpu time            0.00 seconds
       
 
 NOTE: Table WORK.DASH_REGION_NETWORK created, with 4 rows and 5 columns.
@@ -336,19 +195,7 @@ NOTE: Table WORK._TOTALS created, with 10 rows and 3 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.01 seconds
-      user cpu time       0.01 seconds
-      system cpu time     0.01 seconds
-      memory              6874.20k
-      OS Memory           25544.00k
-      Timestamp           12/22/2026 01:14:13 PM
-      Step Count                        140  Switch Count  6
-      Page Faults                       0
-      Page Reclaims                     829
-      Page Swaps                        0
-      Voluntary Context Switches        34
-      Involuntary Context Switches      3
-      Block Input Operations            0
-      Block Output Operations           816
+      cpu time            0.02 seconds
       
 
 
@@ -359,37 +206,13 @@ NOTE: Deleting WORK._EXPECTED (memtype=DATA).
 NOTE: Deleting WORK._TOTALS (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.01 seconds
-      system cpu time     0.00 seconds
-      memory              351.98k
-      OS Memory           19380.00k
-      Timestamp           12/22/2026 01:14:13 PM
-      Step Count                        141  Switch Count  10
-      Page Faults                       0
-      Page Reclaims                     48
-      Page Swaps                        0
-      Voluntary Context Switches        40
-      Involuntary Context Switches      1
-      Block Input Operations            0
-      Block Output Operations           8
+      cpu time            0.00 seconds
       
 
 NOTE: [test_kpi_tables] PASS 1 tables that add up have no problem
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              5598.64k
-      OS Memory           24504.00k
-      Timestamp           12/22/2026 01:14:13 PM
-      Step Count                        142  Switch Count  0
-      Page Faults                       0
-      Page Reclaims                     271
-      Page Swaps                        0
-      Voluntary Context Switches        11
-      Involuntary Context Switches      1
-      Block Input Operations            0
-      Block Output Operations           0
+      cpu time            0.00 seconds
       
 
 NOTE: [test_kpi_tables] PASS 2 band edges belong to the lower band and age 0 has none
@@ -399,76 +222,40 @@ NOTE: [test_kpi_tables] PASS 5 days are grouped by calendar month
 NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              5818.75k
-      OS Memory           24244.00k
-      Timestamp           12/22/2026 01:14:13 PM
-      Step Count                        143  Switch Count  0
-      Page Faults                       0
-      Page Reclaims                     168
-      Page Swaps                        0
-      Voluntary Context Switches        10
-      Involuntary Context Switches      0
-      Block Input Operations            0
-      Block Output Operations           0
+      cpu time            0.00 seconds
       
 
 
-NOTE: The file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/loss_ratio.csv" is:
-      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/loss_ratio.csv,
+NOTE: The file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/loss_ratio.csv" is:
+      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/loss_ratio.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:14:13
+      Last Modified=22Dec2026:14:51:43
 
-NOTE: 4 records were written to the file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/loss_ratio.csv".
+NOTE: 4 records were written to the file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/loss_ratio.csv".
       The minimum record length was 30.
       The maximum record length was 102.
 NOTE: There were 3 observations read from the data set WORK.LOSS_RATIO.
       WHERE client_id='a';
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              965.50k
-      OS Memory           19380.00k
-      Timestamp           12/22/2026 01:14:13 PM
-      Step Count                        144  Switch Count  0
-      Page Faults                       0
-      Page Reclaims                     48
-      Page Swaps                        0
-      Voluntary Context Switches        0
-      Involuntary Context Switches      0
-      Block Input Operations            0
-      Block Output Operations           8
+      cpu time            0.01 seconds
       
 
 
-NOTE: The infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/loss_ratio.csv" is:
-      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/loss_ratio.csv,
+NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/loss_ratio.csv" is:
+      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/loss_ratio.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:14:13,
+      Last Modified=22Dec2026:14:51:43,
       File Size (bytes)=219
 
-NOTE: 4 records were read from the infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/loss_ratio.csv".
+NOTE: 4 records were read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/loss_ratio.csv".
       The minimum record length was 30.
       The maximum record length was 102.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              348.06k
-      OS Memory           19120.00k
-      Timestamp           12/22/2026 01:14:13 PM
-      Step Count                        145  Switch Count  0
-      Page Faults                       0
-      Page Reclaims                     14
-      Page Swaps                        0
-      Voluntary Context Switches        0
-      Involuntary Context Switches      0
-      Block Input Operations            0
-      Block Output Operations           0
+      cpu time            0.00 seconds
       
 
 NOTE: [test_kpi_tables] PASS 6 a CSV quotes commas and leaves missing values empty
@@ -478,39 +265,7 @@ NOTE: The data set WORK.T_MEMBER has 11 observations and 4 variables.
 NOTE: The data set WORK.T_PROVIDER has 1 observations and 3 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              1163.29k
-      OS Memory           19900.00k
-      Timestamp           12/22/2026 01:14:13 PM
-      Step Count                        146  Switch Count  6
-      Page Faults                       0
-      Page Reclaims                     206
-      Page Swaps                        0
-      Voluntary Context Switches        25
-      Involuntary Context Switches      0
-      Block Input Operations            0
-      Block Output Operations           792
-      
-
-NOTE: Format AGE_BAND is already on the library WORK.FORMATS.
-NOTE: Format AGE_BAND has been output.
-
-NOTE: PROCEDURE FORMAT used (Total process time):
-      real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              101.21k
-      OS Memory           19120.00k
-      Timestamp           12/22/2026 01:14:13 PM
-      Step Count                        147  Switch Count  0
-      Page Faults                       0
-      Page Reclaims                     15
-      Page Swaps                        0
-      Voluntary Context Switches        0
-      Involuntary Context Switches      0
-      Block Input Operations            0
-      Block Output Operations           0
+      cpu time            0.00 seconds
       
 
 NOTE: Table WORK._CLAIMS created, with 11 rows and 10 columns.
@@ -535,19 +290,7 @@ NOTE: Table WORK._REGIONS created, with 11 rows and 7 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.03 seconds
-      user cpu time       0.02 seconds
-      system cpu time     0.02 seconds
-      memory              6115.71k
-      OS Memory           25024.00k
-      Timestamp           12/22/2026 01:14:14 PM
-      Step Count                        148  Switch Count  20
-      Page Faults                       0
-      Page Reclaims                     1763
-      Page Swaps                        0
-      Voluntary Context Switches        111
-      Involuntary Context Switches      9
-      Block Input Operations            0
-      Block Output Operations           2712
+      cpu time            0.05 seconds
       
 
 
@@ -555,19 +298,7 @@ NOTE: There were 11 observations read from the data set WORK._REGIONS.
 NOTE: The data set WORK.DASH_LOSS_RATIO_REGION has 10 observations and 7 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              868.73k
-      OS Memory           19640.00k
-      Timestamp           12/22/2026 01:14:14 PM
-      Step Count                        149  Switch Count  2
-      Page Faults                       0
-      Page Reclaims                     112
-      Page Swaps                        0
-      Voluntary Context Switches        8
-      Involuntary Context Switches      0
-      Block Input Operations            0
-      Block Output Operations           264
+      cpu time            0.00 seconds
       
 
 NOTE: Table WORK.DASH_REGION_NETWORK created, with 10 rows and 5 columns.
@@ -578,19 +309,7 @@ NOTE: Table WORK._TOTALS created, with 5 rows and 3 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.01 seconds
-      user cpu time       0.01 seconds
-      system cpu time     0.01 seconds
-      memory              6873.07k
-      OS Memory           25544.00k
-      Timestamp           12/22/2026 01:14:14 PM
-      Step Count                        150  Switch Count  6
-      Page Faults                       0
-      Page Reclaims                     824
-      Page Swaps                        0
-      Voluntary Context Switches        36
-      Involuntary Context Switches      3
-      Block Input Operations            0
-      Block Output Operations           824
+      cpu time            0.01 seconds
       
 
 
@@ -601,39 +320,145 @@ NOTE: Deleting WORK._EXPECTED (memtype=DATA).
 NOTE: Deleting WORK._TOTALS (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              355.39k
-      OS Memory           19380.00k
-      Timestamp           12/22/2026 01:14:14 PM
-      Step Count                        151  Switch Count  10
-      Page Faults                       0
-      Page Reclaims                     48
-      Page Swaps                        0
-      Voluntary Context Switches        40
-      Involuntary Context Switches      0
-      Block Input Operations            0
-      Block Output Operations           8
+      cpu time            0.00 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              5468.43k
-      OS Memory           24504.00k
-      Timestamp           12/22/2026 01:14:14 PM
-      Step Count                        152  Switch Count  0
-      Page Faults                       0
-      Page Reclaims                     52
-      Page Swaps                        0
-      Voluntary Context Switches        0
-      Involuntary Context Switches      0
-      Block Input Operations            0
-      Block Output Operations           0
+      cpu time            0.01 seconds
       
 
 NOTE: [test_kpi_tables] PASS 7 only the ten regions with the highest paid total are kept
 NOTE: [test_kpi_tables] PASS 8 a claim without a member is reported
+
+NOTE: The file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/groups.csv" is:
+      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/groups.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=22Dec2026:14:51:43
+
+NOTE: 7 records were written to the file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/groups.csv".
+      The minimum record length was 14.
+      The maximum record length was 15.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/groups.csv" is:
+      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/groups.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=22Dec2026:14:51:43,
+      File Size (bytes)=109
+
+NOTE: 7 records were read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/groups.csv".
+      The minimum record length was 14.
+      The maximum record length was 15.
+NOTE: The data set WORK.T_GROUPS has 7 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 6 observations read from the data set WORK.T_GROUPS.
+      WHERE client_id='a';
+NOTE: The data set WORK._VISIBLE0 has 6 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK._SIZES created, with 4 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK._SIZES.
+NOTE: The data set WORK._SIZES has 4 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK._SIZES.
+NOTE: The data set WORK._SIZES has 4 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK._VISIBLE1 created, with 4 rows and 5 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK._SIZES created, with 4 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK._SIZES.
+NOTE: The data set WORK._SIZES has 4 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK._SIZES.
+NOTE: The data set WORK._SIZES has 4 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK._VISIBLE2 created, with 2 rows and 5 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK._VISIBLE2.
+NOTE: The data set WORK.T_VISIBLE has 2 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Deleting WORK._SIZES (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE0 (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE1 (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE2 (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [test_kpi_tables] PASS 9 a small group is hidden and cannot be worked out from the total
 NOTE: [save_log] END tests/test_kpi_tables
 
