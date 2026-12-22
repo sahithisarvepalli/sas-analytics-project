@@ -1,4 +1,5 @@
 client_id,source_column,target_column,default_value
+*,,claim_id,_ROW_
 *,,member_id,_ROW_
 *,,provider_id,1
 *,,service_date,2023-01-01
@@ -13,7 +14,6 @@ client_id,source_column,target_column,default_value
 *,,gender,U
 *,,region,Unknown
 *,,smoker,
-*,,effective_date,2023-01-01
 *,,specialty,Unknown
 *,,in_network,True
 *,,provider_region,Unknown

@@ -23,8 +23,8 @@ file, and ends it with an `END` line.
 ```text
 NOTE: [fetch_kaggle_data] PASS client_a: insurance.csv rows=1338 sha256=<64 characters>
 NOTE: [fetch_kaggle_data] PASS client_b: healthcare_dataset.csv rows=55500 sha256=<64 characters>
-NOTE: [load_staging] PASS client_a: claims=1338 members=1338 providers=1 paid_total=17755825.19
-NOTE: [load_staging] PASS client_b: claims=55500 members=55500 providers=1 paid_total=1417432041.95
+NOTE: [load_staging] PASS client_a: claims=1338 members=1338 providers=1 paid_total=17755825.19 repeated_rows=<n> ...
+NOTE: [load_staging] PASS client_b: claims=55500 members=55500 providers=1 paid_total=1417432041.95 repeated_rows=<n> ...
 NOTE: [run_pipeline] DONE. All steps passed for RUN_DATE=<date>.
 ```
 
@@ -48,6 +48,8 @@ those with the highest paid total.
 
 - `month` is the first day of the month, `YYYY-MM-DD`. `in_network` is `True` or `False`.
 - Totals and percentages have two decimals, averages six, `auc` four. A missing value is an empty field.
+- A group of fewer than 11 claims is left out, and so is the next smallest when the total would give the
+  hidden one away. A file with nothing left is not written. The log says how many rows are left out.
 - The files hold no run date, so a run on unchanged data leaves them unchanged.
 
 The log has one line for each file, which CI compares with the file:

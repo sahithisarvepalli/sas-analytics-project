@@ -16,14 +16,14 @@ logs and results, checks them and pushes them. The SAS login stays on your compu
 | Step | Program | What it does |
 | --- | --- | --- |
 | Settings | `src/pipeline/pipeline_config.sas` | Paths, run date, options; includes the macros |
-| Run | `src/pipeline/run_pipeline.sas` | Runs the steps in order; skips the rest after a failure |
+| Run | `src/pipeline/run_pipeline.sas` | Runs the steps in order; skips the rest after a failed check or any SAS error |
 | 1 | `src/pipeline/fetch_kaggle_data.sas` | Downloads, unzips and checks each file in `config/datasets.csv` |
 | 2 | `src/pipeline/ingest_source_files.sas` | Reads each CSV into the common columns through `config/column_map.csv` |
 | 3 | `src/pipeline/load_staging.sas` | Builds the shared claim, member and provider tables in `data/processed/staging/` |
-| 4 | `src/pipeline/build_kpi_tables.sas` | Builds the KPI and chart tables in `data/processed/kpi/` |
-| 5 | `src/pipeline/score_high_cost_members.sas` | Fits and tests the high-cost model for each client |
-| 6 | `src/pipeline/export_results.sas` | Writes the tables that are committed to `results/data/<client_id>/` |
-| 7 | `src/pipeline/load_star_schema.sas` | Builds and checks the star schema in `data/processed/dw/` |
+| 4 | `src/pipeline/load_star_schema.sas` | Builds and checks the star schema in `data/processed/dw/` |
+| 5 | `src/pipeline/build_kpi_tables.sas` | Sums the star schema into the KPI and chart tables in `data/processed/kpi/` |
+| 6 | `src/pipeline/score_high_cost_members.sas` | Fits and tests the high-cost model for each client |
+| 7 | `src/pipeline/export_results.sas` | Writes the tables that are committed to `results/data/<client_id>/` |
 | Site | `ci/render/build_site.py` | Draws `results/data/` as web pages and Excel workbooks |
 
 ## The Kaggle Download
@@ -33,8 +33,8 @@ logs and results, checks them and pushes them. The SAS login stays on your compu
    `kaggle.json` from the SAS OnDemand home folder.
 3. Kaggle answers with a redirect to a storage server. The program follows it by hand and sends
    the login to Kaggle only.
-4. The file must be a zip, hold the named CSV, and match the columns, row count and
-   SHA-256 in `config/datasets.csv`. The row count and SHA-256 go to the log.
+4. The file must be a zip, hold the named CSV, and match the row count and SHA-256 in
+   `config/datasets.csv`. The row count and SHA-256 go to the log.
 
 `dataset_version` is blank, so Kaggle sends its latest version. The SHA-256 is what pins the data:
 a new version fails the run until someone checks it and updates `config/datasets.csv`.
@@ -50,20 +50,24 @@ The rules are in `src/macros/stage_client.sas`:
 - Amounts are rounded to cents row by row, before any total.
 - Without a birth date, it is the run date minus the age times 365.25 days. The age is then the days
   since birth divided by 365, rounded down.
-- A member or provider with several claims takes the values of the first one.
+- A member or provider with several claims takes the values of the first one. The log counts those
+  whose later claims say something else.
+- A repeated claim ID stops the run. Neither Kaggle file has claim IDs, so there SAS cannot tell a
+  claim sent twice from two claims that look the same. It keeps both, and the log counts them.
 
-One unusable row stops the run, and the shared tables keep their last good contents. Member and
-provider IDs must be numbers for now.
+One unusable row stops the run, and the shared tables keep their last good contents. Claim,
+member and provider IDs must be numbers for now.
 
 ## The KPI Tables
 
-`src/macros/summarize_claims.sas` joins the claims to their members and providers and sums them.
+`src/macros/summarize_claims.sas` joins the fact table to its member and provider dimensions and sums
+it. The high-cost model reads the staged tables, because it needs the exact age.
 [output-contract.md](output-contract.md) lists every table and column.
 
 - Age bands are 0-18, 19-30, 31-45, 46-60 and 60+. An age of 0 gets a blank band.
 - A loss ratio is the paid total divided by the billed total. It is blank without billed amounts,
   which neither Kaggle file has.
-- The run stops if a KPI table's claims or paid total differ from the staged claims, so a claim
+- The run stops if a KPI table's claims or paid total differ from the fact table, so a claim
   lost or doubled in a join cannot go unnoticed.
 
 ## The High-Cost Model
@@ -127,4 +131,6 @@ has one page with up to six reports, and an Excel workbook with one sheet per re
 - Anything under `data/`: the Kaggle files and the SAS datasets built from them.
 - Region tables of a client whose `region_detail` is not `all` in `config/datasets.csv`. The regions
   of `client_b` are hospitals, and a hospital with one claim would show that claim's amount.
+- A group of fewer than 11 claims. `hide_small_groups.sas` leaves it out, with the next smallest group
+  when the total would give the hidden one away. CI checks the files again.
 - Any login. CI fails on a committed `kaggle.json`, or on a token in any file or log.

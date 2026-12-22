@@ -1,6 +1,7 @@
 /*
 Purpose: Download each client's Kaggle dataset, take the CSV out of the zip
-         and check its columns, row count and SHA-256.
+         and check its row count and SHA-256. The columns are checked by
+         ingest_source_files.sas.
 Inputs:  config/datasets.csv; Kaggle over HTTPS. If Kaggle asks for a login,
          kaggle.json in the SAS OnDemand home folder (never in the repo).
 Outputs: data/raw/<client_id>/<source_file>, git-ignored, and one NOTE per
@@ -38,8 +39,7 @@ Usage:   Runs as the first step of run_pipeline.sas. A file that is already
     message=Download with the login failed too (HTTP &DOWNLOAD_HTTP_STATUS.). Upload the CSV by hand instead.);
 %mend get_kaggle_zip;
 
-%macro fetch_client_file(client=, owner=, dataset=, version=, file=, rows=, sha256=,
-                         columns=);
+%macro fetch_client_file(client=, owner=, dataset=, version=, file=, rows=, sha256=);
   %local folder path url downloaded ZIP_OK fref rc;
   %let folder = &RAW_DIR./&client.;
   %let path = &folder./&file.;
@@ -60,7 +60,7 @@ Usage:   Runs as the first step of run_pipeline.sas. A file that is already
   %end;
   %else %put NOTE: [fetch_kaggle_data] &client.: &file. is already in data/raw, not downloaded.;
 
-  %check_csv_file(path=&path., columns=&columns., rows=&rows., sha256=&sha256.)
+  %check_csv_file(path=&path., rows=&rows., sha256=&sha256.)
   %if %length(&CSV_PROBLEM.) > 0 %then %do;
     /* Do not leave a bad download behind: the next run would keep it. */
     %if &downloaded. = 1 %then %do;
@@ -76,7 +76,7 @@ Usage:   Runs as the first step of run_pipeline.sas. A file that is already
 %mend fetch_client_file;
 
 %macro fetch_kaggle_data();
-  %local i n saved_options;
+  %local i saved_options;
   %if &PIPELINE_STATUS. ne OK %then %return;
   /* Macro tracing would print the login in the log, so it is off here even
      when PIPELINE_DEBUG=1. */
@@ -84,27 +84,13 @@ Usage:   Runs as the first step of run_pipeline.sas. A file that is already
                        %sysfunc(getoption(symbolgen));
   options nomprint nomlogic nosymbolgen;
 
-  %let n = 0;
   %read_config()
-  data _null_;
-    set work.datasets end=last;
-    call symputx(cats('client', _n_), client_id, 'L');
-    call symputx(cats('owner', _n_), kaggle_owner, 'L');
-    call symputx(cats('dataset', _n_), kaggle_dataset, 'L');
-    call symputx(cats('version', _n_), dataset_version, 'L');
-    call symputx(cats('file', _n_), source_file, 'L');
-    call symputx(cats('rows', _n_), expected_rows, 'L');
-    call symputx(cats('sha', _n_), sha256, 'L');
-    call symputx(cats('columns', _n_), required_columns, 'L');
-    if last then call symputx('n', _n_, 'L');
-  run;
 
-  %if &n. = 0 %then
+  %if &N_CLIENTS. = 0 %then
     %pipeline_fail(source=fetch_kaggle_data, message=config/datasets.csv has no datasets.);
-  %do i = 1 %to &n.;
-    %fetch_client_file(client=&&client&i., owner=&&owner&i., dataset=&&dataset&i.,
-      version=&&version&i., file=&&file&i., rows=&&rows&i., sha256=&&sha&i.,
-      columns=&&columns&i.)
+  %do i = 1 %to &N_CLIENTS.;
+    %fetch_client_file(client=&&client_id&i., owner=&&kaggle_owner&i., dataset=&&kaggle_dataset&i.,
+      version=&&dataset_version&i., file=&&source_file&i., rows=&&expected_rows&i., sha256=&&sha256&i.)
   %end;
   options &saved_options.;
 %mend fetch_kaggle_data;

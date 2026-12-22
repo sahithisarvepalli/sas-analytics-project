@@ -1,15 +1,15 @@
 /*
 Purpose: Build the KPI and chart tables for all clients.
-Inputs:  data/processed/staging/ from load_staging.sas.
+Inputs:  data/processed/dw/ from load_star_schema.sas.
 Outputs: data/processed/kpi/: the tables of src/macros/summarize_claims.sas,
          and one NOTE per client with its totals.
-Usage:   Runs after load_staging.sas in run_pipeline.sas. The tables are
-         replaced only when they all add up to the staged claims.
+Usage:   Runs after load_star_schema.sas in run_pipeline.sas. The tables are
+         replaced only when they all add up to the claims in the fact table.
 */
 %include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
 
 %macro build_kpi_tables();
-  %summarize_claims(claims=staging.claim, members=staging.member, providers=staging.provider)
+  %summarize_claims(claims=dw.fact_claims, members=dw.dim_member, providers=dw.dim_provider)
   %if %length(&KPI_PROBLEM.) > 0 %then %do;
     %pipeline_fail(source=build_kpi_tables, message=&KPI_PROBLEM..)
     %return;
@@ -29,5 +29,5 @@ Usage:   Runs after load_staging.sas in run_pipeline.sas. The tables are
   run;
 %mend build_kpi_tables;
 
-libname staging "&PROJECT_ROOT./data/processed/staging";
+libname dw "&PROJECT_ROOT./data/processed/dw";
 %build_kpi_tables()

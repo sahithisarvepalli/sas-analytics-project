@@ -3,7 +3,7 @@ Purpose: Build the star schema for all clients and check it before use.
 Inputs:  data/processed/staging/ from load_staging.sas; RUN_DATE.
 Outputs: data/processed/dw/: FACT_CLAIMS, DIM_MEMBER, DIM_PROVIDER, DIM_DATE
          and DW_CHECKS, and one NOTE with the row counts.
-Usage:   Runs after export_results.sas in run_pipeline.sas. The tables are
+Usage:   Runs after load_staging.sas in run_pipeline.sas. The tables are
          replaced only when every check passes, so a failed run keeps the
          last good ones.
 */

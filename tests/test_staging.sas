@@ -51,7 +51,8 @@ data work.column_map;
   if last then do;
     client_id = 'ids';
     default_value = ' ';
-    do target_column = 'member_id', 'dob', 'provider_id', 'in_network', 'smoker', 'paid_amount';
+    do target_column = 'claim_id', 'member_id', 'dob', 'provider_id', 'in_network', 'smoker',
+        'paid_amount';
       source_column = target_column;
       output;
     end;
@@ -59,14 +60,15 @@ data work.column_map;
 run;
 data _null_;
   file "&TEST_DIR./ids.csv";
-  put 'member_id,dob,provider_id,in_network,smoker,paid_amount';
-  put '7,1980-01-15,3,False,yes,10';
-  put '7,1990-01-01,3,True,no,20';
-  put '8,2000-02-29,4,True,no,30';
+  put 'claim_id,member_id,dob,provider_id,in_network,smoker,paid_amount';
+  put '51,7,1980-01-15,3,False,yes,10';
+  put '52,7,1990-01-01,3,True,no,20';
+  put '53,8,2000-02-29,4,True,no,30';
 run;
 %read_mapped_csv(client=ids, path=&TEST_DIR./ids.csv, out=work.ids_source)
 %stage_client(source=work.ids_source, claims=work.ids_claim, members=work.ids_member,
   providers=work.ids_provider, as_of=2026-12-08)
+%let IDS_CHECKS = &STAGE_CHECKS.;
 proc sql noprint;
   select count(*), max(age) into :MEMBERS trimmed, :OLDEST trimmed from work.ids_member;
   select count(*), sum(in_network) into :PROVIDERS trimmed, :IN_NETWORK trimmed
@@ -126,12 +128,65 @@ run;
 
 data _null_;
   file "&TEST_DIR./smoker.csv";
-  put 'member_id,dob,provider_id,in_network,smoker,paid_amount';
-  put '7,1980-01-15,3,True,no,10';
-  put '8,2000-02-29,4,True,sometimes,20';
+  put 'claim_id,member_id,dob,provider_id,in_network,smoker,paid_amount';
+  put '51,7,1980-01-15,3,True,no,10';
+  put '52,8,2000-02-29,4,True,sometimes,20';
 run;
 %read_mapped_csv(client=ids, path=&TEST_DIR./smoker.csv, out=work.smoker_source)
 %stage_client(source=work.smoker_source, claims=work.smoker_claim, members=work.smoker_member,
   providers=work.smoker_provider, as_of=2026-12-08)
 %expect(case=11 a smoking status that is not yes or no is refused, actual=&STAGE_PROBLEM.,
   expected=smoker is not yes or no in 1 row(s) such as 2)
+
+%expect(case=12 a member and a provider with two sets of details are counted, actual=&IDS_CHECKS.,
+  expected=repeated_rows=0 negative_paid=0 member_conflicts=1 provider_conflicts=1)
+
+/* Rows 1 and 3 are the same. Without a claim ID they may be two real claims. */
+data _null_;
+  file "&TEST_DIR./twice.csv";
+  put 'Age,Gender,Date of Admission,Hospital,Billing Amount';
+  put '40,Male,2024-01-31,Lee LLC,10';
+  put '41,Male,2024-01-31,Lee LLC,-5';
+  put '40,Male,2024-01-31,Lee LLC,10';
+run;
+%read_mapped_csv(client=client_b, path=&TEST_DIR./twice.csv, out=work.twice_source)
+%stage_client(source=work.twice_source, claims=work.twice_claim, members=work.twice_member,
+  providers=work.twice_provider, as_of=2026-12-08)
+%expect(case=13 a repeated row without a claim ID is counted and kept,
+  actual=&STAGE_PROBLEM.&STAGE_CHECKS.,
+  expected=repeated_rows=1 negative_paid=1 member_conflicts=0 provider_conflicts=0)
+
+data _null_;
+  file "&TEST_DIR./same_id.csv";
+  put 'claim_id,member_id,dob,provider_id,in_network,smoker,paid_amount';
+  put '51,7,1980-01-15,3,True,no,10';
+  put '51,7,1980-01-15,3,True,no,20';
+run;
+%read_mapped_csv(client=ids, path=&TEST_DIR./same_id.csv, out=work.same_source)
+%stage_client(source=work.same_source, claims=work.same_claim, members=work.same_member,
+  providers=work.same_provider, as_of=2026-12-08)
+%expect(case=14 a repeated claim ID is refused, actual=&STAGE_PROBLEM.,
+  expected=1 claim(s) repeat a claim_id)
+
+/* Row 1 is fine: 120 is the highest age allowed. */
+data _null_;
+  file "&TEST_DIR./range.csv";
+  length region $ 51;
+  region = repeat('R', 50);
+  put 'Age,Gender,Date of Admission,Hospital,Billing Amount';
+  put '120,Male,2026-12-08,Lee LLC,10';
+  put '121,Male,2026-12-09,Lee LLC,10';
+  put '-1,Male,2024-01-31,' region +(-1) ',10';
+run;
+%read_mapped_csv(client=client_b, path=&TEST_DIR./range.csv, out=work.range_source)
+%stage_client(source=work.range_source, claims=work.range_claim, members=work.range_member,
+  providers=work.range_provider, as_of=2026-12-08)
+data _null_;
+  length expected $ 300;
+  expected = catx(' - ', 'region is over 50 characters in 1 row(s) such as 3',
+    'service_date is after the run date in 1 row(s) such as 2',
+    'age is not 0 to 120 in 2 row(s) such as 2 3');
+  call symputx('ALL_PROBLEMS', expected, 'G');
+run;
+%expect(case=15 impossible values and a region that would be cut are refused,
+  actual=&STAGE_PROBLEM., expected=&ALL_PROBLEMS.)

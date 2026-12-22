@@ -3,7 +3,8 @@ Purpose: Read a client's CSV into the common columns, as text. Columns are
          found by name, so their order in the file does not matter.
 Inputs:  client= client_id in WORK.COLUMN_MAP (see read_config.sas);
          path= the CSV; out= dataset to write.
-Outputs: out= with CLIENT_ID, SOURCE_ROW and one text column RAW_<target> per
+Outputs: out= with CLIENT_ID, SOURCE_ROW, ROW_SHA256 (the hash of the whole
+         line, to find repeated rows) and one text column RAW_<target> per
          target column. Global MAP_PROBLEM: every column that is missing or
          that the map does not mention, or blank when all is well.
 Usage:   %read_mapped_csv(client=client_a, path=/path/insurance.csv, out=work.source)
@@ -82,7 +83,7 @@ Usage:   %read_mapped_csv(client=client_a, path=/path/insurance.csv, out=work.so
   %end;
   %if %length(&MAP_PROBLEM.) = 0 %then %do;
     data &out.(drop=_column);
-      length client_id $ 32 source_row 8
+      length client_id $ 32 source_row 8 row_sha256 $ 64
         %do t = 1 %to &n_targets.;
           raw_&&target&t.
         %end;
@@ -92,6 +93,7 @@ Usage:   %read_mapped_csv(client=client_a, path=/path/insurance.csv, out=work.so
       input @;
       _infile_ = compress(_infile_, '0D'x);
       if _infile_ = ' ' then delete;
+      row_sha256 = hashing('sha256', _infile_);
       do _column = 1 to &n_columns.;
         input _value{_column} : $200. @;
       end;

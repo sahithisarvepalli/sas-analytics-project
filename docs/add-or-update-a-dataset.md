@@ -24,7 +24,6 @@ On a new branch, add one row to `config/datasets.csv`:
 | `expected_rows`, `sha256` | Leave blank for now. Step 3 gives you both |
 | `expected_paid_total` | Leave blank for now. Step 4 says how to work it out |
 | `region_detail` | `all` to commit every region's results, or `top10` for only the ten largest. Use `top10` if a region can hold a single claim |
-| `required_columns` | The source columns you map in step 2, spelled as in the header and separated by a vertical bar |
 
 ### 2. Map the columns
 
@@ -35,9 +34,10 @@ which source column means the same thing:
 | --- | --- |
 | `paid_amount` | None: you must map it |
 | `age`, `dob` | Blank. Map `dob` if the file has it, otherwise `age` |
+| `claim_id` | The row number, so a claim that is in the file twice counts twice |
 | `member_id` | The row number, so each row counts as a new member |
 | `provider_id` | `1` |
-| `service_date`, `effective_date` | `2023-01-01` |
+| `service_date` | `2023-01-01` |
 | `diagnosis_code`, `procedure_code` | `Z00`, `99213` |
 | `billed_amount`, `allowed_amount` | `0` |
 | `place_of_service` | `Office` |
@@ -55,7 +55,8 @@ which source column means the same thing:
 
 Some matches are a choice. `client_b` has no region column, so its `Hospital` column feeds `region`.
 
-IDs and amounts must be plain numbers, and dates must be `YYYY-MM-DD`.
+IDs and amounts must be plain numbers, and dates must be `YYYY-MM-DD`. A claim ID must not repeat, a
+service date must not be after the run date, and an age must be 0 to 120.
 
 A file that breaks these rules stops the run. SAS first lists every missing and every new column. Once
 the columns are right, it lists every rule that a value breaks, with the first three data rows of
@@ -73,6 +74,10 @@ NOTE: [fetch_kaggle_data] PASS <client_id>: <file> rows=<n> sha256=<64 character
 
 Check that the row count matches the Kaggle page, then copy both values into `config/datasets.csv`.
 If the line is missing, the first `ERROR` in the log says why.
+
+Also read the client's `[load_staging] PASS` line after step 5. It counts what SAS allows but you
+should know about: repeated rows, negative amounts, and members or providers with different details
+in different claims.
 
 ### 4. Add the expected paid total
 
@@ -96,7 +101,7 @@ that download.
 
 1. Look at the Kaggle page to see what changed, and whether you want the new version.
 2. Clear `expected_rows` and `sha256` for that client. If columns were renamed, fix
-   `required_columns` and `config/column_map.csv`.
+   `config/column_map.csv`.
 3. Follow steps 3 to 5 above, and update `expected_paid_total`.
 
 ### Download a File Again
@@ -110,5 +115,4 @@ When you run by hand, the folder is `sas-analytics-project` instead, and
 
 ## When You Change a Mapping or Default
 
-Edit `config/column_map.csv`, commit and run `make sas-run`. Update `required_columns` if you now
-use other source columns.
+Edit `config/column_map.csv`, commit and run `make sas-run`.

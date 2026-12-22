@@ -23,6 +23,9 @@ options set=PROJECT_ROOT="&REPO_DIR.";
 /* REMEMBER: NONOTES also hides lines our own code writes with PUT or %PUT if
    they start with NOTE:. A SASPy session may start with it on. */
 options notes source;
+/* SAS OnDemand turns FULLSTIMER on: about 15 lines of statistics per step, which
+   hide the messages that matter. The run time of each step is still shown. */
+options nofullstimer;
 
 /* Create each missing folder of a path relative to REPO_DIR, like mkdir -p. */
 %macro save_logs_mkdirs(path);
@@ -62,6 +65,8 @@ options notes source;
   data _null_;
     length folder $ 40 path $ 400 sha256 $ 64;
     path = "&program..sas";
+    link print_hash;
+    path = 'ondemand/save_logs.sas';
     link print_hash;
     do folder = 'src/pipeline', 'src/macros', 'config';
       rc = filename('_src', cats("&REPO_DIR./", folder));
