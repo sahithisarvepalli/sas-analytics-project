@@ -10,7 +10,7 @@ Usage:   Runs after ingest_source_files.sas in run_pipeline.sas. The tables are
 %include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
 
 %macro load_staging();
-  %local i n n_claims n_members n_providers paid_total;
+  %local i n n_claims n_members n_providers paid_total counts;
   %let n = 0;
   data _null_;
     set work.datasets end=last;
@@ -39,7 +39,8 @@ Usage:   Runs after ingest_source_files.sas in run_pipeline.sas. The tables are
         message=&&client&i.: paid total is &paid_total. where config/datasets.csv expects &&expected&i..)
       %return;
     %end;
-    %put NOTE: [load_staging] PASS &&client&i.: claims=&n_claims. members=&n_members. providers=&n_providers. paid_total=&paid_total.;
+    %let counts = claims=&n_claims. members=&n_members. providers=&n_providers.;
+    %put NOTE: [load_staging] PASS &&client&i.: &counts. paid_total=&paid_total.;
   %end;
 
   %make_folders(root=&PROJECT_ROOT., path=data/processed/staging)
