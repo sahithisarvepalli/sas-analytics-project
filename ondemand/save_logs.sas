@@ -113,4 +113,5 @@ options notes source;
 /* CI requires a log for each tests/test_*.sas and for run_pipeline. */
 %save_log(tests/test_fetch_macros)
 %save_log(tests/test_staging)
+%save_log(tests/test_kpi_tables)
 %save_log(src/pipeline/run_pipeline)
