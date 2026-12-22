@@ -99,8 +99,14 @@ that download.
    `required_columns` and `config/column_map.csv`.
 3. Follow steps 3 to 5 above, and update `expected_paid_total`.
 
-A copy already in SAS OnDemand is not downloaded again, so the runs keep using it until you delete
-it or set `FORCE_DOWNLOAD`. See [setup-sas-ondemand.md](setup-sas-ondemand.md).
+### Download a File Again
+
+A copy already in SAS OnDemand is not downloaded again, so the runs keep using it. To replace it,
+delete the CSV in **Files (Home)** in SAS Studio, then run `make sas-run`. The file is in
+`sas-analytics-run/data/raw/<client_id>/`.
+
+When you run by hand, the folder is `sas-analytics-project` instead, and
+[`FORCE_DOWNLOAD`](setup-sas-ondemand.md#settings-for-one-session) does the same without a delete.
 
 ## When You Change a Mapping or Default
 

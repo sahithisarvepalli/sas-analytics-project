@@ -57,7 +57,7 @@ Run `make sas-run` when the SAS code or `config/` changed. Docs and CI changes n
    ```bash
    unzip -o ~/Downloads/sas-analytics-results.zip
    python ci/check_sas_logs.py --fix
-   git add results/logs
+   git add results
    git commit -m "test: save SAS OnDemand logs"
    git push
    ```
@@ -87,7 +87,8 @@ The program tries without a login first. If the log says `Kaggle needs a login`:
 
 ## Settings for One Session
 
-These work in SAS Studio. Submit them before `save_logs.sas`:
+These work only when you run by hand in SAS Studio, not with `make sas-run`. Submit them before
+`save_logs.sas`:
 
 | Setting | Effect |
 | --- | --- |
