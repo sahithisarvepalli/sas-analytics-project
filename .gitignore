@@ -3,6 +3,8 @@ data/
 
 # Logins
 kaggle.json
+.authinfo
+_authinfo
 .env
 
 # SAS output

@@ -224,6 +224,9 @@ def check_run(root: Path, log: Path, program: Path, lines: list[str]) -> list[st
         if ran.get(source.as_posix()) != _sha256(root / source):
             why = "changed since" if source.as_posix() in ran else "was not there for"
             problems.append(f"{log}: stale, {source} {why} this run; rerun and save the log again")
+    for name in sorted(ran):
+        if not (root / name).exists():
+            problems.append(f"{log}: ran with {name}, which is not in the repo")
     if f"NOTE: [save_log] END {program.with_suffix('').as_posix()}" not in lines:
         problems.append(f"{log}: no END line, so the run was cut off")
     return problems

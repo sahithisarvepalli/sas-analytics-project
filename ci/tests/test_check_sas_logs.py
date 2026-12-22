@@ -207,3 +207,10 @@ def test_login_in_log_fails_without_printing_it(repo: Path) -> None:
     violations = logs.check(repo).violations
     assert "Kaggle token" in violations[0]
     assert secret not in violations[0]
+
+
+def test_source_that_is_not_in_the_repo_fails(repo: Path) -> None:
+    path = repo / TEST_LOG
+    line = f"NOTE: [save_log] SOURCE src/macros/gone.sas sha256={'0' * 64}\n"
+    path.write_text(line + path.read_text())
+    assert "not in the repo" in logs.check(repo).violations[0]

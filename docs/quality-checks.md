@@ -8,7 +8,7 @@ proof that they work, and CI checks that the log is there, is clean and belongs 
 | Check | Fails when |
 | --- | --- |
 | Log is there | `run_pipeline.sas` or a `tests/test_*.sas` program has no saved log |
-| Log is for this code | A source file's SHA-256 in the log differs from the file in the repo |
+| Log is for this code | A source file's SHA-256 in the log differs from the file in the repo, or the file is not in the repo |
 | Log is complete | There is no `END` line, or the pipeline did not reach `DONE` |
 | Messages | An `ERROR`, a `WARNING` or a note from the list below is not declared |
 | Input rows | A dataset did not load with the rows in `config/datasets.csv` |

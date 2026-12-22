@@ -4,9 +4,12 @@ SAS does all the data work in SAS OnDemand for Academics. GitHub holds the code,
 the results; GitHub Actions has no SAS, so it only checks them and, later, draws them.
 
 ```text
-Kaggle ──► SAS OnDemand: run_pipeline.sas ──► results/ ──► your clone ──► GitHub Actions
-           data/ stays here                   zip          commit          checks (charts later)
+Kaggle ──► SAS OnDemand: run_pipeline.sas ──► your clone ──► GitHub Actions
+           data/ stays here                   results/       checks (charts later)
 ```
+
+`make sas-run` drives this from your computer: it sends the code to SAS OnDemand, brings back the
+logs and results, checks them and pushes them. The SAS login stays on your computer.
 
 ## Built Now
 

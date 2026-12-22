@@ -18,6 +18,8 @@ REQUIRED_PATHS = [
     "docs/setup-sas-ondemand.md",
     "ondemand/check_setup.sas",
     "ondemand/get_repo.sas",
+    "ondemand/run_on_sas.py",
+    "ondemand/sascfg_oda.py",
     "ondemand/save_logs.sas",
     "ondemand/zip_results.sas",
     "results/logs",
@@ -27,10 +29,12 @@ REQUIRED_PATHS = [
     "src/pipeline/run_pipeline.sas",
     "tests/test_fetch_macros.sas",
 ]
+LOGIN_FILES = {"kaggle.json", ".authinfo", "_authinfo"}
 SECRET_PATTERNS = {
     "Kaggle token": re.compile(r"KGAT_[0-9A-Za-z]{16,}"),
     "Kaggle API key": re.compile(r"[\"']key[\"']\s*:\s*[\"'][0-9a-f]{32}[\"']"),
     "login header": re.compile(r"\b(?:Basic|Bearer) [0-9A-Za-z+/=_.-]{20,}"),
+    "SAS OnDemand login": re.compile(r"\boda user [\w.@-]+ password \w"),
     "GitHub token": re.compile(r"\b(?:gh[pousr]_[0-9A-Za-z]{36}|github_pat_\w{40,})"),
     "AWS key": re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
 }
@@ -55,8 +59,8 @@ def check(root: Path = Path("."), required: list[str] | None = None) -> list[str
         path = root / name
         if name.startswith("data/"):
             problems.append(f"{name}: files under data/ must not be committed")
-        if path.name == "kaggle.json":
-            problems.append(f"{name}: a Kaggle login must not be committed")
+        if path.name in LOGIN_FILES:
+            problems.append(f"{name}: a login file must not be committed")
         if path.is_file():
             text = path.read_text(encoding="utf-8", errors="replace")
             problems.extend(f"{name}: looks like a {label}" for label in find_secrets(text))

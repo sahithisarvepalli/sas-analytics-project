@@ -11,7 +11,7 @@ has no SAS and only checks what comes back.
 | `src/pipeline/` | Pipeline programs | Named by intent; run order lives only in `run_pipeline.sas` |
 | `src/macros/` | One macro per file | File name equals macro name; include it in `pipeline_config.sas` |
 | `tests/` | SAS tests `test_<what>.sas` | PASS NOTE or FAIL ERROR line per case; no network, no Kaggle data |
-| `ondemand/` | Programs submitted in SAS Studio | `get_repo`, `check_setup`, `save_logs`, `zip_results` |
+| `ondemand/` | `run_on_sas.py` (`make sas-run`) and the programs for running by hand | `save_logs.sas` lists what runs; add each new test there |
 | `results/logs/` | Saved SAS OnDemand logs | `results/logs/<program path>.log` |
 | `data/` | Source files and SAS datasets | Git-ignored; CI fails if anything in it is committed |
 | `ci/` | Python checks and their tests | Standard library only; never recalculates a KPI |
@@ -24,9 +24,10 @@ has no SAS and only checks what comes back.
 - Report a failure with `%pipeline_fail`, not `%abort`, so the saved log is closed properly.
 - Declare each `ERROR:`, `WARNING:` or failing `NOTE:` a program triggers on purpose with
   `EXPECT-LOG:`. `docs/quality-checks.md` lists the notes.
-- After changing SAS code or `config/`, CI stays red until Kris reruns it and commits the logs.
+- After changing SAS code or `config/`, CI stays red until Kris runs `make sas-run`.
 - Mark techniques worth remembering with `/* REMEMBER: ... */`.
 - Never write or edit a `.log`. Kris runs the program in SAS OnDemand.
+- A SAS login never goes in the repo, GitHub or CI. Only Kris runs `make sas-run`.
 - Never print a login. Macro tracing stays off around the Kaggle step.
 
 ## Git and PRs
