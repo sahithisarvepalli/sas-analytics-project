@@ -1,16 +1,33 @@
-"""SASPy connection to SAS OnDemand for Academics, used by run_on_sas.py.
+"""SASPy connection to SAS OnDemand for Academics.
 
-Holds no login: SASPy reads that from .authinfo (_authinfo on Windows) in your home folder.
+Used by run_on_sas.py, and by saspy.SASsession() in the dev container. Holds no login: SASPy
+reads that from .authinfo (_authinfo on Windows) in your home folder; make sas-login writes it.
 Hosts and port come from https://support.sas.com/ondemand/saspy.html.
 """
 
 import os
 import shutil
+import subprocess
+
+REGIONS = {
+    "usw2": "US 1",
+    "usw2-2": "US 2",
+    "euw1": "Europe 1",
+    "apse1": "Asia Pacific 1",
+    "apse1-2": "Asia Pacific 2",
+}
+
+
+def find_region() -> str:
+    """ODA_REGION, or the sas.region setting of the clone you are in, or US 1."""
+    found = subprocess.run(["git", "config", "sas.region"], capture_output=True, text=True)
+    return os.environ.get("ODA_REGION") or found.stdout.strip() or "usw2"
+
 
 SAS_config_names = ["oda"]
 SAS_config_options = {"lock_down": False, "verbose": False, "prompt": False}
 
-_region = os.environ.get("ODA_REGION", "usw2")
+_region = find_region()
 oda = {
     "java": shutil.which(os.environ.get("JAVA") or "java") or "java",
     "iomhost": [f"odaws01-{_region}.oda.sas.com", f"odaws02-{_region}.oda.sas.com"],

@@ -29,11 +29,12 @@ Inputs (CSV/Data)  ──►  SAS OnDemand for Academics  ──►  Outputs & L
 
 ## Quick Start
 
-1. Set up the SAS OnDemand login once:
+1. Open the repo in VS Code and choose **Reopen in Container**. It asks for your SAS OnDemand
+   login once and keeps it outside the repo:
    [docs/setup-sas-ondemand.md](docs/setup-sas-ondemand.md).
 2. On a pull request branch, commit your SAS changes and run `make sas-run`. It runs the code in
    SAS OnDemand, checks the logs, and pushes them with the results.
-3. Before a review: `make install`, then `make lint test validate`.
+3. Before a review: `make lint test validate`.
 
 SAS downloads the Kaggle files itself. They stay in SAS OnDemand and are never committed.
 

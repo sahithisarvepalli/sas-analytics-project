@@ -27,9 +27,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "ci"))
 
 import check_sas_logs  # noqa: E402
+from sascfg_oda import REGIONS, find_region  # noqa: E402
 
 RUN_FOLDER = "sas-analytics-run"
-REGIONS = ("usw2", "usw2-2", "euw1", "apse1", "apse1-2")
 SOURCES = ("config/*.csv", "src/*.sas", "tests/*.sas", "ondemand/save_logs.sas")
 AUTHINFO = "_authinfo" if os.name == "nt" else ".authinfo"
 
@@ -68,7 +68,7 @@ def check_login(home: Path) -> None:
         if len(words) == 5 and [words[0], words[1], words[3]] == ["oda", "user", "password"]:
             break
     else:
-        raise RunError(f"No SAS login. Add to {path}: oda user <user ID> password <password>")
+        raise RunError("No SAS OnDemand login is saved. Run: make sas-login")
     if os.name != "nt" and path.stat().st_mode & 0o077:
         raise RunError(f"Other users can read {path}. Run: chmod 600 {path}")
 
@@ -76,12 +76,7 @@ def check_login(home: Path) -> None:
 def connect(root: Path) -> Any:
     if not shutil.which(os.environ.get("JAVA") or "java"):
         raise RunError("Java was not found. Install it, or set JAVA to its path.")
-    region = os.environ.get("ODA_REGION")
-    if not region:
-        found = subprocess.run(
-            ["git", "config", "sas.region"], cwd=root, capture_output=True, text=True
-        )
-        region = found.stdout.strip() or REGIONS[0]
+    region = find_region()
     if region not in REGIONS:
         raise RunError(f"Unknown SAS region {region!r}. Use one of: {', '.join(REGIONS)}")
     os.environ["ODA_REGION"] = region
@@ -97,8 +92,21 @@ def connect(root: Path) -> Any:
     except Exception as error:  # SASPy raises several unrelated types here
         raise RunError(
             f"Could not connect to SAS OnDemand ({type(error).__name__}). Check the region and "
-            "the login, and that this network allows port 8591."
+            "the login (make sas-login), and that this network allows port 8591."
         ) from error
+
+
+def check_connection() -> None:
+    check_login(Path.home())
+    sas = connect(ROOT)
+    try:
+        log = submit(sas, "%put RELEASE=&sysvlong.;")
+    finally:
+        sas.endsas()
+    match = re.search(r"^RELEASE=(\S+)", log, re.MULTILINE)
+    if not match:
+        raise RunError(f"Signed in, but SAS did not answer:\n{log}")
+    print(f"Connected to SAS OnDemand, SAS {match.group(1)}.")
 
 
 def source_files(root: Path) -> list[str]:
@@ -228,8 +236,12 @@ def commit_and_push(root: Path, branch: str, commit: str) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run this branch in SAS OnDemand.")
     parser.add_argument("--no-push", action="store_true", help="stop after the log checks")
+    parser.add_argument("--check", action="store_true", help="only sign in and show the release")
     args = parser.parse_args(argv)
     try:
+        if args.check:
+            check_connection()
+            return 0
         branch = check_branch(ROOT)
         commit = git(ROOT, "rev-parse", "HEAD")
         check_login(Path.home())

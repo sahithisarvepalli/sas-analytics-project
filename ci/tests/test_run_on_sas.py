@@ -185,7 +185,7 @@ def test_branch_behind_github_is_refused(clone: Path) -> None:
 @pytest.mark.parametrize("line", ["", "oda user me", "other user me password x"])
 def test_missing_login_is_reported(tmp_path: Path, line: str) -> None:
     write(tmp_path, run.AUTHINFO, line)
-    with pytest.raises(run.RunError, match="No SAS login"):
+    with pytest.raises(run.RunError, match="make sas-login"):
         run.check_login(tmp_path)
 
 

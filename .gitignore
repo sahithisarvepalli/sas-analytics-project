@@ -5,6 +5,8 @@ data/
 kaggle.json
 .authinfo
 _authinfo
+*authinfo.new
+sascfg_personal.py
 .env
 
 # SAS output
@@ -12,7 +14,6 @@ _authinfo
 *.sas7bndx
 *.sas7bcat
 *.lst
-sas-analytics-results.zip
 
 # Python and Node
 __pycache__/

@@ -218,12 +218,12 @@ def check_run(root: Path, log: Path, program: Path, lines: list[str]) -> list[st
     """Check that the log is complete and was made from the code in the repo now."""
     ran = {m.group(1): m.group(2) for line in lines if (m := SOURCE_LINE.match(line))}
     if not ran:
-        return [f"{log}: no SOURCE lines; run the program through ondemand/save_logs.sas"]
+        return [f"{log}: no SOURCE lines; run it with make sas-run"]
     problems = []
     for source in sources_for(root, program):
         if ran.get(source.as_posix()) != _sha256(root / source):
             why = "changed since" if source.as_posix() in ran else "was not there for"
-            problems.append(f"{log}: stale, {source} {why} this run; rerun and save the log again")
+            problems.append(f"{log}: stale, {source} {why} this run; run make sas-run")
     for name in sorted(ran):
         if not (root / name).exists():
             problems.append(f"{log}: ran with {name}, which is not in the repo")
@@ -262,9 +262,7 @@ def check(root: Path = Path(".")) -> Result:
     logs = find_logs(root)
     for program in required_programs(root):
         if log_for(program) not in logs:
-            result.violations.append(
-                f"{log_for(program)}: missing; run ondemand/save_logs.sas and commit the log"
-            )
+            result.violations.append(f"{log_for(program)}: missing; run make sas-run")
     for log in logs:
         program = program_for(log)
         if not (root / program).exists():

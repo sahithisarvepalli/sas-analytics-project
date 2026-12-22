@@ -8,6 +8,8 @@ import sys
 from pathlib import Path
 
 REQUIRED_PATHS = [
+    ".devcontainer/devcontainer.json",
+    ".devcontainer/setup.sh",
     "README.md",
     "CLAUDE.md",
     "config/datasets.csv",
@@ -16,12 +18,10 @@ REQUIRED_PATHS = [
     "docs/python-to-sas-mapping.md",
     "docs/quality-checks.md",
     "docs/setup-sas-ondemand.md",
-    "ondemand/check_setup.sas",
-    "ondemand/get_repo.sas",
     "ondemand/run_on_sas.py",
+    "ondemand/sas_login.py",
     "ondemand/sascfg_oda.py",
     "ondemand/save_logs.sas",
-    "ondemand/zip_results.sas",
     "results/logs",
     "src/macros",
     "src/pipeline/fetch_kaggle_data.sas",
@@ -29,7 +29,7 @@ REQUIRED_PATHS = [
     "src/pipeline/run_pipeline.sas",
     "tests/test_fetch_macros.sas",
 ]
-LOGIN_FILES = {"kaggle.json", ".authinfo", "_authinfo"}
+LOGIN_FILES = {"kaggle.json", ".authinfo", "_authinfo", "sascfg_personal.py"}
 SECRET_PATTERNS = {
     "Kaggle token": re.compile(r"KGAT_[0-9A-Za-z]{16,}"),
     "Kaggle API key": re.compile(r"[\"']key[\"']\s*:\s*[\"'][0-9a-f]{32}[\"']"),
