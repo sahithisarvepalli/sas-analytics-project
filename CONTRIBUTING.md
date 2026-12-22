@@ -16,6 +16,20 @@ New here? Start with [docs/first-run.md](docs/first-run.md).
 SAS is the primary language of this repo. All data loading and business logic is written in SAS.
 Python is only for tooling: running SAS through SASPy, CI checks, linting and charts.
 
+### Modern SAS
+
+The linter cannot check these, so look for them when you write or review SAS:
+
+- Small macros with named parameters, not copied programs.
+- `PROC SQL` or a hash object, not repeated sorts and merges.
+- `CATX` and `CATS`, not `TRIM(...) || ...`.
+- `PROC SQL` or `PROC SUMMARY` totals, not hand-written counters.
+- ODS and `PROC SGPLOT`, not `PROC GPLOT` or `PROC GCHART`.
+- Settings in `config/` or `pipeline_config.sas`, not in the program.
+
+[PHUSE Good Programming Practice](https://advance.hub.phuse.global/wiki/spaces/WEL/pages/26809333/Good+Programming+Practice+Coding+Style+Conventions)
+has more.
+
 ## Tests
 
 Add a test for an edge case or a bug that could come back. Leave out tests that restate the code,
