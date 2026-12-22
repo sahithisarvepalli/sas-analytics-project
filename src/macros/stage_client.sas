@@ -14,13 +14,15 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
    not case-sensitive, so the parameter refers to itself and becomes blank. */
 %macro stage_client(source=, claims=, members=, providers=, as_of=);
   %global STAGE_PROBLEM;
-  %local as_of_date;
+  %local as_of_date n_rules;
   %if %length(&as_of.) = 0 %then %do;
     %let STAGE_PROBLEM = as_of is blank;
     %return;
   %end;
   %let STAGE_PROBLEM = no claim rows;
   %let as_of_date = %sysfunc(inputn(&as_of., yymmdd10.));
+  /* REMEMBER: a _TEMPORARY_ array cannot use {*}, so its size must be given. */
+  %let n_rules = 12;
 
   data &claims.(keep=client_id claim_id member_id provider_id service_date diagnosis_code
                      procedure_code billed_amount allowed_amount paid_amount place_of_service)
@@ -36,16 +38,16 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
            problems $ 2000;
     /* The log is public, so a problem names the rule and the first three rows,
        never the value. */
-    array rule{12} $ 40 _temporary_ (
+    array rule{&n_rules.} $ 40 _temporary_ (
       'member_id is not a number' 'provider_id is not a number'
       'service_date is not YYYY-MM-DD' 'paid_amount is not a number'
       'billed_amount is not a number' 'allowed_amount is not a number'
       'age is not a number' 'dob is not YYYY-MM-DD' 'in_network is not yes or no'
       'diagnosis_code is over 8 characters' 'procedure_code is over 8 characters'
       'smoker is not yes or no');
-    array is_bad{12} _temporary_;
-    array n_bad{12} _temporary_ (12 * 0);
-    array bad_rows{12} $ 40 _temporary_;
+    array is_bad{&n_rules.} _temporary_;
+    array n_bad{&n_rules.} _temporary_ (&n_rules. * 0);
+    array bad_rows{&n_rules.} $ 40 _temporary_;
     format service_date dob effective_date yymmdd10. billed_amount allowed_amount paid_amount 14.2;
 
     /* REMEMBER: ?? keeps a bad value from writing "Invalid data" notes, so
