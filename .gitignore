@@ -3,6 +3,10 @@ data/
 
 # Logins
 kaggle.json
+.authinfo
+_authinfo
+*authinfo.new
+sascfg_personal.py
 .env
 
 # SAS output

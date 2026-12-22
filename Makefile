@@ -1,4 +1,4 @@
-.PHONY: help install lint test validate sas-setup sas-run
+.PHONY: help install lint test validate sas-setup sas-login sas-check sas-run
 
 SASJS_CLI = @sasjs/cli@10.12.1
 
@@ -8,6 +8,8 @@ help:
 	@echo "  make test      - Run the tests of the CI checks"
 	@echo "  make validate  - Run the SAS source, saved-log and repo checks"
 	@echo "  make sas-setup - Install SASPy on your computer (ondemand/requirements.txt)"
+	@echo "  make sas-login - Save your SAS OnDemand login and region, outside the repo"
+	@echo "  make sas-check - Sign in to SAS OnDemand and show its release"
 	@echo "  make sas-run   - Run this branch in SAS OnDemand, check and push the logs"
 
 install:
@@ -29,6 +31,12 @@ validate:
 
 sas-setup:
 	python -m pip install -r ondemand/requirements.txt
+
+sas-login:
+	python ondemand/sas_login.py
+
+sas-check:
+	python ondemand/run_on_sas.py --check
 
 sas-run:
 	python ondemand/run_on_sas.py
