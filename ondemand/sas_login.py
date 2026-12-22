@@ -38,8 +38,10 @@ def ask_region(current: str) -> str:
     print("Home region: " + ", ".join(f"{key} ({name})" for key, name in REGIONS.items()))
     while True:
         answer = input(f"Region [{current}]: ").strip() or current
-        if answer in REGIONS:
-            return answer
+        # Return the listed value, never the typed text: it is passed to git.
+        for region in REGIONS:
+            if region == answer:
+                return region
         print("Type one of the values above, for example euw1.")
 
 
