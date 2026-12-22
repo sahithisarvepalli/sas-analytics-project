@@ -5,7 +5,7 @@ One command, `make sas-run`, runs the branch in SAS OnDemand and pushes the logs
 
 ## One-Time Setup
 
-Use the dev container: [devcontainer.md](devcontainer.md) covers setup and the SAS login.
+Use the dev container: [first-run.md](first-run.md) has every step.
 
 Without it, install Python 3.11 or later, Java 8u162 or later, and Node 22 for `make lint`. Then
 run `make install`, `make sas-setup` and `make sas-login` in the clone. On Windows the login file is

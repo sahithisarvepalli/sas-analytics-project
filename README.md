@@ -21,6 +21,8 @@ and are never committed.
 
 ## Quick Start
 
+[First run](docs/first-run.md) has every step. In short:
+
 1. Clone the repo, open it in VS Code and choose **Reopen in Container**.
 2. Open a new terminal and enter your SAS OnDemand login when asked. It is saved outside the repo.
 3. On a pull request branch, commit your changes and run `make sas-run`. It runs the SAS code
@@ -31,6 +33,8 @@ and are never committed.
 
 | Guide | Read it for |
 | --- | --- |
+| [First run](docs/first-run.md) | Every step from a fresh computer to a passing SAS run |
+| [Contributing](CONTRIBUTING.md) | Branches, commits, pull requests, when to run SAS again |
 | [Dev container](docs/devcontainer.md) | Setup, tools, the SAS login and SASPy in VS Code |
 | [Running in SAS OnDemand](docs/setup-sas-ondemand.md) | `make sas-run`, running by hand |
 | [Troubleshooting](docs/troubleshooting.md) | `make sas-login`, `make sas-check`, regions, error messages |
