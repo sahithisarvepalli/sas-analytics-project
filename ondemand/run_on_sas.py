@@ -197,7 +197,42 @@ def output_files(log: Path) -> list[str]:
     return names
 
 
+def delete_logs_code(remote: str, logs: list[Path]) -> str:
+    """SAS code that deletes the last run's logs, so a failed run cannot show an old one."""
+    lines = ["data _null_;"]
+    for log in logs:
+        lines += [
+            f"  rc = filename('_old', '{remote}/{log.as_posix()}');",
+            "  if fexist('_old') then rc = fdelete('_old');",
+            "  rc = filename('_old');",
+        ]
+    return "\n".join([*lines, "run;"])
+
+
+def explain_unfinished_run(sas: Any, root: Path, remote: str, logs: list[Path]) -> str:
+    """Say where the run stopped, from the program logs: the session log misses what they hold."""
+    parts = []
+    for name in logs:
+        try:
+            path = download(sas, root, remote, name.as_posix())
+        except RunError:
+            parts.append(f"--- {name}: not written")
+            continue
+        check_sas_logs.fix([path], root)
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+        found = [
+            f"line {number}: {text}"
+            for number, kind, text in check_sas_logs.messages(lines)
+            if kind != "NOTE"
+        ]
+        parts += [f"--- {name}: errors and warnings", *(found[:20] or ["none"])]
+        parts += [f"--- {name}: last lines", *lines[-25:]]
+    return "\n".join(parts)
+
+
 def run_and_download(sas: Any, root: Path, remote: str, commit: str) -> None:
+    logs = [check_sas_logs.log_for(p) for p in check_sas_logs.required_programs(root)]
+    submit(sas, delete_logs_code(remote, logs))
     print("Running the SAS tests and the pipeline. This can take a few minutes...")
     log = submit(
         sas,
@@ -206,9 +241,11 @@ def run_and_download(sas: Any, root: Path, remote: str, commit: str) -> None:
     )
     summary = [line for line in log.splitlines() if line.startswith("NOTE: [save_logs]")]
     print("\n".join(summary))
-    if not summary:
-        raise RunError(f"save_logs.sas did not finish:\n{log[-3000:]}")
-    logs = [check_sas_logs.log_for(p) for p in check_sas_logs.required_programs(root)]
+    if len(summary) < len(logs):
+        raise RunError(
+            f"save_logs.sas did not finish. Nothing was committed.\n--- SAS session log\n{log[-3000:]}\n"
+            + explain_unfinished_run(sas, root, remote, logs)
+        )
     paths = [download(sas, root, remote, name.as_posix()) for name in logs]
     check_sas_logs.fix(paths, root)
     for name in output_files(root / check_sas_logs.log_for(check_sas_logs.PIPELINE)):

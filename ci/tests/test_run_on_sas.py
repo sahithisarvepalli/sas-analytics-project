@@ -63,7 +63,8 @@ class FakeSas:
             start = f"NOTE: [save_log] START {program} commit={commit}"
             lines = [start, *sources, *body, f"NOTE: [save_log] END {program}", ""]
             self.files[f"{base}results/logs/{program}.log"] = "\n".join(lines).encode()
-        return {"LOG": "NOTE: [save_logs] tests/test_a: 0 ERROR and 0 WARNING line(s).\n"}
+        done = "NOTE: [save_logs] {}: 0 ERROR and 0 WARNING line(s).\n"
+        return {"LOG": done.format("tests/test_a") + done.format("src/pipeline/run_pipeline")}
 
     def upload(self, local: str, remote: str) -> dict[str, object]:
         self.files[remote] = Path(local).read_bytes()
@@ -154,6 +155,35 @@ def test_failed_checks_commit_nothing(
     assert (clone / "results/logs/src/pipeline/run_pipeline.log").exists()
 
 
+class StoppedSas(FakeSas):
+    """SAS stops inside the first program, so the session log says nothing useful."""
+
+    def submit(self, code: str, results: str, printto: bool) -> dict[str, str]:
+        if "ondemand/save_logs.sas" not in code:
+            return super().submit(code, results, printto)
+        log = f"NOTE: ok\nERROR: File {HOME}/x does not exist.\nlast line\n"
+        self.files[f"{HOME}/{run.RUN_FOLDER}/results/logs/tests/test_a.log"] = log.encode()
+        return {"LOG": "976  %include save_logs.sas\n"}
+
+
+def test_unfinished_run_shows_the_program_log(
+    clone: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    before = git(clone, "rev-parse", "HEAD")
+    assert start(monkeypatch, StoppedSas()) == 1
+    shown = capsys.readouterr().err
+    assert "line 2: ERROR: File ~/x does not exist." in shown
+    assert "last line" in shown
+    assert "run_pipeline.log: not written" in shown
+    assert git(clone, "rev-parse", "HEAD") == before
+
+
+def test_old_logs_are_deleted_before_a_run() -> None:
+    code = run.delete_logs_code("/home/x/run", [Path("results/logs/tests/test_a.log")])
+    assert "filename('_old', '/home/x/run/results/logs/tests/test_a.log')" in code
+    assert "fdelete('_old')" in code
+
+
 def test_no_push_commits_nothing(clone: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     before = git(clone, "rev-parse", "HEAD")
     assert start(monkeypatch, FakeSas(), "--no-push") == 0
@@ -168,6 +198,7 @@ def test_main_branch_is_refused(clone: Path) -> None:
 
 def test_uncommitted_code_is_refused_but_other_files_are_not(clone: Path) -> None:
     write(clone, "results/logs/tests/test_a.log", "from a failed run\n")
+    write(clone, ".devcontainer/devcontainer-lock.json", "{}\n")
     assert run.check_branch(clone) == "feat/x"
     write(clone, "src/macros/a.sas", "changed\n")
     with pytest.raises(run.RunError, match="Commit these files first.*\n.*src/macros/a.sas"):
@@ -198,7 +229,6 @@ def test_login_others_can_read_is_refused(tmp_path: Path) -> None:
 
 
 def test_folders_with_data_are_never_emptied() -> None:
-    write(clone, ".devcontainer/devcontainer-lock.json", "{}\n")
     code = run.prepare_folders_code("/home/x/run", ["config/a.csv", "src/macros/a.sas"])
     emptied = re.findall(r"filename\('_dir', '([^']+)'\)", code)
     assert emptied == ["/home/x/run/config", "/home/x/run/src/macros"]
