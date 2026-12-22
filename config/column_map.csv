@@ -12,6 +12,7 @@ client_id,source_column,target_column,default_value
 *,,dob,
 *,,gender,U
 *,,region,Unknown
+*,,smoker,
 *,,effective_date,2023-01-01
 *,,specialty,Unknown
 *,,in_network,True
@@ -19,10 +20,10 @@ client_id,source_column,target_column,default_value
 client_a,age,age,
 client_a,sex,gender,
 client_a,region,region,
+client_a,smoker,smoker,
 client_a,charges,paid_amount,
 client_a,bmi,_IGNORE_,
 client_a,children,_IGNORE_,
-client_a,smoker,_IGNORE_,
 client_b,Age,age,
 client_b,Gender,gender,
 client_b,Date of Admission,service_date,

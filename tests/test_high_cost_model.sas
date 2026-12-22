@@ -40,12 +40,13 @@ proc sql noprint;
 quit;
 %expect(case=3 scores match the ones worked out by hand, actual=&SCORES., expected=75 50 100 0.875)
 
-/* 1,000 members whose cost rises with age. Everyone is in network, and one
-   member is alone in a region. */
+/* 1,000 members whose cost rises with age. Everyone is in network, nobody
+   has a smoking status, and one member is alone in a region. */
 data work.t_members;
-  length member_region $ 50;
+  length member_region $ 50 smoker $ 7;
   call streaminit(1);
   in_network = 1;
+  smoker = 'Unknown';
   claims = 1;
   do member_id = 1 to 1000;
     age = 20 + mod(member_id, 50);
@@ -95,3 +96,19 @@ proc sql noprint;
 quit;
 %expect(case=7 too few high-cost members gives no scores, actual=&SKIPPED. &MODEL_PROBLEM.,
   expected=500 2 only 50 high-cost members and the model needs 55)
+
+/* Only smoking changes the cost here. The costs of the two groups overlap,
+   or the model could not be estimated. */
+data work.t_smokers;
+  set work.t_members;
+  if _n_ = 1 then call streaminit(2);
+  if rand('bernoulli', 0.2) then smoker = 'Yes';
+  else smoker = 'No';
+  paid_total = 20000 * (smoker = 'Yes') + rand('normal', 50000, 10000);
+run;
+%fit_high_cost_model(data=work.t_smokers, out=work.t_evaluation)
+proc sql noprint;
+  select auc > 0.65 into :FOUND trimmed from work.t_evaluation;
+quit;
+%expect(case=8 smoking is used and predicts the cost,
+  actual=&MODEL_PROBLEM.&FOUND. &MODEL_PREDICTORS., expected=1 age member_region smoker)

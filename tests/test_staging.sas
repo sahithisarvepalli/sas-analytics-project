@@ -51,7 +51,7 @@ data work.column_map;
   if last then do;
     client_id = 'ids';
     default_value = ' ';
-    do target_column = 'member_id', 'dob', 'provider_id', 'in_network', 'paid_amount';
+    do target_column = 'member_id', 'dob', 'provider_id', 'in_network', 'smoker', 'paid_amount';
       source_column = target_column;
       output;
     end;
@@ -59,10 +59,10 @@ data work.column_map;
 run;
 data _null_;
   file "&TEST_DIR./ids.csv";
-  put 'member_id,dob,provider_id,in_network,paid_amount';
-  put '7,1980-01-15,3,False,10';
-  put '7,1990-01-01,3,True,20';
-  put '8,2000-02-29,4,True,30';
+  put 'member_id,dob,provider_id,in_network,smoker,paid_amount';
+  put '7,1980-01-15,3,False,yes,10';
+  put '7,1990-01-01,3,True,no,20';
+  put '8,2000-02-29,4,True,no,30';
 run;
 %read_mapped_csv(client=ids, path=&TEST_DIR./ids.csv, out=work.ids_source)
 %stage_client(source=work.ids_source, claims=work.ids_claim, members=work.ids_member,
@@ -71,6 +71,8 @@ proc sql noprint;
   select count(*), max(age) into :MEMBERS trimmed, :OLDEST trimmed from work.ids_member;
   select count(*), sum(in_network) into :PROVIDERS trimmed, :IN_NETWORK trimmed
     from work.ids_provider;
+  select smoker into :SMOKERS separated by ' ' from work.ids_member order by member_id;
+  select distinct smoker into :NOT_IN_FILE trimmed from work.edge_member;
 quit;
 %expect(case=5 a repeated member keeps the first birth date, actual=&MEMBERS. &OLDEST.,
         expected=2 46)
@@ -118,3 +120,18 @@ run;
 %stage_client(source=work.edge_source, claims=work.no_claim, members=work.no_member,
   providers=work.no_provider, as_of=)
 %expect(case=9 a blank run date is refused, actual=&STAGE_PROBLEM., expected=as_of is blank)
+
+%expect(case=10 smoking is read from the file and unknown without a column,
+  actual=&SMOKERS. &NOT_IN_FILE., expected=Yes No Unknown)
+
+data _null_;
+  file "&TEST_DIR./smoker.csv";
+  put 'member_id,dob,provider_id,in_network,smoker,paid_amount';
+  put '7,1980-01-15,3,True,no,10';
+  put '8,2000-02-29,4,True,sometimes,20';
+run;
+%read_mapped_csv(client=ids, path=&TEST_DIR./smoker.csv, out=work.smoker_source)
+%stage_client(source=work.smoker_source, claims=work.smoker_claim, members=work.smoker_member,
+  providers=work.smoker_provider, as_of=2026-12-08)
+%expect(case=11 a smoking status that is not yes or no is refused, actual=&STAGE_PROBLEM.,
+  expected=smoker is not yes or no in 1 row(s) such as 2)

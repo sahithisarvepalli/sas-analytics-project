@@ -43,6 +43,7 @@ which source column means the same thing:
 | `place_of_service` | `Office` |
 | `gender` | `U` |
 | `region`, `specialty`, `provider_region` | `Unknown` |
+| `smoker` | Blank, which becomes `Unknown`. Otherwise yes or no |
 | `in_network` | `True` |
 
 - **Match:** add a row to `config/column_map.csv`, such as `client_b,Billing Amount,paid_amount,`.
