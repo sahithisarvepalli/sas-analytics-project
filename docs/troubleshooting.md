@@ -98,6 +98,7 @@ account's region was `apse1-2`. The two codes are easy to mix up, and so are `us
 | You see | Do this |
 | --- | --- |
 | `missing` or `stale` | Run `make sas-run` on this branch |
+| `shellcheck: not found` or another missing tool in `make lint` | Run `make install`. The dev container was built before that tool was added |
 | `not declared with EXPECT-LOG` | Fix the program, or declare the message if it is intended ([quality-checks.md](quality-checks.md)) |
 
 ## SAS Studio Problems
