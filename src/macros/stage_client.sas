@@ -2,17 +2,25 @@
 Purpose: Turn one client's text columns into typed claim, member and provider
          tables. The rules below are written in SAS; they follow
          insurance-analytics-project, so the totals can be compared.
-Inputs:  source= dataset from read_mapped_csv.sas; run_date= YYYY-MM-DD.
+Inputs:  source= dataset from read_mapped_csv.sas; as_of= run date,
+         YYYY-MM-DD.
 Outputs: claims=, members= and providers= datasets. Global STAGE_PROBLEM
          (blank when every row is usable).
 Usage:   %stage_client(source=work.source, claims=work.claim,
-                       members=work.member, providers=work.provider)
+                       members=work.member, providers=work.provider,
+                       as_of=&RUN_DATE.)
 */
-%macro stage_client(source=, claims=, members=, providers=, run_date=&RUN_DATE.);
+/* REMEMBER: never write run_date=&RUN_DATE. as a parameter default. Names are
+   not case-sensitive, so the parameter refers to itself and becomes blank. */
+%macro stage_client(source=, claims=, members=, providers=, as_of=);
   %global STAGE_PROBLEM;
-  %local as_of;
+  %local as_of_date;
+  %if %length(&as_of.) = 0 %then %do;
+    %let STAGE_PROBLEM = as_of is blank;
+    %return;
+  %end;
   %let STAGE_PROBLEM = no claim rows;
-  %let as_of = %sysfunc(inputn(&run_date., yymmdd10.));
+  %let as_of_date = %sysfunc(inputn(&as_of., yymmdd10.));
 
   data &claims.(keep=client_id claim_id member_id provider_id service_date diagnosis_code
                      procedure_code billed_amount allowed_amount paid_amount place_of_service)
@@ -49,7 +57,7 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
     /* Without a birth date, count back from the age: 365.25 days a year. */
     age = input(raw_age, ?? 32.);
     if raw_dob ne ' ' then dob = input(raw_dob, ?? yymmdd10.);
-    else if age ne . then dob = floor(&as_of. - age * 365.25);
+    else if age ne . then dob = floor(&as_of_date. - age * 365.25);
 
     select (upcase(raw_in_network));
       when ('TRUE', 'T', 'YES', 'Y', '1') in_network = 1;
@@ -85,7 +93,7 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
 
     /* REMEMBER: whole days / 365, not YRDIF. It drifts from the birthday by
        the leap days, but the Python project counts age this way. */
-    if dob ne . then age = floor((&as_of. - dob) / 365);
+    if dob ne . then age = floor((&as_of_date. - dob) / 365);
 
     if last then do;
       if bad_rows = 0 then call symputx('STAGE_PROBLEM', ' ', 'G');

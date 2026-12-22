@@ -21,7 +21,8 @@ Usage:   Runs after ingest_source_files.sas in run_pipeline.sas. The tables are
 
   %do i = 1 %to &n.;
     %stage_client(source=work.source_&&client&i., claims=work.claim_&&client&i.,
-      members=work.member_&&client&i., providers=work.provider_&&client&i.)
+      members=work.member_&&client&i., providers=work.provider_&&client&i.,
+      as_of=&RUN_DATE.)
     %if %length(&STAGE_PROBLEM.) > 0 %then %do;
       %pipeline_fail(source=load_staging, message=&&client&i.: &STAGE_PROBLEM..)
       %return;

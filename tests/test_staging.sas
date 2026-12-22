@@ -23,7 +23,7 @@ data _null_;
 run;
 %read_mapped_csv(client=client_b, path=&TEST_DIR./edge.csv, out=work.edge_source)
 %stage_client(source=work.edge_source, claims=work.edge_claim, members=work.edge_member,
-  providers=work.edge_provider, run_date=2026-12-08)
+  providers=work.edge_provider, as_of=2026-12-08)
 
 /* A bar stands in for the comma, which would split the %expect arguments. */
 data _null_;
@@ -66,7 +66,7 @@ data _null_;
 run;
 %read_mapped_csv(client=ids, path=&TEST_DIR./ids.csv, out=work.ids_source)
 %stage_client(source=work.ids_source, claims=work.ids_claim, members=work.ids_member,
-  providers=work.ids_provider, run_date=2026-12-08)
+  providers=work.ids_provider, as_of=2026-12-08)
 proc sql noprint;
   select count(*), max(age) into :MEMBERS trimmed, :OLDEST trimmed from work.ids_member;
   select count(*), sum(in_network) into :PROVIDERS trimmed, :IN_NETWORK trimmed
@@ -87,7 +87,7 @@ data _null_;
 run;
 %read_mapped_csv(client=client_b, path=&TEST_DIR./bad.csv, out=work.bad_source)
 %stage_client(source=work.bad_source, claims=work.bad_claim, members=work.bad_member,
-  providers=work.bad_provider, run_date=2026-12-08)
+  providers=work.bad_provider, as_of=2026-12-08)
 %expect(case=7 unusable rows are counted and the first is named, actual=&STAGE_PROBLEM.,
   expected=unusable rows: 2 of 3 and the first is row 2 service_date is not YYYY-MM-DD)
 
@@ -99,3 +99,8 @@ run;
 %read_mapped_csv(client=client_b, path=&TEST_DIR./short.csv, out=work.short_source)
 %expect(case=8 a missing source column is named, actual=&MAP_PROBLEM.,
         expected=Hospital not in the file)
+
+/* Without a run date every birth date would be missing. */
+%stage_client(source=work.edge_source, claims=work.no_claim, members=work.no_member,
+  providers=work.no_provider, as_of=)
+%expect(case=9 a blank run date is refused, actual=&STAGE_PROBLEM., expected=as_of is blank)
