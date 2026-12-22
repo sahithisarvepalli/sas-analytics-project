@@ -9,7 +9,8 @@ You need Docker and the VS Code **Dev Containers** extension.
 
 1. Clone the repo and open it in VS Code.
 2. Choose **Reopen in Container**. The first start takes a few minutes.
-3. Answer the SAS OnDemand login questions in the terminal.
+3. When setup has finished, open a new terminal (**Terminal > New Terminal**) and answer the SAS
+   OnDemand login questions.
 
 ## What Is Installed
 
@@ -26,14 +27,15 @@ the packages.
 
 ## The SAS OnDemand Login
 
-When VS Code attaches and no login is saved, `ondemand/sas_login.py` asks for:
+If no login is saved, the first new VS Code terminal asks for:
 
 1. your user ID or email;
 2. your password, which is not shown as you type and cannot contain a space;
 3. your home region: `usw2` (US 1, the default), `usw2-2` (US 2), `euw1` (Europe 1), `apse1`
    (Asia Pacific 1) or `apse1-2` (Asia Pacific 2).
 
-It then signs in once to test them. If you see no question, run `make sas-login`.
+It then signs in once to test them. `make sas-check` and `make sas-run` ask too if the
+login is still missing, and `make sas-login` asks at any time. Press Ctrl+C to skip.
 
 | What | Where it is saved |
 | --- | --- |

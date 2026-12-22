@@ -1,7 +1,7 @@
 #!/bin/bash
 # Runs once after the container is created (postCreateCommand). Installs what make lint, make
 # test, make validate and make sas-run need. The SAS login is asked for later, by
-# ondemand/sas_login.py, because this step cannot be relied on to accept typing.
+# login_prompt.sh, because this step cannot be relied on to accept typing.
 set -euo pipefail
 
 # The workspace is a bind mount owned by the host user.
@@ -23,6 +23,10 @@ python -m pip install --no-cache-dir --disable-pip-version-check --only-binary :
 mkdir -p ~/.config/saspy
 ln -sf "$PWD/ondemand/sascfg_oda.py" ~/.config/saspy/sascfg_personal.py
 
+for rc in ~/.bashrc ~/.zshrc; do
+    grep -qs login_prompt.sh "$rc" || echo ". '$PWD/.devcontainer/login_prompt.sh'" >> "$rc"
+done
+
 pre-commit install
 
-echo "Dev container ready: make lint, make test, make validate, make sas-run."
+echo "Dev container ready. Open a new terminal to enter your SAS OnDemand login."

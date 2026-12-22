@@ -10,7 +10,6 @@
     "PATH": "/home/vscode/.local/bin:${containerEnv:PATH}"
   },
   "postCreateCommand": "bash .devcontainer/setup.sh",
-  "postAttachCommand": "python ondemand/sas_login.py --if-missing",
   "customizations": {
     "vscode": {
       "extensions": [

@@ -22,7 +22,7 @@ and are never committed.
 ## Quick Start
 
 1. Clone the repo, open it in VS Code and choose **Reopen in Container**.
-2. Enter your SAS OnDemand login when asked. It is saved outside the repo.
+2. Open a new terminal and enter your SAS OnDemand login when asked. It is saved outside the repo.
 3. On a pull request branch, commit your changes and run `make sas-run`. It runs the SAS code
    through SASPy, checks the logs, and pushes them with the results.
 4. Before a review, run `make lint test validate`.
