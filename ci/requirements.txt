@@ -1,4 +1,6 @@
 # Everything CI needs: the checks in ci/ use only the standard library.
+# ci/render/ writes the Excel workbooks with openpyxl.
+openpyxl==3.1.5
 pytest>=8.0.0,<9.0.0
 # Exact versions, so the same code passes or fails everywhere.
 ruff==0.17.8

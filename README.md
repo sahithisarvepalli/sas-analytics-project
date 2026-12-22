@@ -51,7 +51,7 @@ and are never committed.
 | KPI tables and result files | Built; every table must add up to the claims |
 | Star schema | Built; replaced only when every key check passes |
 | High-cost model | Built; tested on members it has not seen |
-| Dashboard | Planned |
+| Dashboard and Excel workbooks | Built; `make site` draws them, GitHub Pages shows them |
 
 ## Documentation
 

@@ -32,3 +32,8 @@ jobs:
       - run: make lint
       - run: make test
       - run: make validate
+      - run: make site
+      - uses: actions/upload-artifact@v7 # a preview: unzip it and open index.html
+        with:
+          name: site-preview
+          path: site
