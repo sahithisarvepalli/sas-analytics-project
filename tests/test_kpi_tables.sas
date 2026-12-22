@@ -12,6 +12,7 @@ Usage:   %save_log(tests/test_kpi_tables) in ondemand/save_logs.sas.
 %let TEST_DIR = %sysfunc(pathname(work));
 
 /* Clients a and b share IDs. Provider 2 is out of network. */
+%make_age_band_format()
 data _null_;
   file "&TEST_DIR./member.csv";
   put 'a,1,18,East';
@@ -23,8 +24,9 @@ data _null_;
 run;
 data work.t_member;
   infile "&TEST_DIR./member.csv" dsd truncover;
-  length client_id $ 32 member_id age 8 region $ 50;
+  length client_id $ 32 member_id age 8 region $ 50 age_band $ 5;
   input client_id member_id age region;
+  age_band = put(age, age_band.);
 run;
 data _null_;
   file "&TEST_DIR./provider.csv";
@@ -48,10 +50,10 @@ data _null_;
 run;
 data work.t_claim;
   infile "&TEST_DIR./claim.csv" dsd truncover;
-  length client_id $ 32 claim_id member_id provider_id service_date 8 diagnosis_code $ 8
+  length client_id $ 32 claim_id member_id provider_id date_key 8 diagnosis_code $ 8
          billed_amount allowed_amount paid_amount 8;
-  informat service_date yymmdd10.;
-  input client_id claim_id member_id provider_id service_date diagnosis_code
+  informat date_key yymmdd10.;
+  input client_id claim_id member_id provider_id date_key diagnosis_code
         billed_amount allowed_amount paid_amount;
 run;
 %summarize_claims(claims=work.t_claim, members=work.t_member, providers=work.t_provider)
@@ -89,18 +91,18 @@ run;
         expected=#Smith| Jones#|True|2|0.00|0.00|15.00||)
 
 /* Eleven regions paid 1 to 11, and a claim whose member does not exist. */
-data work.t_claim work.t_member(keep=client_id member_id age region)
+data work.t_claim work.t_member(keep=client_id member_id age_band region)
      work.t_provider(keep=client_id provider_id in_network);
   length client_id $ 32 region $ 50 diagnosis_code $ 8;
   client_id = 'c';
   provider_id = 1;
   in_network = 1;
   output work.t_provider;
-  service_date = '01JAN2023'd;
+  date_key = '01JAN2023'd;
   diagnosis_code = 'Z00';
   billed_amount = 0;
   allowed_amount = 0;
-  age = 40;
+  age_band = '31-45';
   do member_id = 1 to 12;
     claim_id = member_id;
     paid_amount = member_id;

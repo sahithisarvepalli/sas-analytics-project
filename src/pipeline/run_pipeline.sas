@@ -26,16 +26,16 @@ Usage:   Submit ondemand/save_logs.sas, which runs this file and saves its log.
 
 /* 1. Download the source files that are not in data/raw/ yet. */
 %run_step(fetch_kaggle_data)
-/* 2. Read each file into the common columns, then build the shared tables. */
+/* 2. Read each file into the common columns, build the shared tables, and turn
+      them into the star schema. */
 %run_step(ingest_source_files)
 %run_step(load_staging)
-/* 3. Summarize the claims and test the high-cost model, then write the files
-      that are committed. */
+%run_step(load_star_schema)
+/* 3. Summarize the star schema and test the high-cost model, then write the
+      files that are committed. */
 %run_step(build_kpi_tables)
 %run_step(score_high_cost_members)
 %run_step(export_results)
-/* 4. Build the star schema that stays in SAS OnDemand. */
-%run_step(load_star_schema)
 
 %macro finish_pipeline();
   %if &PIPELINE_STATUS. = OK %then

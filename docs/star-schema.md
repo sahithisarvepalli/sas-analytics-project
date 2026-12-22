@@ -21,6 +21,7 @@ tools.
 ## Our Tables
 
 `src/pipeline/load_star_schema.sas` builds them in `data/processed/dw/`, which stays in SAS OnDemand.
+The KPI tables are summed from them.
 
 | Table | One row per | Key | Holds |
 | --- | --- | --- | --- |

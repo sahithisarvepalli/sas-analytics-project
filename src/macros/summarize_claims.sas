@@ -1,28 +1,26 @@
 /*
 Purpose: Summarize staged claims into the KPI tables, one set of rows per
          client.
-Inputs:  claims=, members=, providers= datasets from stage_client.sas, with
-         one or more clients in them.
+Inputs:  claims=, members=, providers= the fact table and the member and
+         provider dimensions from build_star_schema.sas, with one or more
+         clients in them.
 Outputs: In WORK: KPIS, MONTHLY, LOSS_RATIO, NETWORK_SUMMARY and
          DIAGNOSIS_SUMMARY, then the chart tables DASH_HEADLINE,
          DASH_MONTHLY, DASH_REGION_NETWORK and DASH_LOSS_RATIO_REGION.
          Global KPI_PROBLEM (blank when every table adds up to the claims).
-Usage:   %summarize_claims(claims=staging.claim, members=staging.member,
-                           providers=staging.provider)
+Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
+                           providers=dw.dim_provider)
 */
 %macro summarize_claims(claims=, members=, providers=);
   %global KPI_PROBLEM;
   %local i tables n_clients n_matched;
   %let KPI_PROBLEM =;
 
-  %make_age_band_format()
-
   proc sql;
     create table work._claims as
       select c.client_id, c.claim_id, m.region as member_region,
              case when p.in_network = 1 then 'True' else 'False' end as in_network length=5,
-             put(m.age, age_band.) as age_band length=5,
-             intnx('month', c.service_date, 0) as month format=yymmdd10.,
+             m.age_band, intnx('month', c.date_key, 0) as month format=yymmdd10.,
              c.diagnosis_code, c.billed_amount, c.allowed_amount, c.paid_amount
       from &claims. as c
         inner join &members. as m
