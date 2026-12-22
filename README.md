@@ -32,7 +32,8 @@ and are never committed.
 | Guide | Read it for |
 | --- | --- |
 | [Dev container](docs/devcontainer.md) | Setup, tools, the SAS login and SASPy in VS Code |
-| [Running in SAS OnDemand](docs/setup-sas-ondemand.md) | `make sas-run`, running by hand, troubleshooting |
+| [Running in SAS OnDemand](docs/setup-sas-ondemand.md) | `make sas-run`, running by hand |
+| [Troubleshooting](docs/troubleshooting.md) | `make sas-login`, `make sas-check`, regions, error messages |
 | [SAS execution options](docs/sas-execution-options.md) | What we compared and why we chose SASPy |
 | [Architecture](docs/architecture.md) | Programs, data flow, what is planned |
 | [Python to SAS mapping](docs/python-to-sas-mapping.md) | Which program replaces which Python part |

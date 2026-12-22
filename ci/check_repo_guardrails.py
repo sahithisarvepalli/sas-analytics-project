@@ -20,6 +20,7 @@ REQUIRED_PATHS = [
     "docs/quality-checks.md",
     "docs/sas-execution-options.md",
     "docs/setup-sas-ondemand.md",
+    "docs/troubleshooting.md",
     "ondemand/check_setup.sas",
     "ondemand/get_repo.sas",
     "ondemand/run_on_sas.py",

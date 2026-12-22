@@ -67,5 +67,4 @@ print(result["LST"])
 sas.endsas()
 ```
 
-If the connection fails, see
-[Troubleshooting](setup-sas-ondemand.md#troubleshooting).
+If the connection fails, see [troubleshooting.md](troubleshooting.md).

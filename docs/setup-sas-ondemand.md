@@ -96,16 +96,6 @@ These work in SAS Studio. Submit them before `save_logs.sas`:
 | `%let RUN_DATE = 2026-12-08;` | Use this run date instead of today |
 | `%let PIPELINE_DEBUG = 1;` | Show macro tracing, except around the Kaggle step |
 
-## Troubleshooting
+## If Something Fails
 
-| You see | Do this |
-| --- | --- |
-| `Could not connect to SAS OnDemand` | Run `make sas-login` again, or try another network |
-| `GitHub has newer commits` | Run the `git pull` command it shows, then run again |
-| `Download with the login failed too` | Download the dataset from Kaggle, upload the CSV to `data/raw/<client_id>/` in the run folder (`sas-analytics-run`, or `sas-analytics-project` by hand), and run again |
-| `rows where config/datasets.csv expects` | Kaggle published a new version: check it, then update `config/datasets.csv` |
-| CI: `missing` or `stale` | Run `make sas-run` on this branch |
-| CI: `not declared with EXPECT-LOG` | Fix the program, or declare the message if it is intended ([quality-checks.md](quality-checks.md)) |
-| `[get_repo] Pull failed` | Delete the `sas-analytics-project` folder and submit again |
-| `[get_repo] Clone failed` | On GitHub choose **Code**, **Download ZIP**, and upload the files to `sas-analytics-project` with the same folders |
-| The **LOG** tab stays empty | Submit `proc printto; run;` |
+See [troubleshooting.md](troubleshooting.md).
