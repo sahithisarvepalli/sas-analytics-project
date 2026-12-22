@@ -58,6 +58,9 @@ Usage:   Every pipeline program includes this file first. To change a setting
 %include "&PROJECT_ROOT./src/macros/build_star_schema.sas";
 %include "&PROJECT_ROOT./src/macros/check_star_schema.sas";
 %include "&PROJECT_ROOT./src/macros/replace_star_schema.sas";
+%include "&PROJECT_ROOT./src/macros/quantile_linear.sas";
+%include "&PROJECT_ROOT./src/macros/evaluate_predictions.sas";
+%include "&PROJECT_ROOT./src/macros/fit_high_cost_model.sas";
 %include "&PROJECT_ROOT./src/macros/expect.sas";
 
 %macro set_pipeline_options();

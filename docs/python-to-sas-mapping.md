@@ -10,7 +10,7 @@ program is in this repo.
 | Map columns, load staging | pandas and PostgreSQL | `ingest_source_files.sas`, `load_staging.sas` | Built |
 | KPI tables | pandas | `build_kpi_tables.sas` with `PROC SQL` | Built |
 | Write the result files | pandas | `export_results.sas` with a `DATA` step | Built |
-| High-cost model | scikit-learn logistic regression | `score_high_cost_members.sas` with `PROC LOGISTIC` | Planned |
+| High-cost model | scikit-learn logistic regression | `score_high_cost_members.sas` with `PROC LOGISTIC` | Built |
 | Star schema | DuckDB | `load_star_schema.sas` with `PROC SQL` checks | Built |
 | Dashboard | Plotly | CI draws the committed SAS results | Planned |
 

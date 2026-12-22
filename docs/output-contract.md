@@ -10,6 +10,7 @@ What a SAS OnDemand run hands back to this repo, and what CI checks.
 | `results/logs/tests/test_staging.log` | `save_logs.sas` | `ci/check_sas_logs.py` |
 | `results/logs/tests/test_kpi_tables.log` | `save_logs.sas` | `ci/check_sas_logs.py` |
 | `results/logs/tests/test_star_schema.log` | `save_logs.sas` | `ci/check_sas_logs.py` |
+| `results/logs/tests/test_high_cost_model.log` | `save_logs.sas` | `ci/check_sas_logs.py` |
 | `results/logs/src/pipeline/run_pipeline.log` | `save_logs.sas` | `ci/check_sas_logs.py` |
 | `results/data/<client_id>/*.csv` | `export_results.sas` | `ci/check_sas_logs.py` |
 
@@ -40,12 +41,13 @@ NOTE: [run_pipeline] DONE. All steps passed for RUN_DATE=<date>.
 | `dash_monthly.csv` | `month`, `claims`, `paid_total` | Every client |
 | `dash_region_network.csv` | `member_region`, `in_network`, `claims`, `paid_total` | Every client, top 10 regions |
 | `dash_loss_ratio_region.csv` | `member_region`, `claims`, `billed_total`, `allowed_total`, `paid_total`, `loss_ratio_pct` | Every client, top 10 regions |
+| `model_evaluation.csv` | `claims`, `train_members`, `test_members`, `accuracy_pct`, `sensitivity_pct`, `specificity_pct`, `auc` | Every client, one row |
 
 The `dash_` files feed the planned charts, so CI never has to sum anything. The top 10 regions are
 those with the highest paid total.
 
 - `month` is the first day of the month, `YYYY-MM-DD`. `in_network` is `True` or `False`.
-- Totals and percentages have two decimals, averages six. A missing value is an empty field.
+- Totals and percentages have two decimals, averages six, `auc` four. A missing value is an empty field.
 - The files hold no run date, so a run on unchanged data leaves them unchanged.
 
 The log has one line for each file, which CI compares with the file:

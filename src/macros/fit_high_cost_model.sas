@@ -1,0 +1,137 @@
+/*
+Purpose: Predict which members are in the top 10% by paid total, from age,
+         region and network, and test it on members the model has not seen.
+Inputs:  data= one row per member of one client: MEMBER_ID, AGE,
+         MEMBER_REGION, IN_NETWORK, CLAIMS, PAID_TOTAL. Members without an
+         age are left out.
+Outputs: out= one row for model_evaluation.csv. Globals MODEL_PREDICTORS, the
+         columns used, and MODEL_PROBLEM: why there is no model, or blank.
+         Without a model the scores in the row are missing.
+Usage:   %fit_high_cost_model(data=work.members, out=work.evaluation)
+*/
+%macro fit_high_cost_model(data=, out=);
+  %global MODEL_PROBLEM MODEL_PREDICTORS;
+  %local n_high i column n_values classes n_unscored;
+  %let MODEL_PREDICTORS =;
+  %let MODEL_PROBLEM = no member has an age;
+  proc sql;
+    create table &out. as
+      select sum(claims) as claims format=12., . as train_members format=12.,
+             . as test_members format=12., . as accuracy_pct format=12.2,
+             . as sensitivity_pct format=12.2, . as specificity_pct format=12.2,
+             . as auc format=12.4
+      from &data.;
+  quit;
+
+  data work._members;
+    set &data.;
+    where age is not missing;
+  run;
+  %quantile_linear(data=work._members, var=paid_total, p=0.9)
+  %if %length(&QUANTILE.) = 0 %then %return;
+  data work._members;
+    set work._members;
+    high_cost = (paid_total > &QUANTILE.);
+  run;
+  proc sql noprint;
+    select sum(high_cost) into :n_high trimmed from work._members;
+  quit;
+  /* 20% of 55 is 11: scores of a smaller group could describe a person. */
+  %if &n_high. < 55 %then %do;
+    %let MODEL_PROBLEM = only &n_high. high-cost members and the model needs 55;
+    %return;
+  %end;
+
+  /* Hold back 20% of each class for the test. */
+  /* REMEMBER: SEED= repeats the split only if the rows come in the same order,
+     so sort by a unique key first. */
+  proc sort data=work._members;
+    by high_cost member_id;
+  run;
+  proc surveyselect data=work._members out=work._split method=srs samprate=0.2 seed=42
+                    outall noprint;
+    strata high_cost;
+  run;
+
+  /* A region needs 100 training members, about 10 of them high-cost. Smaller
+     ones share the group Other, because client_b has far more hospitals than a
+     model can estimate. If Other is too small as well, it joins the largest
+     region. */
+  proc sql;
+    create table work._regions as
+      select member_region, count(*) as n_members
+      from work._split
+      where selected = 0
+      group by member_region;
+    create table work._grouped as
+      select s.member_id, s.age, s.in_network, s.high_cost, s.selected,
+             case when r.n_members >= 100 then s.member_region
+                  when (select sum(n_members) from work._regions where n_members < 100) >= 100
+                    then 'Other'
+                  else (select min(member_region) from work._regions
+                          where n_members = (select max(n_members) from work._regions))
+             end as member_region length=50
+      from work._split as s
+        left join work._regions as r on s.member_region = r.member_region
+      order by s.high_cost, s.member_id;
+    /* Only 10% are high-cost. Weights make both classes count the same. */
+    create table work._class_sizes as
+      select high_cost, count(*) as n_class
+      from work._grouped
+      where selected = 0
+      group by high_cost;
+    create table work._train as
+      select g.*, 1 / c.n_class as class_weight
+      from work._grouped as g
+        inner join work._class_sizes as c on g.high_cost = c.high_cost
+      where g.selected = 0
+      order by g.high_cost, g.member_id;
+  quit;
+
+  /* A column with one value cannot explain anything. */
+  %let classes =;
+  %do i = 1 %to 3;
+    %let column = %scan(age member_region in_network, &i.);
+    proc sql noprint;
+      select count(distinct &column.) into :n_values trimmed from work._train;
+    quit;
+    %if &n_values. > 1 %then %do;
+      %let MODEL_PREDICTORS = &MODEL_PREDICTORS. &column.;
+      %if &column. ne age %then %let classes = &classes. &column.;
+    %end;
+  %end;
+  %if %length(&MODEL_PREDICTORS.) = 0 %then %do;
+    %let MODEL_PROBLEM = every member has the same age and region and network;
+    %return;
+  %end;
+
+  proc logistic data=work._train noprint;
+    %if %length(&classes.) > 0 %then %do;
+      class &classes. / param=ref;
+    %end;
+    model high_cost(event='1') = &MODEL_PREDICTORS.;
+    weight class_weight / normalize;
+    score data=work._grouped(where=(selected = 1)) out=work._scored;
+  run;
+  proc sql noprint;
+    select count(*) into :n_unscored trimmed from work._scored where p_1 is missing;
+  quit;
+  %if &n_unscored. > 0 %then %do;
+    %let MODEL_PROBLEM = &n_unscored. test members have a value the training part does not;
+    %return;
+  %end;
+
+  %evaluate_predictions(data=work._scored, out=work._scores)
+  proc sql;
+    create table &out. as
+      select (select sum(claims) from &data.) as claims format=12.,
+             (select count(*) from work._train) as train_members format=12.,
+             (select count(*) from work._scored) as test_members format=12.,
+             s.accuracy_pct, s.sensitivity_pct, s.specificity_pct, s.auc
+      from work._scores as s;
+  quit;
+  %let MODEL_PROBLEM =;
+  proc datasets library=work nolist nowarn;
+    delete _members _split _regions _grouped _class_sizes _train _scored _scores;
+  quit;
+%mend fit_high_cost_model;

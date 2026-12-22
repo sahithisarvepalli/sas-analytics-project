@@ -1,10 +1,10 @@
 /*
 Purpose: Write the results that are committed to the repo.
-Inputs:  data/processed/kpi/ from build_kpi_tables.sas; region_detail in
-         config/datasets.csv.
+Inputs:  data/processed/kpi/ from build_kpi_tables.sas and
+         score_high_cost_members.sas; region_detail in config/datasets.csv.
 Outputs: results/data/<client_id>/<table>.csv, and one OUTPUT line per file
          with its rows and SHA-256, which CI compares with the file.
-Usage:   Runs after build_kpi_tables.sas in run_pipeline.sas.
+Usage:   Runs after score_high_cost_members.sas in run_pipeline.sas.
 */
 %include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
 
@@ -20,7 +20,7 @@ Usage:   Runs after build_kpi_tables.sas in run_pipeline.sas.
 
   %do i = 1 %to &n.;
     %let tables = network_summary diagnosis_summary dash_headline dash_monthly
-                  dash_region_network dash_loss_ratio_region;
+                  dash_region_network dash_loss_ratio_region model_evaluation;
     /* A region with one claim would show that claim's amount, so the full
        region tables are written only where config/datasets.csv says all. */
     %if "&&detail&i." = "all" %then %let tables = kpis monthly loss_ratio &tables.;
@@ -32,7 +32,7 @@ Usage:   Runs after build_kpi_tables.sas in run_pipeline.sas.
       %let file = results/data/&&client&i../&table..csv;
       %write_csv(data=kpi.&table., client=&&client&i., path=&PROJECT_ROOT./&file.)
       /* Read the file back for its rows and SHA-256. */
-      %check_csv_file(path=&PROJECT_ROOT./&file., columns=paid_total)
+      %check_csv_file(path=&PROJECT_ROOT./&file., columns=claims)
       %if %length(&CSV_PROBLEM.) > 0 %then %do;
         %pipeline_fail(source=export_results, message=&file.: &CSV_PROBLEM..)
         %return;
