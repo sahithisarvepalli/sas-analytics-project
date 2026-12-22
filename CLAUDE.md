@@ -1,13 +1,13 @@
 # CLAUDE.md
 
-SAS replica of `insurance-analytics-project`. SAS OnDemand for Academics runs the pipeline; CI
-has no SAS and only checks what comes back.
+SAS pipeline for insurance claims analytics. SAS OnDemand for Academics runs it; CI has no SAS and
+only checks what comes back.
 
 ## Where Things Go
 
 | Path | Holds | Rule |
 | --- | --- | --- |
-| `config/` | `datasets.csv`: one row per Kaggle dataset | Settings that change per client go here, not in code |
+| `config/` | `datasets.csv`: one row per Kaggle dataset; `column_map.csv`: source column to common column | Settings that change per client go here, not in code |
 | `src/pipeline/` | Pipeline programs | Named by intent; run order lives only in `run_pipeline.sas` |
 | `src/macros/` | One macro per file | File name equals macro name; include it in `pipeline_config.sas` |
 | `tests/` | SAS tests `test_<what>.sas` | PASS NOTE or FAIL ERROR line per case; no network, no Kaggle data |
@@ -15,7 +15,17 @@ has no SAS and only checks what comes back.
 | `.devcontainer/` | VS Code dev container | Installs what the `make` targets need, nothing else |
 | `results/logs/` | Saved SAS OnDemand logs | `results/logs/<program path>.log` |
 | `data/` | Source files and SAS datasets | Git-ignored; CI fails if anything in it is committed |
-| `ci/` | Python checks and their tests | Standard library only; never recalculates a KPI |
+| `ci/` | Python checks and their tests | Standard library only; never recalculates a KPI. No client data and no list of SAS programs |
+
+## SAS First
+
+SAS is the primary language. All data loading and business logic is SAS. Python is only for
+tooling: running SAS through SASPy, CI checks, linting and charts.
+
+## Tests
+
+Test edge cases and real regressions. Skip tests that restate the code, repeat another case or only
+raise coverage.
 
 ## SAS Rules
 
@@ -34,7 +44,11 @@ has no SAS and only checks what comes back.
 ## Git and PRs
 
 - Branch from `main`: `feat/`, `fix/`, `refactor/` or `docs/` plus a short topic.
-- Commit subjects: `area: what changed`. No AI attribution in commits or PRs.
+- Commit subjects follow Conventional Commits: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `ci:`.
+  No AI attribution in commits or PRs.
+- State what the SAS code does, for example "rounds amounts to cents per row and derives birth date
+  from age". Do not refer to `insurance-analytics-project` or "the Python project"; the README
+  credits it once.
 - Never push to `main`; Kris reviews and merges.
 - Hand over when `make lint test validate` and CI are green.
 
