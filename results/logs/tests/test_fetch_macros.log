@@ -1,10 +1,10 @@
 NOTE: PROCEDURE PRINTTO used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
+      system cpu time     0.01 seconds
       memory              113.04k
       OS Memory           12196.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        43  Switch Count  0
       Page Faults                       0
       Page Reclaims                     17
@@ -16,14 +16,14 @@ NOTE: PROCEDURE PRINTTO used (Total process time):
       
 
 
-NOTE: [save_log] START tests/test_fetch_macros commit=a5134f3629c6670970844ba06da43769d6927425 sas=9.04.01M9P060525
+NOTE: [save_log] START tests/test_fetch_macros commit=ef68e57ba55f2b8a754a7f4fb10cf19ee21123b1 sas=9.04.01M9P060525
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
       memory              415.29k
       OS Memory           12196.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        44  Switch Count  0
       Page Faults                       0
       Page Reclaims                     55
@@ -61,18 +61,18 @@ NOTE: [save_log] SOURCE src/macros/read_config.sas sha256=ac27a56a1fe1ef77934b21
 NOTE: [save_log] SOURCE src/macros/read_kaggle_login.sas sha256=08a2ac973c02b75624f0047579f5069cf4237f96bddb9d23141690eda7d2883e
 NOTE: [save_log] SOURCE src/macros/read_mapped_csv.sas sha256=7fcc63bdc2d690624ac5ce185dfc56054ea40ab38a7cbc5b5e2040ea7037c964
 NOTE: [save_log] SOURCE src/macros/replace_star_schema.sas sha256=44141ff09f0d620b4acaa709ee789d1d678760bfb6eeab4621955fcc13657f51
-NOTE: [save_log] SOURCE src/macros/stage_client.sas sha256=0915757061527d79187549b33a09fcc52a5ce361990032abc5bf32a24e7a9062
+NOTE: [save_log] SOURCE src/macros/stage_client.sas sha256=69ce50158fc484a7ccb60edf36ce1314457f3c46776d1772bfecafdb54f5f1b3
 NOTE: [save_log] SOURCE src/macros/summarize_claims.sas sha256=0bd6e48996990e44eafb6590f1b14c82b58918fdc0c7526217d9cc8f3bb6ad41
 NOTE: [save_log] SOURCE src/macros/write_csv.sas sha256=6c1fb0d4be24c89d2e4713368eccc4743926d7d384a4da9f29ac25be7588507c
 NOTE: [save_log] SOURCE config/column_map.csv sha256=af06959a5ec74e0e9c2fb937cc813774b86331f9b3e07381ffdbf742107efd4a
 NOTE: [save_log] SOURCE config/datasets.csv sha256=6f200525e13fb9fb8740c63a1f7f7c550dd56c374860ff66e825d8365d4401ef
 NOTE: DATA statement used (Total process time):
       real time           0.01 seconds
-      user cpu time       0.01 seconds
+      user cpu time       0.00 seconds
       system cpu time     0.00 seconds
       memory              647.82k
       OS Memory           12452.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        45  Switch Count  0
       Page Faults                       0
       Page Reclaims                     188
@@ -86,7 +86,7 @@ NOTE: DATA statement used (Total process time):
 NOTE: [pipeline_config] PROJECT_ROOT=~/sas-analytics-run RUN_DATE=2026-12-22 status=OK
 
 NOTE: The file _TZIP is:
-      Filename=/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/test_fetch.zip,
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/test_fetch.zip,
       Member Name=inner/sample.csv
 
 NOTE: 3 records were written to the file _TZIP.
@@ -95,10 +95,10 @@ NOTE: 3 records were written to the file _TZIP.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
-      system cpu time     0.01 seconds
+      system cpu time     0.00 seconds
       memory              616.42k
       OS Memory           13224.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        46  Switch Count  0
       Page Faults                       0
       Page Reclaims                     120
@@ -113,11 +113,11 @@ NOTE: Fileref _TZIP has been deassigned.
 
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
+      user cpu time       0.01 seconds
       system cpu time     0.00 seconds
       memory              349.56k
       OS Memory           13224.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        47  Switch Count  0
       Page Faults                       0
       Page Reclaims                     14
@@ -131,17 +131,17 @@ NOTE: DATA statement used (Total process time):
 NOTE: Fileref _XZIP has been deassigned.
 
 NOTE: The infile _XIN is:
-      Filename=/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/test_fetch.zip,
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/test_fetch.zip,
       Member Name=inner/sample.csv,Size=79,
       Compressed Size=80,CRC-32=5425C704,
-      Date/Time=12-22-2026 13:08:44
+      Date/Time=12-22-2026 13:14:12
 
 NOTE: UNBUFFERED is the default with RECFM=N.
 NOTE: The file _XOUT is:
-      Filename=/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/sample.csv,
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/sample.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:08:44
+      Last Modified=22Dec2026:13:14:13
 
 NOTE: 1 record was read from the infile _XIN.
 NOTE: DATA statement used (Total process time):
@@ -150,7 +150,7 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              455.07k
       OS Memory           13224.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        48  Switch Count  0
       Page Faults                       0
       Page Reclaims                     115
@@ -164,23 +164,23 @@ NOTE: DATA statement used (Total process time):
 NOTE: Fileref _XIN has been deassigned.
 NOTE: Fileref _XOUT has been deassigned.
 
-NOTE: The infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/sample.csv" is:
-      Filename=/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/sample.csv,
+NOTE: The infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/sample.csv" is:
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/sample.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:08:44,
+      Last Modified=22Dec2026:13:14:13,
       File Size (bytes)=79
 
-NOTE: 3 records were read from the infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/sample.csv".
+NOTE: 3 records were read from the infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/sample.csv".
       The minimum record length was 16.
       The maximum record length was 33.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.01 seconds
-      system cpu time     0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.01 seconds
       memory              763.65k
       OS Memory           13480.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        49  Switch Count  0
       Page Faults                       0
       Page Reclaims                     102
@@ -193,14 +193,14 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: [test_fetch_macros] PASS 1 a CSV inside a zip folder is extracted and passes
 
-NOTE: The infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/sample.csv" is:
-      Filename=/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/sample.csv,
+NOTE: The infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/sample.csv" is:
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/sample.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:08:44,
+      Last Modified=22Dec2026:13:14:13,
       File Size (bytes)=79
 
-NOTE: 3 records were read from the infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/sample.csv".
+NOTE: 3 records were read from the infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/sample.csv".
       The minimum record length was 16.
       The maximum record length was 33.
 NOTE: DATA statement used (Total process time):
@@ -209,37 +209,66 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              763.54k
       OS Memory           13480.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        50  Switch Count  0
       Page Faults                       0
       Page Reclaims                     68
       Page Swaps                        0
       Voluntary Context Switches        0
-      Involuntary Context Switches      1
+      Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           8
       
 
 NOTE: [test_fetch_macros] PASS 2 missing column is named
 
-NOTE: The infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/sample.csv" is:
-      Filename=/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/sample.csv,
+NOTE: The infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/sample.csv" is:
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/sample.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:08:44,
+      Last Modified=22Dec2026:13:14:13,
       File Size (bytes)=79
 
-NOTE: 3 records were read from the infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/sample.csv".
+NOTE: 3 records were read from the infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/sample.csv".
+      The minimum record length was 16.
+      The maximum record length was 33.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.01 seconds
+      system cpu time     0.00 seconds
+      memory              763.73k
+      OS Memory           13480.00k
+      Timestamp           12/22/2026 01:14:13 PM
+      Step Count                        51  Switch Count  0
+      Page Faults                       0
+      Page Reclaims                     68
+      Page Swaps                        0
+      Voluntary Context Switches        0
+      Involuntary Context Switches      1
+      Block Input Operations            0
+      Block Output Operations           0
+      
+
+NOTE: [test_fetch_macros] PASS 3 wrong row count is reported
+
+NOTE: The infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/sample.csv" is:
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/sample.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=22Dec2026:13:14:13,
+      File Size (bytes)=79
+
+NOTE: 3 records were read from the infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/sample.csv".
       The minimum record length was 16.
       The maximum record length was 33.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              763.73k
+      memory              764.82k
       OS Memory           13480.00k
-      Timestamp           12/22/2026 01:08:44 PM
-      Step Count                        51  Switch Count  0
+      Timestamp           12/22/2026 01:14:13 PM
+      Step Count                        52  Switch Count  0
       Page Faults                       0
       Page Reclaims                     68
       Page Swaps                        0
@@ -249,44 +278,15 @@ NOTE: DATA statement used (Total process time):
       Block Output Operations           0
       
 
-NOTE: [test_fetch_macros] PASS 3 wrong row count is reported
-
-NOTE: The infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/sample.csv" is:
-      Filename=/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/sample.csv,
-      Owner Name=sas-user,Group Name=oda,
-      Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:08:44,
-      File Size (bytes)=79
-
-NOTE: 3 records were read from the infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/sample.csv".
-      The minimum record length was 16.
-      The maximum record length was 33.
-NOTE: DATA statement used (Total process time):
-      real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.01 seconds
-      memory              764.82k
-      OS Memory           13480.00k
-      Timestamp           12/22/2026 01:08:44 PM
-      Step Count                        52  Switch Count  0
-      Page Faults                       0
-      Page Reclaims                     68
-      Page Swaps                        0
-      Voluntary Context Switches        0
-      Involuntary Context Switches      1
-      Block Input Operations            0
-      Block Output Operations           0
-      
-
 NOTE: [test_fetch_macros] PASS 4 a changed file is reported
 
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.01 seconds
+      user cpu time       0.00 seconds
       system cpu time     0.00 seconds
       memory              349.46k
       OS Memory           13480.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        53  Switch Count  0
       Page Faults                       0
       Page Reclaims                     14
@@ -300,13 +300,13 @@ NOTE: DATA statement used (Total process time):
 NOTE: Fileref _XZIP has been deassigned.
 NOTE: [test_fetch_macros] PASS 5 absent member is reported
 
-NOTE: The file "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/login.json" is:
-      Filename=/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/login.json,
+NOTE: The file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/login.json" is:
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/login.json,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:08:44
+      Last Modified=22Dec2026:13:14:13
 
-NOTE: 1 record was written to the file "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/login.json".
+NOTE: 1 record was written to the file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/login.json".
       The minimum record length was 31.
       The maximum record length was 31.
 NOTE: DATA statement used (Total process time):
@@ -315,7 +315,7 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              321.03k
       OS Memory           13480.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        54  Switch Count  0
       Page Faults                       0
       Page Reclaims                     14
@@ -329,22 +329,22 @@ NOTE: DATA statement used (Total process time):
 NOTE: JSON data is only read once.  To read the JSON again, reassign the JSON LIBNAME.
 NOTE: Libref _KGLOGIN was successfully assigned as follows: 
       Engine:        JSON 
-      Physical Name: /saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/login.json
+      Physical Name: /saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/login.json
 
 NOTE: There were 1 observations read from the data set _KGLOGIN.ROOT.
 NOTE: The data set WORK.TEST_LOGIN has 1 observations and 1 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
+      user cpu time       0.01 seconds
       system cpu time     0.00 seconds
       memory              1586.68k
       OS Memory           15796.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        55  Switch Count  2
       Page Faults                       0
       Page Reclaims                     128
       Page Swaps                        0
-      Voluntary Context Switches        9
+      Voluntary Context Switches        8
       Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           264
@@ -359,7 +359,7 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              587.20k
       OS Memory           13740.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        56  Switch Count  0
       Page Faults                       0
       Page Reclaims                     48
@@ -372,13 +372,13 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: [test_fetch_macros] PASS 6 key becomes a Basic header
 
-NOTE: The file "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/login.json" is:
-      Filename=/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/login.json,
+NOTE: The file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/login.json" is:
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/login.json,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:08:44
+      Last Modified=22Dec2026:13:14:13
 
-NOTE: 1 record was written to the file "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/login.json".
+NOTE: 1 record was written to the file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/login.json".
       The minimum record length was 37.
       The maximum record length was 37.
 NOTE: DATA statement used (Total process time):
@@ -387,7 +387,7 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              321.67k
       OS Memory           13480.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        57  Switch Count  0
       Page Faults                       0
       Page Reclaims                     14
@@ -401,17 +401,17 @@ NOTE: DATA statement used (Total process time):
 NOTE: JSON data is only read once.  To read the JSON again, reassign the JSON LIBNAME.
 NOTE: Libref _KGLOGIN was successfully assigned as follows: 
       Engine:        JSON 
-      Physical Name: /saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/login.json
+      Physical Name: /saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/login.json
 
 NOTE: There were 1 observations read from the data set _KGLOGIN.ROOT.
 NOTE: The data set WORK.TEST_LOGIN has 1 observations and 1 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
+      system cpu time     0.01 seconds
       memory              1585.68k
       OS Memory           15796.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        58  Switch Count  2
       Page Faults                       0
       Page Reclaims                     80
@@ -431,7 +431,7 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              587.20k
       OS Memory           13740.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        59  Switch Count  0
       Page Faults                       0
       Page Reclaims                     48

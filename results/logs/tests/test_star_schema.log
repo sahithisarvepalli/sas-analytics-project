@@ -2,10 +2,10 @@ NOTE: PROCEDURE PRINTTO used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              114.51k
-      OS Memory           18608.00k
-      Timestamp           12/22/2026 01:08:44 PM
-      Step Count                        143  Switch Count  0
+      memory              114.04k
+      OS Memory           19120.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        155  Switch Count  0
       Page Faults                       0
       Page Reclaims                     16
       Page Swaps                        0
@@ -16,15 +16,15 @@ NOTE: PROCEDURE PRINTTO used (Total process time):
       
 
 
-NOTE: [save_log] START tests/test_star_schema commit=a5134f3629c6670970844ba06da43769d6927425 sas=9.04.01M9P060525
+NOTE: [save_log] START tests/test_star_schema commit=ef68e57ba55f2b8a754a7f4fb10cf19ee21123b1 sas=9.04.01M9P060525
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              414.10k
-      OS Memory           18608.00k
-      Timestamp           12/22/2026 01:08:44 PM
-      Step Count                        144  Switch Count  0
+      memory              414.20k
+      OS Memory           19120.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        156  Switch Count  0
       Page Faults                       0
       Page Reclaims                     14
       Page Swaps                        0
@@ -61,24 +61,24 @@ NOTE: [save_log] SOURCE src/macros/read_config.sas sha256=ac27a56a1fe1ef77934b21
 NOTE: [save_log] SOURCE src/macros/read_kaggle_login.sas sha256=08a2ac973c02b75624f0047579f5069cf4237f96bddb9d23141690eda7d2883e
 NOTE: [save_log] SOURCE src/macros/read_mapped_csv.sas sha256=7fcc63bdc2d690624ac5ce185dfc56054ea40ab38a7cbc5b5e2040ea7037c964
 NOTE: [save_log] SOURCE src/macros/replace_star_schema.sas sha256=44141ff09f0d620b4acaa709ee789d1d678760bfb6eeab4621955fcc13657f51
-NOTE: [save_log] SOURCE src/macros/stage_client.sas sha256=0915757061527d79187549b33a09fcc52a5ce361990032abc5bf32a24e7a9062
+NOTE: [save_log] SOURCE src/macros/stage_client.sas sha256=69ce50158fc484a7ccb60edf36ce1314457f3c46776d1772bfecafdb54f5f1b3
 NOTE: [save_log] SOURCE src/macros/summarize_claims.sas sha256=0bd6e48996990e44eafb6590f1b14c82b58918fdc0c7526217d9cc8f3bb6ad41
 NOTE: [save_log] SOURCE src/macros/write_csv.sas sha256=6c1fb0d4be24c89d2e4713368eccc4743926d7d384a4da9f29ac25be7588507c
 NOTE: [save_log] SOURCE config/column_map.csv sha256=af06959a5ec74e0e9c2fb937cc813774b86331f9b3e07381ffdbf742107efd4a
 NOTE: [save_log] SOURCE config/datasets.csv sha256=6f200525e13fb9fb8740c63a1f7f7c550dd56c374860ff66e825d8365d4401ef
 NOTE: DATA statement used (Total process time):
       real time           0.01 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.01 seconds
-      memory              613.10k
-      OS Memory           18608.00k
-      Timestamp           12/22/2026 01:08:44 PM
-      Step Count                        145  Switch Count  0
+      user cpu time       0.01 seconds
+      system cpu time     0.00 seconds
+      memory              613.53k
+      OS Memory           19120.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        157  Switch Count  0
       Page Faults                       0
       Page Reclaims                     69
       Page Swaps                        0
-      Voluntary Context Switches        74
-      Involuntary Context Switches      1
+      Voluntary Context Switches        73
+      Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           16
       
@@ -90,17 +90,17 @@ NOTE: The data set WORK.T_PROVIDER has 2 observations and 5 variables.
 NOTE: The data set WORK.T_CLAIM has 2 observations and 11 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
+      user cpu time       0.01 seconds
       system cpu time     0.00 seconds
-      memory              1180.17k
-      OS Memory           19644.00k
-      Timestamp           12/22/2026 01:08:44 PM
-      Step Count                        146  Switch Count  6
+      memory              1179.42k
+      OS Memory           20156.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        158  Switch Count  6
       Page Faults                       0
       Page Reclaims                     206
       Page Swaps                        0
       Voluntary Context Switches        24
-      Involuntary Context Switches      1
+      Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           792
       
@@ -112,10 +112,10 @@ NOTE: PROCEDURE FORMAT used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              97.12k
-      OS Memory           18864.00k
-      Timestamp           12/22/2026 01:08:44 PM
-      Step Count                        147  Switch Count  0
+      memory              101.26k
+      OS Memory           19376.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        159  Switch Count  0
       Page Faults                       0
       Page Reclaims                     14
       Page Swaps                        0
@@ -135,10 +135,10 @@ NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              5621.54k
-      OS Memory           24248.00k
-      Timestamp           12/22/2026 01:08:44 PM
-      Step Count                        148  Switch Count  6
+      memory              5622.12k
+      OS Memory           24760.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        160  Switch Count  6
       Page Faults                       0
       Page Reclaims                     318
       Page Swaps                        0
@@ -153,15 +153,15 @@ NOTE: The data set WORK.DIM_DATE has 5538 observations and 6 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.01 seconds
-      system cpu time     0.01 seconds
-      memory              790.51k
-      OS Memory           19636.00k
-      Timestamp           12/22/2026 01:08:44 PM
-      Step Count                        149  Switch Count  2
+      system cpu time     0.00 seconds
+      memory              790.98k
+      OS Memory           20148.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        161  Switch Count  2
       Page Faults                       0
       Page Reclaims                     137
       Page Swaps                        0
-      Voluntary Context Switches        9
+      Voluntary Context Switches        8
       Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           776
@@ -172,17 +172,17 @@ NOTE: Table WORK.DW_CHECKS created, with 7 rows and 2 columns.
 NOTE: No rows were selected.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.01 seconds
-      user cpu time       0.00 seconds
+      user cpu time       0.01 seconds
       system cpu time     0.01 seconds
-      memory              7280.50k
-      OS Memory           25928.00k
-      Timestamp           12/22/2026 01:08:44 PM
-      Step Count                        150  Switch Count  2
+      memory              7279.59k
+      OS Memory           26440.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        162  Switch Count  2
       Page Faults                       0
-      Page Reclaims                     1061
+      Page Reclaims                     973
       Page Swaps                        0
       Voluntary Context Switches        8
-      Involuntary Context Switches      2
+      Involuntary Context Switches      3
       Block Input Operations            0
       Block Output Operations           352
       
@@ -190,7 +190,7 @@ NOTE: PROCEDURE SQL used (Total process time):
 NOTE: [test_star_schema] PASS 1 clients can share IDs
 NOTE: Libref T_SAVED was successfully assigned as follows: 
       Engine:        V9 
-      Physical Name: /saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/saved
+      Physical Name: /saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/saved
 
 NOTE: Copying WORK.FACT_CLAIMS to T_SAVED.FACT_CLAIMS (memtype=DATA).
 NOTE: There were 2 observations read from the data set WORK.FACT_CLAIMS.
@@ -211,32 +211,32 @@ NOTE: PROCEDURE COPY used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              1484.26k
-      OS Memory           21052.00k
-      Timestamp           12/22/2026 01:08:44 PM
-      Step Count                        151  Switch Count  5
+      memory              1484.82k
+      OS Memory           21308.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        163  Switch Count  5
       Page Faults                       0
       Page Reclaims                     603
       Page Swaps                        0
       Voluntary Context Switches        20
-      Involuntary Context Switches      0
+      Involuntary Context Switches      1
       Block Input Operations            0
       Block Output Operations           1848
       
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
+      user cpu time       0.01 seconds
       system cpu time     0.00 seconds
-      memory              5803.51k
-      OS Memory           25656.00k
-      Timestamp           12/22/2026 01:08:44 PM
-      Step Count                        152  Switch Count  0
+      memory              5803.54k
+      OS Memory           25912.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        164  Switch Count  0
       Page Faults                       0
       Page Reclaims                     152
       Page Swaps                        0
       Voluntary Context Switches        0
-      Involuntary Context Switches      1
+      Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           0
       
@@ -250,14 +250,14 @@ NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              799.95k
-      OS Memory           20664.00k
-      Timestamp           12/22/2026 01:08:44 PM
-      Step Count                        153  Switch Count  2
+      memory              795.15k
+      OS Memory           20920.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        165  Switch Count  2
       Page Faults                       0
       Page Reclaims                     112
       Page Swaps                        0
-      Voluntary Context Switches        8
+      Voluntary Context Switches        9
       Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           264
@@ -270,10 +270,10 @@ NOTE: PROCEDURE FORMAT used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              96.81k
-      OS Memory           20144.00k
-      Timestamp           12/22/2026 01:08:44 PM
-      Step Count                        154  Switch Count  0
+      memory              100.50k
+      OS Memory           20400.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        166  Switch Count  0
       Page Faults                       0
       Page Reclaims                     14
       Page Swaps                        0
@@ -293,33 +293,33 @@ NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.01 seconds
-      memory              5622.71k
-      OS Memory           25528.00k
-      Timestamp           12/22/2026 01:08:44 PM
-      Step Count                        155  Switch Count  6
+      memory              5622.12k
+      OS Memory           25784.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        167  Switch Count  6
       Page Faults                       0
       Page Reclaims                     318
       Page Swaps                        0
-      Voluntary Context Switches        26
-      Involuntary Context Switches      1
+      Voluntary Context Switches        24
+      Involuntary Context Switches      2
       Block Input Operations            0
-      Block Output Operations           792
+      Block Output Operations           800
       
 
 
 NOTE: The data set WORK.DIM_DATE has 5538 observations and 6 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
+      user cpu time       0.01 seconds
       system cpu time     0.00 seconds
-      memory              790.64k
-      OS Memory           20404.00k
-      Timestamp           12/22/2026 01:08:44 PM
-      Step Count                        156  Switch Count  2
+      memory              791.06k
+      OS Memory           20660.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        168  Switch Count  2
       Page Faults                       0
       Page Reclaims                     48
       Page Swaps                        0
-      Voluntary Context Switches        9
+      Voluntary Context Switches        8
       Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           776
@@ -330,16 +330,16 @@ NOTE: Table WORK.DW_CHECKS created, with 7 rows and 2 columns.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.01 seconds
       user cpu time       0.01 seconds
-      system cpu time     0.01 seconds
-      memory              7279.28k
-      OS Memory           26696.00k
-      Timestamp           12/22/2026 01:08:45 PM
-      Step Count                        157  Switch Count  2
+      system cpu time     0.00 seconds
+      memory              7271.07k
+      OS Memory           26952.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        169  Switch Count  2
       Page Faults                       0
-      Page Reclaims                     980
+      Page Reclaims                     966
       Page Swaps                        0
       Voluntary Context Switches        8
-      Involuntary Context Switches      2
+      Involuntary Context Switches      4
       Block Input Operations            0
       Block Output Operations           352
       
@@ -350,10 +350,10 @@ NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              5465.42k
-      OS Memory           25528.00k
-      Timestamp           12/22/2026 01:08:45 PM
-      Step Count                        158  Switch Count  0
+      memory              5464.82k
+      OS Memory           25784.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        170  Switch Count  0
       Page Faults                       0
       Page Reclaims                     52
       Page Swaps                        0
@@ -373,15 +373,15 @@ NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              883.90k
-      OS Memory           20664.00k
-      Timestamp           12/22/2026 01:08:45 PM
-      Step Count                        159  Switch Count  2
+      memory              879.64k
+      OS Memory           20920.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        171  Switch Count  2
       Page Faults                       0
       Page Reclaims                     112
       Page Swaps                        0
       Voluntary Context Switches        8
-      Involuntary Context Switches      1
+      Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           264
       
@@ -393,10 +393,10 @@ NOTE: PROCEDURE FORMAT used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              97.21k
-      OS Memory           20144.00k
-      Timestamp           12/22/2026 01:08:45 PM
-      Step Count                        160  Switch Count  0
+      memory              100.37k
+      OS Memory           20400.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        172  Switch Count  0
       Page Faults                       0
       Page Reclaims                     14
       Page Swaps                        0
@@ -415,11 +415,11 @@ NOTE: Table WORK.FACT_CLAIMS created, with 2 rows and 11 columns.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              5622.73k
-      OS Memory           25528.00k
-      Timestamp           12/22/2026 01:08:45 PM
-      Step Count                        161  Switch Count  6
+      system cpu time     0.01 seconds
+      memory              5621.98k
+      OS Memory           25784.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        173  Switch Count  6
       Page Faults                       0
       Page Reclaims                     318
       Page Swaps                        0
@@ -435,15 +435,15 @@ NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              790.15k
-      OS Memory           20404.00k
-      Timestamp           12/22/2026 01:08:45 PM
-      Step Count                        162  Switch Count  2
+      memory              791.15k
+      OS Memory           20660.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        174  Switch Count  2
       Page Faults                       0
       Page Reclaims                     48
       Page Swaps                        0
       Voluntary Context Switches        8
-      Involuntary Context Switches      0
+      Involuntary Context Switches      1
       Block Input Operations            0
       Block Output Operations           776
       
@@ -453,16 +453,16 @@ NOTE: Table WORK.DW_CHECKS created, with 7 rows and 2 columns.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.01 seconds
       user cpu time       0.01 seconds
-      system cpu time     0.02 seconds
-      memory              7265.56k
-      OS Memory           26696.00k
-      Timestamp           12/22/2026 01:08:45 PM
-      Step Count                        163  Switch Count  2
+      system cpu time     0.01 seconds
+      memory              7265.54k
+      OS Memory           26952.00k
+      Timestamp           12/22/2026 01:14:14 PM
+      Step Count                        175  Switch Count  2
       Page Faults                       0
-      Page Reclaims                     977
+      Page Reclaims                     939
       Page Swaps                        0
       Voluntary Context Switches        8
-      Involuntary Context Switches      2
+      Involuntary Context Switches      4
       Block Input Operations            0
       Block Output Operations           352
       

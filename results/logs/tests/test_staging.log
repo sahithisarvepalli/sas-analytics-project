@@ -4,7 +4,7 @@ NOTE: PROCEDURE PRINTTO used (Total process time):
       system cpu time     0.00 seconds
       memory              138.73k
       OS Memory           13480.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        62  Switch Count  0
       Page Faults                       0
       Page Reclaims                     17
@@ -16,14 +16,14 @@ NOTE: PROCEDURE PRINTTO used (Total process time):
       
 
 
-NOTE: [save_log] START tests/test_staging commit=a5134f3629c6670970844ba06da43769d6927425 sas=9.04.01M9P060525
+NOTE: [save_log] START tests/test_staging commit=ef68e57ba55f2b8a754a7f4fb10cf19ee21123b1 sas=9.04.01M9P060525
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.01 seconds
+      user cpu time       0.00 seconds
       system cpu time     0.00 seconds
       memory              413.93k
       OS Memory           13480.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        63  Switch Count  0
       Page Faults                       0
       Page Reclaims                     14
@@ -35,7 +35,7 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: [save_log] SOURCE tests/test_staging.sas sha256=d26b894068f2bd16ad8e4147695f66605424d35f8cef8f2f744864ab046d2a79
+NOTE: [save_log] SOURCE tests/test_staging.sas sha256=fcdf1cc9c2a1683fadd02e78b3545b3fa25ce8209846bdb5dbae90590a8a1f64
 NOTE: [save_log] SOURCE src/pipeline/build_kpi_tables.sas sha256=805379884d0e8bc13b2ac6df71b296a75d5d0fd4e8204bb4f85a0015abd4eb31
 NOTE: [save_log] SOURCE src/pipeline/export_results.sas sha256=0766aad7661537928f6aa353bd99dd938a0944518afb079f1f8a59ada5c39bb6
 NOTE: [save_log] SOURCE src/pipeline/fetch_kaggle_data.sas sha256=d30b5a2e2e7ca39c58228abaa137dd2f49b934206890f18d1b0fc0e818834694
@@ -61,7 +61,7 @@ NOTE: [save_log] SOURCE src/macros/read_config.sas sha256=ac27a56a1fe1ef77934b21
 NOTE: [save_log] SOURCE src/macros/read_kaggle_login.sas sha256=08a2ac973c02b75624f0047579f5069cf4237f96bddb9d23141690eda7d2883e
 NOTE: [save_log] SOURCE src/macros/read_mapped_csv.sas sha256=7fcc63bdc2d690624ac5ce185dfc56054ea40ab38a7cbc5b5e2040ea7037c964
 NOTE: [save_log] SOURCE src/macros/replace_star_schema.sas sha256=44141ff09f0d620b4acaa709ee789d1d678760bfb6eeab4621955fcc13657f51
-NOTE: [save_log] SOURCE src/macros/stage_client.sas sha256=0915757061527d79187549b33a09fcc52a5ce361990032abc5bf32a24e7a9062
+NOTE: [save_log] SOURCE src/macros/stage_client.sas sha256=69ce50158fc484a7ccb60edf36ce1314457f3c46776d1772bfecafdb54f5f1b3
 NOTE: [save_log] SOURCE src/macros/summarize_claims.sas sha256=0bd6e48996990e44eafb6590f1b14c82b58918fdc0c7526217d9cc8f3bb6ad41
 NOTE: [save_log] SOURCE src/macros/write_csv.sas sha256=6c1fb0d4be24c89d2e4713368eccc4743926d7d384a4da9f29ac25be7588507c
 NOTE: [save_log] SOURCE config/column_map.csv sha256=af06959a5ec74e0e9c2fb937cc813774b86331f9b3e07381ffdbf742107efd4a
@@ -72,13 +72,13 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              621.75k
       OS Memory           13480.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        64  Switch Count  0
       Page Faults                       0
       Page Reclaims                     70
       Page Swaps                        0
-      Voluntary Context Switches        73
-      Involuntary Context Switches      0
+      Voluntary Context Switches        72
+      Involuntary Context Switches      2
       Block Input Operations            0
       Block Output Operations           8
       
@@ -89,7 +89,7 @@ NOTE: The infile "~/sas-analytics-run/config/datasets.csv" is:
       Filename=~/sas-analytics-run/config/datasets.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:07:29,
+      Last Modified=22Dec2026:13:12:54,
       File Size (bytes)=551
 
 NOTE: 2 records were read from the infile "~/sas-analytics-run/config/datasets.csv".
@@ -99,10 +99,10 @@ NOTE: The data set WORK.DATASETS has 2 observations and 11 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
+      system cpu time     0.01 seconds
       memory              635.82k
       OS Memory           13996.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        65  Switch Count  2
       Page Faults                       0
       Page Reclaims                     78
@@ -118,7 +118,7 @@ NOTE: The infile "~/sas-analytics-run/config/column_map.csv" is:
       Filename=~/sas-analytics-run/config/column_map.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:07:27,
+      Last Modified=22Dec2026:13:12:52,
       File Size (bytes)=1062
 
 NOTE: 41 records were read from the infile "~/sas-analytics-run/config/column_map.csv".
@@ -131,34 +131,34 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              617.32k
       OS Memory           13996.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        66  Switch Count  2
       Page Faults                       0
       Page Reclaims                     76
       Page Swaps                        0
-      Voluntary Context Switches        14
+      Voluntary Context Switches        15
       Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           264
       
 
 
-NOTE: The file "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/edge.csv" is:
-      Filename=/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/edge.csv,
+NOTE: The file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/edge.csv" is:
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/edge.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:08:44
+      Last Modified=22Dec2026:13:14:13
 
-NOTE: 5 records were written to the file "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/edge.csv".
+NOTE: 5 records were written to the file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/edge.csv".
       The minimum record length was 35.
       The maximum record length was 61.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.01 seconds
+      user cpu time       0.00 seconds
       system cpu time     0.00 seconds
       memory              316.95k
       OS Memory           13736.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        67  Switch Count  0
       Page Faults                       0
       Page Reclaims                     14
@@ -170,14 +170,14 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/edge.csv" is:
-      Filename=/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/edge.csv,
+NOTE: The infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/edge.csv" is:
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/edge.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:08:44,
+      Last Modified=22Dec2026:13:14:13,
       File Size (bytes)=256
 
-NOTE: 1 record was read from the infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/edge.csv".
+NOTE: 1 record was read from the infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/edge.csv".
       The minimum record length was 57.
       The maximum record length was 57.
 NOTE: The data set WORK._MAP_HEADER has 6 observations and 2 variables.
@@ -187,7 +187,7 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              705.98k
       OS Memory           13996.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        68  Switch Count  2
       Page Faults                       0
       Page Reclaims                     78
@@ -203,17 +203,17 @@ NOTE: Table WORK._MAP_COLUMNS created, with 18 rows and 4 columns.
 NOTE: No rows were selected.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.01 seconds
-      user cpu time       0.00 seconds
+      user cpu time       0.01 seconds
       system cpu time     0.01 seconds
       memory              27989.73k
       OS Memory           42604.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        69  Switch Count  2
       Page Faults                       0
       Page Reclaims                     1499
       Page Swaps                        0
-      Voluntary Context Switches        50
-      Involuntary Context Switches      4
+      Voluntary Context Switches        51
+      Involuntary Context Switches      3
       Block Input Operations            0
       Block Output Operations           288
       
@@ -226,7 +226,7 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              631.65k
       OS Memory           17332.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        70  Switch Count  0
       Page Faults                       0
       Page Reclaims                     67
@@ -238,29 +238,29 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/edge.csv" is:
-      Filename=/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/edge.csv,
+NOTE: The infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/edge.csv" is:
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/edge.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:08:44,
+      Last Modified=22Dec2026:13:14:13,
       File Size (bytes)=256
 
-NOTE: 4 records were read from the infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/edge.csv".
+NOTE: 4 records were read from the infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/edge.csv".
       The minimum record length was 35.
       The maximum record length was 61.
 NOTE: The data set WORK.EDGE_SOURCE has 4 observations and 20 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
+      user cpu time       0.01 seconds
       system cpu time     0.00 seconds
       memory              748.76k
       OS Memory           17332.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        71  Switch Count  2
       Page Faults                       0
       Page Reclaims                     77
       Page Swaps                        0
-      Voluntary Context Switches        8
+      Voluntary Context Switches        9
       Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           264
@@ -272,10 +272,10 @@ NOTE: Deleting WORK._MAP_COLUMNS (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.01 seconds
       user cpu time       0.01 seconds
-      system cpu time     0.01 seconds
+      system cpu time     0.00 seconds
       memory              2007.62k
       OS Memory           17332.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        72  Switch Count  4
       Page Faults                       0
       Page Reclaims                     172
@@ -297,13 +297,13 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              1713.43k
       OS Memory           18112.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        73  Switch Count  6
       Page Faults                       0
       Page Reclaims                     275
       Page Swaps                        0
-      Voluntary Context Switches        26
-      Involuntary Context Switches      0
+      Voluntary Context Switches        25
+      Involuntary Context Switches      1
       Block Input Operations            0
       Block Output Operations           792
       
@@ -313,16 +313,16 @@ NOTE: There were 4 observations read from the data set WORK._STAGE_MEMBERS.
 NOTE: The data set WORK._STAGE_MEMBERS has 4 observations and 9 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
+      user cpu time       0.01 seconds
       system cpu time     0.00 seconds
       memory              779.20k
       OS Memory           17592.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        74  Switch Count  2
       Page Faults                       0
       Page Reclaims                     114
       Page Swaps                        0
-      Voluntary Context Switches        8
+      Voluntary Context Switches        9
       Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           264
@@ -337,7 +337,7 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              873.20k
       OS Memory           17592.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        75  Switch Count  2
       Page Faults                       0
       Page Reclaims                     112
@@ -354,15 +354,15 @@ NOTE: The data set WORK._STAGE_PROVIDERS has 4 observations and 6 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
+      system cpu time     0.01 seconds
       memory              774.92k
       OS Memory           17592.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        76  Switch Count  2
       Page Faults                       0
       Page Reclaims                     113
       Page Swaps                        0
-      Voluntary Context Switches        8
+      Voluntary Context Switches        9
       Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           264
@@ -373,20 +373,21 @@ NOTE: There were 4 observations read from the data set WORK._STAGE_PROVIDERS.
 NOTE: The data set WORK.EDGE_PROVIDER has 1 observations and 5 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.01 seconds
+      user cpu time       0.00 seconds
       system cpu time     0.00 seconds
       memory              873.95k
       OS Memory           17592.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        77  Switch Count  2
       Page Faults                       0
       Page Reclaims                     112
       Page Swaps                        0
       Voluntary Context Switches        8
-      Involuntary Context Switches      1
+      Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           264
       
+
 
 NOTE: Deleting WORK._STAGE_MEMBERS (memtype=DATA).
 NOTE: Deleting WORK._STAGE_PROVIDERS (memtype=DATA).
@@ -396,12 +397,12 @@ NOTE: PROCEDURE DATASETS used (Total process time):
       system cpu time     0.00 seconds
       memory              347.26k
       OS Memory           17332.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        78  Switch Count  4
       Page Faults                       0
       Page Reclaims                     48
       Page Swaps                        0
-      Voluntary Context Switches        16
+      Voluntary Context Switches        18
       Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           8
@@ -415,7 +416,7 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              615.23k
       OS Memory           17332.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        79  Switch Count  0
       Page Faults                       0
       Page Reclaims                     48
@@ -434,13 +435,13 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              618.23k
       OS Memory           17332.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        80  Switch Count  0
       Page Faults                       0
       Page Reclaims                     49
       Page Swaps                        0
       Voluntary Context Switches        0
-      Involuntary Context Switches      0
+      Involuntary Context Switches      1
       Block Input Operations            0
       Block Output Operations           0
       
@@ -458,25 +459,25 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              806.53k
       OS Memory           17592.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        81  Switch Count  2
       Page Faults                       0
       Page Reclaims                     109
       Page Swaps                        0
-      Voluntary Context Switches        9
+      Voluntary Context Switches        8
       Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           264
       
 
 
-NOTE: The file "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/ids.csv" is:
-      Filename=/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/ids.csv,
+NOTE: The file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/ids.csv" is:
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/ids.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:08:44
+      Last Modified=22Dec2026:13:14:13
 
-NOTE: 4 records were written to the file "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/ids.csv".
+NOTE: 4 records were written to the file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/ids.csv".
       The minimum record length was 25.
       The maximum record length was 55.
 NOTE: DATA statement used (Total process time):
@@ -485,7 +486,7 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              316.39k
       OS Memory           17072.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        82  Switch Count  0
       Page Faults                       0
       Page Reclaims                     14
@@ -497,14 +498,14 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/ids.csv" is:
-      Filename=/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/ids.csv,
+NOTE: The infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/ids.csv" is:
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/ids.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:08:44,
+      Last Modified=22Dec2026:13:14:13,
       File Size (bytes)=136
 
-NOTE: 1 record was read from the infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/ids.csv".
+NOTE: 1 record was read from the infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/ids.csv".
       The minimum record length was 55.
       The maximum record length was 55.
 NOTE: The data set WORK._MAP_HEADER has 6 observations and 2 variables.
@@ -514,7 +515,7 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              706.37k
       OS Memory           17332.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        83  Switch Count  2
       Page Faults                       0
       Page Reclaims                     78
@@ -530,14 +531,14 @@ NOTE: Table WORK._MAP_COLUMNS created, with 18 rows and 4 columns.
 NOTE: No rows were selected.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.01 seconds
-      user cpu time       0.00 seconds
+      user cpu time       0.01 seconds
       system cpu time     0.01 seconds
       memory              27729.90k
       OS Memory           44140.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        84  Switch Count  2
       Page Faults                       0
-      Page Reclaims                     1132
+      Page Reclaims                     1131
       Page Swaps                        0
       Voluntary Context Switches        52
       Involuntary Context Switches      3
@@ -553,26 +554,26 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              631.10k
       OS Memory           19380.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        85  Switch Count  0
       Page Faults                       0
       Page Reclaims                     48
       Page Swaps                        0
       Voluntary Context Switches        0
-      Involuntary Context Switches      1
+      Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           0
       
 
 
-NOTE: The infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/ids.csv" is:
-      Filename=/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/ids.csv,
+NOTE: The infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/ids.csv" is:
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/ids.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:08:44,
+      Last Modified=22Dec2026:13:14:13,
       File Size (bytes)=136
 
-NOTE: 3 records were read from the infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/ids.csv".
+NOTE: 3 records were read from the infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/ids.csv".
       The minimum record length was 25.
       The maximum record length was 27.
 NOTE: The data set WORK.IDS_SOURCE has 3 observations and 20 variables.
@@ -582,12 +583,12 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              747.35k
       OS Memory           19380.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        86  Switch Count  2
       Page Faults                       0
       Page Reclaims                     76
       Page Swaps                        0
-      Voluntary Context Switches        8
+      Voluntary Context Switches        9
       Involuntary Context Switches      1
       Block Input Operations            0
       Block Output Operations           272
@@ -602,12 +603,12 @@ NOTE: PROCEDURE DATASETS used (Total process time):
       system cpu time     0.00 seconds
       memory              348.26k
       OS Memory           19380.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        87  Switch Count  4
       Page Faults                       0
       Page Reclaims                     48
       Page Swaps                        0
-      Voluntary Context Switches        16
+      Voluntary Context Switches        17
       Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           8
@@ -620,17 +621,17 @@ NOTE: The data set WORK._STAGE_MEMBERS has 3 observations and 9 variables.
 NOTE: The data set WORK._STAGE_PROVIDERS has 3 observations and 6 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
+      user cpu time       0.01 seconds
       system cpu time     0.00 seconds
       memory              1716.04k
       OS Memory           20160.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        88  Switch Count  6
       Page Faults                       0
       Page Reclaims                     240
       Page Swaps                        0
       Voluntary Context Switches        24
-      Involuntary Context Switches      0
+      Involuntary Context Switches      1
       Block Input Operations            0
       Block Output Operations           792
       
@@ -640,16 +641,16 @@ NOTE: There were 3 observations read from the data set WORK._STAGE_MEMBERS.
 NOTE: The data set WORK._STAGE_MEMBERS has 3 observations and 9 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.01 seconds
+      user cpu time       0.00 seconds
       system cpu time     0.00 seconds
       memory              780.71k
       OS Memory           19640.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        89  Switch Count  2
       Page Faults                       0
       Page Reclaims                     113
       Page Swaps                        0
-      Voluntary Context Switches        9
+      Voluntary Context Switches        8
       Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           264
@@ -664,13 +665,13 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              872.82k
       OS Memory           19640.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        90  Switch Count  2
       Page Faults                       0
       Page Reclaims                     112
       Page Swaps                        0
-      Voluntary Context Switches        9
-      Involuntary Context Switches      0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      1
       Block Input Operations            0
       Block Output Operations           264
       
@@ -684,7 +685,7 @@ NOTE: PROCEDURE SORT used (Total process time):
       system cpu time     0.00 seconds
       memory              775.35k
       OS Memory           19640.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        91  Switch Count  2
       Page Faults                       0
       Page Reclaims                     113
@@ -701,19 +702,20 @@ NOTE: The data set WORK.IDS_PROVIDER has 2 observations and 5 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
+      system cpu time     0.01 seconds
       memory              874.06k
       OS Memory           19640.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        92  Switch Count  2
       Page Faults                       0
       Page Reclaims                     112
       Page Swaps                        0
       Voluntary Context Switches        8
-      Involuntary Context Switches      0
+      Involuntary Context Switches      1
       Block Input Operations            0
       Block Output Operations           272
       
+
 
 NOTE: Deleting WORK._STAGE_MEMBERS (memtype=DATA).
 NOTE: Deleting WORK._STAGE_PROVIDERS (memtype=DATA).
@@ -723,7 +725,7 @@ NOTE: PROCEDURE DATASETS used (Total process time):
       system cpu time     0.00 seconds
       memory              347.26k
       OS Memory           19380.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        93  Switch Count  4
       Page Faults                       0
       Page Reclaims                     48
@@ -737,17 +739,17 @@ NOTE: PROCEDURE DATASETS used (Total process time):
 NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.01 seconds
+      user cpu time       0.00 seconds
       system cpu time     0.00 seconds
       memory              5581.65k
       OS Memory           24504.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        94  Switch Count  0
       Page Faults                       0
       Page Reclaims                     200
       Page Swaps                        0
       Voluntary Context Switches        0
-      Involuntary Context Switches      0
+      Involuntary Context Switches      1
       Block Input Operations            0
       Block Output Operations           8
       
@@ -755,22 +757,22 @@ NOTE: PROCEDURE SQL used (Total process time):
 NOTE: [test_staging] PASS 5 a repeated member keeps the first birth date
 NOTE: [test_staging] PASS 6 a repeated provider keeps the first network
 
-NOTE: The file "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/bad.csv" is:
-      Filename=/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/bad.csv,
+NOTE: The file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/bad.csv" is:
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/bad.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:08:44
+      Last Modified=22Dec2026:13:14:13
 
-NOTE: 5 records were written to the file "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/bad.csv".
+NOTE: 5 records were written to the file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/bad.csv".
       The minimum record length was 29.
       The maximum record length was 52.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
-      system cpu time     0.01 seconds
+      system cpu time     0.00 seconds
       memory              317.39k
       OS Memory           19120.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        95  Switch Count  0
       Page Faults                       0
       Page Reclaims                     14
@@ -782,14 +784,14 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/bad.csv" is:
-      Filename=/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/bad.csv,
+NOTE: The infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/bad.csv" is:
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/bad.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:08:44,
+      Last Modified=22Dec2026:13:14:13,
       File Size (bytes)=175
 
-NOTE: 1 record was read from the infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/bad.csv".
+NOTE: 1 record was read from the infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/bad.csv".
       The minimum record length was 52.
       The maximum record length was 52.
 NOTE: The data set WORK._MAP_HEADER has 5 observations and 2 variables.
@@ -799,13 +801,13 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              706.46k
       OS Memory           19380.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        96  Switch Count  2
       Page Faults                       0
       Page Reclaims                     78
       Page Swaps                        0
       Voluntary Context Switches        8
-      Involuntary Context Switches      1
+      Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           264
       
@@ -816,15 +818,15 @@ NOTE: No rows were selected.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.01 seconds
       user cpu time       0.01 seconds
-      system cpu time     0.00 seconds
+      system cpu time     0.01 seconds
       memory              27743.98k
       OS Memory           44140.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        97  Switch Count  2
       Page Faults                       0
-      Page Reclaims                     840
+      Page Reclaims                     839
       Page Swaps                        0
-      Voluntary Context Switches        49
+      Voluntary Context Switches        50
       Involuntary Context Switches      3
       Block Input Operations            0
       Block Output Operations           288
@@ -838,7 +840,7 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              631.10k
       OS Memory           19892.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        98  Switch Count  0
       Page Faults                       0
       Page Reclaims                     48
@@ -850,14 +852,14 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/bad.csv" is:
-      Filename=/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/bad.csv,
+NOTE: The infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/bad.csv" is:
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/bad.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:08:44,
+      Last Modified=22Dec2026:13:14:13,
       File Size (bytes)=175
 
-NOTE: 4 records were read from the infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/bad.csv".
+NOTE: 4 records were read from the infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/bad.csv".
       The minimum record length was 29.
       The maximum record length was 31.
 NOTE: The data set WORK.BAD_SOURCE has 4 observations and 20 variables.
@@ -867,7 +869,7 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              747.50k
       OS Memory           19892.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        99  Switch Count  2
       Page Faults                       0
       Page Reclaims                     76
@@ -887,12 +889,12 @@ NOTE: PROCEDURE DATASETS used (Total process time):
       system cpu time     0.00 seconds
       memory              346.26k
       OS Memory           19892.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        100  Switch Count  4
       Page Faults                       0
       Page Reclaims                     53
       Page Swaps                        0
-      Voluntary Context Switches        16
+      Voluntary Context Switches        17
       Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           8
@@ -909,13 +911,13 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              1715.93k
       OS Memory           20416.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        101  Switch Count  6
       Page Faults                       0
       Page Reclaims                     240
       Page Swaps                        0
       Voluntary Context Switches        24
-      Involuntary Context Switches      0
+      Involuntary Context Switches      1
       Block Input Operations            0
       Block Output Operations           792
       
@@ -929,7 +931,7 @@ NOTE: PROCEDURE SORT used (Total process time):
       system cpu time     0.00 seconds
       memory              780.70k
       OS Memory           19896.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        102  Switch Count  2
       Page Faults                       0
       Page Reclaims                     113
@@ -949,7 +951,7 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              872.95k
       OS Memory           19896.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        103  Switch Count  2
       Page Faults                       0
       Page Reclaims                     112
@@ -969,7 +971,7 @@ NOTE: PROCEDURE SORT used (Total process time):
       system cpu time     0.00 seconds
       memory              776.15k
       OS Memory           19896.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        104  Switch Count  2
       Page Faults                       0
       Page Reclaims                     113
@@ -985,20 +987,21 @@ NOTE: There were 4 observations read from the data set WORK._STAGE_PROVIDERS.
 NOTE: The data set WORK.BAD_PROVIDER has 1 observations and 5 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.01 seconds
+      user cpu time       0.00 seconds
       system cpu time     0.00 seconds
       memory              873.95k
       OS Memory           19896.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        105  Switch Count  2
       Page Faults                       0
       Page Reclaims                     112
       Page Swaps                        0
       Voluntary Context Switches        8
-      Involuntary Context Switches      2
+      Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           264
       
+
 
 NOTE: Deleting WORK._STAGE_MEMBERS (memtype=DATA).
 NOTE: Deleting WORK._STAGE_PROVIDERS (memtype=DATA).
@@ -1008,7 +1011,7 @@ NOTE: PROCEDURE DATASETS used (Total process time):
       system cpu time     0.00 seconds
       memory              347.26k
       OS Memory           19636.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        106  Switch Count  4
       Page Faults                       0
       Page Reclaims                     48
@@ -1026,7 +1029,7 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              337.96k
       OS Memory           19376.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        107  Switch Count  0
       Page Faults                       0
       Page Reclaims                     14
@@ -1039,13 +1042,13 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: [test_staging] PASS 7 every broken rule is listed with its rows
 
-NOTE: The file "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/short.csv" is:
-      Filename=/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/short.csv,
+NOTE: The file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/short.csv" is:
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/short.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:08:44
+      Last Modified=22Dec2026:13:14:13
 
-NOTE: 2 records were written to the file "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/short.csv".
+NOTE: 2 records were written to the file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/short.csv".
       The minimum record length was 23.
       The maximum record length was 47.
 NOTE: DATA statement used (Total process time):
@@ -1054,26 +1057,26 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              316.26k
       OS Memory           19376.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        108  Switch Count  0
       Page Faults                       0
       Page Reclaims                     14
       Page Swaps                        0
       Voluntary Context Switches        0
-      Involuntary Context Switches      1
+      Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           8
       
 
 
-NOTE: The infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/short.csv" is:
-      Filename=/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/short.csv,
+NOTE: The infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/short.csv" is:
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/short.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:13:08:44,
+      Last Modified=22Dec2026:13:14:13,
       File Size (bytes)=72
 
-NOTE: 1 record was read from the infile "/saswork/SAS_work3ACB000104F4_odaws01-apse1-2.oda.sas.com/SAS_work9BF7000104F4_odaws01-apse1-2.oda.sas.com/short.csv".
+NOTE: 1 record was read from the infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/short.csv".
       The minimum record length was 47.
       The maximum record length was 47.
 NOTE: The data set WORK._MAP_HEADER has 5 observations and 2 variables.
@@ -1083,7 +1086,7 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              706.39k
       OS Memory           19636.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        109  Switch Count  2
       Page Faults                       0
       Page Reclaims                     78
@@ -1102,12 +1105,12 @@ NOTE: PROCEDURE SQL used (Total process time):
       system cpu time     0.01 seconds
       memory              27736.28k
       OS Memory           44140.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        110  Switch Count  2
       Page Faults                       0
-      Page Reclaims                     770
+      Page Reclaims                     769
       Page Swaps                        0
-      Voluntary Context Switches        52
+      Voluntary Context Switches        49
       Involuntary Context Switches      4
       Block Input Operations            0
       Block Output Operations           296
@@ -1121,7 +1124,7 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              630.62k
       OS Memory           19380.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        111  Switch Count  0
       Page Faults                       0
       Page Reclaims                     48
@@ -1137,17 +1140,17 @@ NOTE: Deleting WORK._MAP_HEADER (memtype=DATA).
 NOTE: Deleting WORK._MAP_COLUMNS (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.01 seconds
+      user cpu time       0.00 seconds
       system cpu time     0.00 seconds
       memory              346.26k
       OS Memory           19380.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        112  Switch Count  4
       Page Faults                       0
       Page Reclaims                     50
       Page Swaps                        0
       Voluntary Context Switches        16
-      Involuntary Context Switches      0
+      Involuntary Context Switches      1
       Block Input Operations            0
       Block Output Operations           8
       
@@ -1159,7 +1162,7 @@ NOTE: DATA statement used (Total process time):
       system cpu time     0.00 seconds
       memory              336.93k
       OS Memory           19120.00k
-      Timestamp           12/22/2026 01:08:44 PM
+      Timestamp           12/22/2026 01:14:13 PM
       Step Count                        113  Switch Count  0
       Page Faults                       0
       Page Reclaims                     14
@@ -1173,5 +1176,272 @@ NOTE: DATA statement used (Total process time):
 NOTE: [test_staging] PASS 8 every missing and every new column is listed
 NOTE: [test_staging] PASS 9 a blank run date is refused
 NOTE: [test_staging] PASS 10 smoking is read from the file and unknown without a column
+
+NOTE: The file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/smoker.csv" is:
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/smoker.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=22Dec2026:13:14:13
+
+NOTE: 3 records were written to the file "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/smoker.csv".
+      The minimum record length was 25.
+      The maximum record length was 55.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              319.09k
+      OS Memory           19120.00k
+      Timestamp           12/22/2026 01:14:13 PM
+      Step Count                        114  Switch Count  0
+      Page Faults                       0
+      Page Reclaims                     14
+      Page Swaps                        0
+      Voluntary Context Switches        0
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           8
+      
+
+
+NOTE: The infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/smoker.csv" is:
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/smoker.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=22Dec2026:13:14:13,
+      File Size (bytes)=115
+
+NOTE: 1 record was read from the infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/smoker.csv".
+      The minimum record length was 55.
+      The maximum record length was 55.
+NOTE: The data set WORK._MAP_HEADER has 6 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              706.01k
+      OS Memory           19380.00k
+      Timestamp           12/22/2026 01:14:13 PM
+      Step Count                        115  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     78
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           264
+      
+
+NOTE: Table WORK._MAP_COLUMNS created, with 18 rows and 4 columns.
+
+NOTE: No rows were selected.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      user cpu time       0.01 seconds
+      system cpu time     0.01 seconds
+      memory              27713.18k
+      OS Memory           44396.00k
+      Timestamp           12/22/2026 01:14:13 PM
+      Step Count                        116  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     836
+      Page Swaps                        0
+      Voluntary Context Switches        54
+      Involuntary Context Switches      3
+      Block Input Operations            0
+      Block Output Operations           288
+      
+
+
+NOTE: There were 18 observations read from the data set WORK._MAP_COLUMNS.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              630.67k
+      OS Memory           19124.00k
+      Timestamp           12/22/2026 01:14:13 PM
+      Step Count                        117  Switch Count  0
+      Page Faults                       0
+      Page Reclaims                     48
+      Page Swaps                        0
+      Voluntary Context Switches        0
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           0
+      
+
+
+NOTE: The infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/smoker.csv" is:
+      Filename=/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/smoker.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=22Dec2026:13:14:13,
+      File Size (bytes)=115
+
+NOTE: 2 records were read from the infile "/saswork/SAS_workA3A700016A36_odaws01-apse1-2.oda.sas.com/SAS_work4C8D00016A36_odaws01-apse1-2.oda.sas.com/smoker.csv".
+      The minimum record length was 25.
+      The maximum record length was 32.
+NOTE: The data set WORK.SMOKER_SOURCE has 2 observations and 20 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              748.18k
+      OS Memory           19124.00k
+      Timestamp           12/22/2026 01:14:13 PM
+      Step Count                        118  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     76
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           264
+      
+
+
+NOTE: Deleting WORK._MAP_HEADER (memtype=DATA).
+NOTE: Deleting WORK._MAP_COLUMNS (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              348.12k
+      OS Memory           19124.00k
+      Timestamp           12/22/2026 01:14:13 PM
+      Step Count                        119  Switch Count  4
+      Page Faults                       0
+      Page Reclaims                     48
+      Page Swaps                        0
+      Voluntary Context Switches        16
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           8
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.SMOKER_SOURCE.
+NOTE: The data set WORK.SMOKER_CLAIM has 2 observations and 11 variables.
+NOTE: The data set WORK._STAGE_MEMBERS has 2 observations and 9 variables.
+NOTE: The data set WORK._STAGE_PROVIDERS has 2 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.01 seconds
+      system cpu time     0.00 seconds
+      memory              1711.90k
+      OS Memory           19904.00k
+      Timestamp           12/22/2026 01:14:13 PM
+      Step Count                        120  Switch Count  6
+      Page Faults                       0
+      Page Reclaims                     240
+      Page Swaps                        0
+      Voluntary Context Switches        24
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           792
+      
+
+
+NOTE: There were 2 observations read from the data set WORK._STAGE_MEMBERS.
+NOTE: The data set WORK._STAGE_MEMBERS has 2 observations and 9 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              779.35k
+      OS Memory           19384.00k
+      Timestamp           12/22/2026 01:14:13 PM
+      Step Count                        121  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     113
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           264
+      
+
+
+NOTE: There were 2 observations read from the data set WORK._STAGE_MEMBERS.
+NOTE: The data set WORK.SMOKER_MEMBER has 2 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              873.18k
+      OS Memory           19384.00k
+      Timestamp           12/22/2026 01:14:13 PM
+      Step Count                        122  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     112
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           264
+      
+
+
+NOTE: There were 2 observations read from the data set WORK._STAGE_PROVIDERS.
+NOTE: The data set WORK._STAGE_PROVIDERS has 2 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              776.79k
+      OS Memory           19384.00k
+      Timestamp           12/22/2026 01:14:13 PM
+      Step Count                        123  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     113
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           272
+      
+
+
+NOTE: There were 2 observations read from the data set WORK._STAGE_PROVIDERS.
+NOTE: The data set WORK.SMOKER_PROVIDER has 2 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              873.06k
+      OS Memory           19384.00k
+      Timestamp           12/22/2026 01:14:13 PM
+      Step Count                        124  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     112
+      Page Swaps                        0
+      Voluntary Context Switches        9
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           264
+      
+
+
+NOTE: Deleting WORK._STAGE_MEMBERS (memtype=DATA).
+NOTE: Deleting WORK._STAGE_PROVIDERS (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              346.26k
+      OS Memory           19124.00k
+      Timestamp           12/22/2026 01:14:13 PM
+      Step Count                        125  Switch Count  4
+      Page Faults                       0
+      Page Reclaims                     48
+      Page Swaps                        0
+      Voluntary Context Switches        16
+      Involuntary Context Switches      1
+      Block Input Operations            0
+      Block Output Operations           8
+      
+
+NOTE: [test_staging] PASS 11 a smoking status that is not yes or no is refused
 NOTE: [save_log] END tests/test_staging
 
