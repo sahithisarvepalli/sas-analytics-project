@@ -90,8 +90,9 @@ account's region was `apse1-2`. The two codes are easy to mix up, and so are `us
 | `Download with the login failed too` | Download the dataset from Kaggle, upload the CSV to `data/raw/<client_id>/` in the run folder (`sas-analytics-run`, or `sas-analytics-project` by hand), and run again |
 | `rows where config/datasets.csv expects` | Kaggle published a new version: see [When Kaggle changes a file](add-or-update-a-dataset.md#when-kaggle-changes-a-file) |
 | `SHA-256 differs from config/datasets.csv` | The file has the same shape but other values: a new Kaggle version, or a damaged copy in `data/raw/`. Set `FORCE_DOWNLOAD` to 1 once to rule out the copy |
-| `not in the file` | A column named in `config/column_map.csv` is missing from the CSV: fix the name in the map |
-| `unusable rows` | The message names the first bad row and why. Fix the mapping, or handle the value in `stage_client.sas` |
+| `missing column(s)` | A column named in `config/column_map.csv` is missing from the CSV: fix the name in the map |
+| `not in config/column_map.csv` | The CSV has a column that nobody mapped: map it, or mark it `_IGNORE_` |
+| `in 2 row(s) such as` | The message names each broken rule and its first rows. Fix the mapping, or handle the value in `stage_client.sas` |
 
 ## CI Problems
 

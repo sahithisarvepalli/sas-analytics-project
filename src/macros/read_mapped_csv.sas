@@ -4,14 +4,16 @@ Purpose: Read a client's CSV into the common columns, as text. Columns are
 Inputs:  client= client_id in WORK.COLUMN_MAP (see read_config.sas);
          path= the CSV; out= dataset to write.
 Outputs: out= with CLIENT_ID, SOURCE_ROW and one text column RAW_<target> per
-         target column. Global MAP_PROBLEM (blank when all is well).
+         target column. Global MAP_PROBLEM: every column that is missing or
+         that the map does not mention, or blank when all is well.
 Usage:   %read_mapped_csv(client=client_a, path=/path/insurance.csv, out=work.source)
          stage_client.sas turns the text into numbers and dates.
 */
 %macro read_mapped_csv(client=, path=, out=);
   %global MAP_PROBLEM;
-  %local n_columns n_targets n_unknown missing t;
+  %local n_columns n_targets n_unknown missing extra t;
   %let MAP_PROBLEM =;
+  %let extra =;
   %let n_columns = 0;
   %let n_targets = 0;
 
@@ -45,7 +47,15 @@ Usage:   %read_mapped_csv(client=client_a, path=/path/insurance.csv, out=work.so
       from work.column_map
       where client_id = "&client."
         and target_column not in
-          (select target_column from work.column_map where client_id = '*');
+          (select target_column from work.column_map where client_id = '*')
+        and target_column ne '_IGNORE_';
+    /* A new column may mean that the file changed or holds personal data, so
+       someone should look first. The odd characters could break the message. */
+    select coalescec(prxchange('s/[^\w .-]/_/', -1, strip(source_column)), 'a column without a name')
+      into :extra separated by ' and '
+      from work._map_header
+      where source_column not in
+        (select source_column from work.column_map where client_id = "&client.");
   quit;
 
   data _null_;
@@ -64,8 +74,13 @@ Usage:   %read_mapped_csv(client=client_a, path=/path/insurance.csv, out=work.so
 
   %if &n_unknown. > 0 %then
     %let MAP_PROBLEM = config/column_map.csv maps to a column that has no * row;
-  %else %if %length(&missing.) > 0 %then %let MAP_PROBLEM = &missing. not in the file;
   %else %do;
+    %if %length(&missing.) > 0 %then %let MAP_PROBLEM = missing column(s): &missing.;
+    %if %length(&missing.) > 0 and %length(&extra.) > 0 %then %let MAP_PROBLEM = &MAP_PROBLEM. -;
+    %if %length(&extra.) > 0 %then
+      %let MAP_PROBLEM = &MAP_PROBLEM. not in config/column_map.csv: &extra.;
+  %end;
+  %if %length(&MAP_PROBLEM.) = 0 %then %do;
     data &out.(drop=_column);
       length client_id $ 32 source_row 8
         %do t = 1 %to &n_targets.;
