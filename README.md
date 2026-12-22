@@ -1,5 +1,12 @@
 # SAS Analytics Project
 
+[![Validate](https://github.com/sahithisarvepalli/sas-analytics-project/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/sahithisarvepalli/sas-analytics-project/actions/workflows/validate.yml?query=branch%3Amain)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=sahithisarvepalli_sas-analytics-project&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=sahithisarvepalli_sas-analytics-project)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=sahithisarvepalli_sas-analytics-project&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=sahithisarvepalli_sas-analytics-project)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=sahithisarvepalli_sas-analytics-project&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=sahithisarvepalli_sas-analytics-project)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=sahithisarvepalli_sas-analytics-project&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=sahithisarvepalli_sas-analytics-project)
+[![SAS 9.4](https://img.shields.io/badge/SAS-9.4-blue.svg)](docs/setup-sas-ondemand.md)
+
 A SAS version of [`insurance-analytics-project`](https://github.com/sahithisarvepalli/insurance-analytics-project):
 the same Kaggle data, business rules and output files, with the Python data processing replaced
 by SAS programs. They run in SAS OnDemand for Academics.
@@ -9,6 +16,29 @@ Kaggle ──► SAS OnDemand ──► logs and results in this repo ──► 
            runs the SAS     committed by make sas-run          checks them (charts later)
 ```
 
+## Step by Step
+
+**1. Kaggle: choose the data.** Nothing to do for the two datasets already set up. SAS downloads
+them in step 2. To add one, follow [Add or update a dataset](docs/add-or-update-a-dataset.md).
+
+**2. SAS OnDemand: run the SAS code.**
+
+- Once: clone the repo, open it in VS Code, choose **Reopen in Container**, open a new terminal and
+  enter your SAS OnDemand login. [First run](docs/first-run.md) explains each step.
+- Each time: on a branch, commit your changes and run:
+
+  ```bash
+  make sas-run
+  ```
+
+**3. Logs and results: let the command save them.** When its checks pass, `make sas-run` commits the
+logs and results to your branch and pushes them. If it stops, nothing is committed: read the
+message, fix the cause and run it again. [Troubleshooting](docs/troubleshooting.md) lists the common
+ones.
+
+**4. GitHub Actions: check and merge.** Run `make lint test validate`, open a pull request and wait
+for the `validate` check to turn green. If it says a log is stale, go back to step 2.
+
 GitHub Actions has no SAS and never recalculates anything. The Kaggle files stay in SAS OnDemand
 and are never committed.
 
@@ -17,23 +47,15 @@ and are never committed.
 | Part | State |
 | --- | --- |
 | Kaggle download, CI checks, dev container, `make sas-run` | Working; logs in `results/logs/` |
+| Shared claim, member and provider tables | Built; CI checks claims and paid totals |
 | KPI files, star schema, high-cost model, dashboard | Planned |
-
-## Quick Start
-
-[First run](docs/first-run.md) has every step. In short:
-
-1. Clone the repo, open it in VS Code and choose **Reopen in Container**.
-2. Open a new terminal and enter your SAS OnDemand login when asked. It is saved outside the repo.
-3. On a pull request branch, commit your changes and run `make sas-run`. It runs the SAS code
-   through SASPy, checks the logs, and pushes them with the results.
-4. Before a review, run `make lint test validate`.
 
 ## Documentation
 
 | Guide | Read it for |
 | --- | --- |
 | [First run](docs/first-run.md) | Every step from a fresh computer to a passing SAS run |
+| [Add or update a dataset](docs/add-or-update-a-dataset.md) | What to put in `config/`, and where to find it |
 | [Contributing](CONTRIBUTING.md) | Branches, commits, pull requests, when to run SAS again |
 | [Dev container](docs/devcontainer.md) | Setup, tools, the SAS login and SASPy in VS Code |
 | [Running in SAS OnDemand](docs/setup-sas-ondemand.md) | `make sas-run`, running by hand |
