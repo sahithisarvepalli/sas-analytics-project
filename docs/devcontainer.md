@@ -24,8 +24,8 @@ You need Docker and the VS Code **Dev Containers** extension.
 | VS Code extensions | SAS, Python, Pylance, Ruff, markdownlint |
 
 `.devcontainer/devcontainer.json` holds the image and extensions; `.devcontainer/setup.sh` installs
-the packages. VS Code writes `.devcontainer/devcontainer-lock.json`, which pins the Node feature to
-one version. Commit it when it changes.
+the packages. VS Code may also write `.devcontainer/devcontainer-lock.json`, which pins the Node
+feature to one version. The repo does not have that file yet; commit it if you want the pin.
 
 ## The SAS OnDemand Login
 

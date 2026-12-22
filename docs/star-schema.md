@@ -31,10 +31,11 @@ tools.
 
 ## Example Query
 
-Paid total by region and quarter. Run it in SAS Studio after `make sas-run`:
+Paid total by region and quarter. Run it in SAS Studio after `make sas-run`. If you ran the
+pipeline by hand, change `sas-analytics-run` to `sas-analytics-project`:
 
 ```sas
-libname dw "%sysget(HOME)/sas-analytics-project/data/processed/dw" access=readonly;
+libname dw "%sysget(HOME)/sas-analytics-run/data/processed/dw" access=readonly;
 
 proc sql;
   select m.region, d.year, d.quarter,
