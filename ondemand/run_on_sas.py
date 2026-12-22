@@ -92,8 +92,9 @@ def connect(root: Path) -> Any:
         )
     except Exception as error:  # SASPy raises several unrelated types here
         raise RunError(
-            f"Could not connect to SAS OnDemand ({type(error).__name__}). Check the region and "
-            "the login (make sas-login), and that this network allows port 8591."
+            f"Could not connect to SAS OnDemand ({type(error).__name__}). Check that "
+            f"{region} is the region in your SAS Studio web address. Then see "
+            "docs/troubleshooting.md."
         ) from error
 
 

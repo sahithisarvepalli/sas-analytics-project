@@ -1,8 +1,9 @@
 """Ask for the SAS OnDemand login and region once, and save them outside the repo.
 
 ``make sas-login`` runs it. The first terminal in the dev container, ``make sas-check`` and
-``make sas-run`` run it with ``--if-missing``. The login goes to ``.authinfo`` (``_authinfo`` on Windows) in your home folder,
-readable only by you, where SASPy looks for it. The region goes to the clone's git settings.
+``make sas-run`` run it with ``--if-missing``. The login goes to ``.authinfo`` (``_authinfo`` on
+Windows) in your home folder, readable only by you, where SASPy looks for it. The region goes to
+the clone's git settings.
 """
 
 from __future__ import annotations
