@@ -1,0 +1,28 @@
+/*
+Purpose: Run the pipeline end to end. The run order lives here, so program
+         names say what each step does instead of carrying a number.
+Inputs:  config/datasets.csv and the Kaggle datasets it names.
+Outputs: data/raw/<client>/ (git-ignored). Ends with NOTE: [run_pipeline] DONE
+         or an ERROR line; after a failed step the later steps are skipped.
+Usage:   Submit ondemand/save_logs.sas, which runs this file and saves its log.
+*/
+%include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
+
+%macro run_step(program);
+  %if &PIPELINE_STATUS. = OK %then %do;
+    %put NOTE: [run_pipeline] Starting &program..;
+    %include "&PROJECT_ROOT./src/pipeline/&program..sas";
+  %end;
+  %else %put NOTE: [run_pipeline] Skipped &program.: an earlier step failed.;
+%mend run_step;
+
+/* 1. Download the source files that are not in data/raw/ yet. */
+%run_step(fetch_kaggle_data)
+
+%macro finish_pipeline();
+  %if &PIPELINE_STATUS. = OK %then
+    %put NOTE: [run_pipeline] DONE. All steps passed for RUN_DATE=&RUN_DATE..;
+  %else
+    %put %str(E)RROR: [run_pipeline] FAILED. Fix the first message above and run again.;
+%mend finish_pipeline;
+%finish_pipeline()

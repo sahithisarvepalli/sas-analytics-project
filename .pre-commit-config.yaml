@@ -1,0 +1,48 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      # Saved SAS logs stay exactly as SAS wrote them.
+      - id: trailing-whitespace
+        exclude: \.log$
+      - id: end-of-file-fixer
+        exclude: \.log$
+      - id: check-yaml
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: mixed-line-ending
+        exclude: \.log$
+
+  - repo: local
+    hooks:
+      # Tool versions live in the Makefile and ci/requirements.txt, so a commit and CI agree.
+      - id: lint-python
+        name: lint Python
+        entry: make lint-python
+        language: system
+        files: \.py$
+        pass_filenames: false
+      - id: lint-docs
+        name: lint Markdown and its links
+        entry: make lint-docs
+        language: system
+        files: \.md$
+        pass_filenames: false
+      - id: lint-sas
+        name: lint SAS
+        entry: make lint-sas
+        language: system
+        files: \.sas$
+        pass_filenames: false
+      - id: lint-config
+        name: lint shell scripts and the workflow
+        entry: make lint-config
+        language: system
+        files: ^\.devcontainer/.*\.sh$|^\.github/workflows/
+        pass_filenames: false
+      - id: sas-log-user-id
+        name: replace SAS OnDemand user IDs in saved SAS logs
+        entry: python ci/check_sas_logs.py --fix-only
+        language: system
+        files: \.log$
+        pass_filenames: false

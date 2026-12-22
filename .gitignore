@@ -1,0 +1,25 @@
+# Source data and the datasets built from it stay in SAS OnDemand
+data/
+
+# Logins
+kaggle.json
+.authinfo
+_authinfo
+*authinfo.new
+sascfg_personal.py
+.env
+
+# SAS output
+*.sas7bdat
+*.sas7bndx
+*.sas7bcat
+*.lst
+sas-analytics-results.zip
+
+# Python and Node
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.venv/
+node_modules/

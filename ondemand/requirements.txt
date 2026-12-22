@@ -1,0 +1,2 @@
+# For make sas-run, on your computer only. CI does not install this.
+saspy==5.110.0
