@@ -24,6 +24,28 @@ LOG = ROOT / "results/logs/src/pipeline/run_pipeline.log"
 
 Row = dict[str, str]
 
+# The common column in config/column_map.csv that each result column is made from. When a client's
+# file has no such column, the result holds only the default value and is not a finding.
+MADE_FROM = {
+    "month": "service_date",
+    "in_network": "in_network",
+    "utilization_pct": "in_network",
+    "diagnosis_code": "diagnosis_code",
+    "billed_total": "billed_amount",
+    "loss_ratio_pct": "billed_amount",
+    "allowed_total": "allowed_amount",
+    "allowed_ratio_pct": "allowed_amount",
+}
+# What a table is about. Without that column in the client's file, there is nothing to show.
+SUBJECT = {
+    "monthly": "month",
+    "dash_monthly": "month",
+    "loss_ratio": "loss_ratio_pct",
+    "dash_loss_ratio_region": "loss_ratio_pct",
+    "network_summary": "in_network",
+    "diagnosis_summary": "diagnosis_code",
+}
+
 
 def read_csv(path: Path) -> list[Row]:
     if not path.is_file():
@@ -62,20 +84,35 @@ def short(value: float, money: bool) -> str:
 class Client:
     """The committed results of one client."""
 
-    def __init__(self, row: Row, region: str) -> None:
+    def __init__(self, row: Row, source: Row) -> None:
         self.id = row["client_id"]
         self.name = row["client_name"]
-        self.region = region  # what the source file calls a region, such as Hospital
+        self.source = source  # common column: the name of the column in the client's file
+        # The file's own words, such as Hospital and billing amount.
+        self.region = source.get("region", "region").capitalize()
+        self.amount = source["paid_amount"].replace("_", " ").lower()
         self.top10 = row["region_detail"] == "top10"
 
+    def has(self, column: str) -> bool:
+        """False when a result column holds only a default value."""
+        return column not in MADE_FROM or MADE_FROM[column] in self.source
+
     def rows(self, table: str) -> list[Row]:
-        return read_csv(RESULTS / self.id / f"{table}.csv")
+        """The rows of a result file, without the columns that hold only a default value."""
+        if table in SUBJECT and not self.has(SUBJECT[table]):
+            return []
+        rows = read_csv(RESULTS / self.id / f"{table}.csv")
+        return [{c: v for c, v in row.items() if self.has(c)} for row in rows]
 
     def heading(self, column: str) -> str:
         if column == "member_region":
             return self.region
+        if column == "paid_total":
+            return f"Total {self.amount}"
+        if column == "paid_avg":
+            return f"Average {self.amount}"
         name = column.removesuffix("_pct").replace("_", " ").capitalize()
-        return {"In network": "Network", "Auc": "AUC", "Paid avg": "Average paid"}.get(name, name)
+        return {"In network": "Network", "Auc": "AUC"}.get(name, name)
 
 
 def tiles(client: Client, row: Row, columns: list[str]) -> str:
@@ -138,7 +175,9 @@ def line(client: Client, rows: list[Row], value: str, title: str) -> str:
         next(s for s in (0.25, 0.3, 0.5, 0.75, 1, 1.5, 2, 2.5) if s * scale * 4 >= max(values))
         * scale
     )
-    gap = (width - left - right) / (len(rows) - 1)
+    # Months are placed by date, so a month without claims leaves a gap.
+    months = [int(r["month"][:4]) * 12 + int(r["month"][5:7]) for r in rows]
+    gap = (width - left - right) / (months[-1] - months[0])
 
     def y(amount: float) -> float:
         return height - bottom - amount / (step * 4) * (height - bottom - 12)
@@ -151,7 +190,7 @@ def line(client: Client, rows: list[Row], value: str, title: str) -> str:
     )
     points, hover = [], ""
     for i, (row, amount) in enumerate(zip(rows, values, strict=True)):
-        x = left + i * gap
+        x = left + (months[i] - months[0]) * gap
         points.append(f"{x:.1f},{y(amount):.1f}")
         if row["month"][5:7] == "01":
             grid += f'<text x="{x:.1f}" y="{height - 8}" text-anchor="middle">'
@@ -176,8 +215,8 @@ def note(text: str) -> str:
 def kpis_tab(client: Client) -> str:
     regions = client.rows("dash_region_network")
     group = ["member_region"]
-    title = f"Paid total by {client.region.lower()}"
-    if len({r["in_network"] for r in regions}) > 1:
+    title = f"{client.heading('paid_total')} by {client.region.lower()}"
+    if len({r.get("in_network") for r in regions}) > 1:
         group.append("in_network")
         title += " and network"
     if client.top10:
@@ -197,7 +236,7 @@ def monthly_tab(client: Client) -> str:
         return note(f"Every claim is dated {month}, so there is no trend.") + table(client, rows)
     return (
         note("The first and last month can be incomplete.")
-        + line(client, rows, "paid_total", "Paid total by month")
+        + line(client, rows, "paid_total", f"{client.heading('paid_total')} by month")
         + line(client, rows, "claims", "Claims by month")
         + table(client, rows)
     )
@@ -207,7 +246,7 @@ def loss_ratio_tab(client: Client) -> str:
     rows = client.rows("dash_loss_ratio_region")
     known = [r for r in rows if r["loss_ratio_pct"]]
     if not known:
-        text = "The source file has no billed amounts, so there is no loss ratio."
+        text = "No claim has a billed amount, so there is no loss ratio."
         return note(text) + table(client, rows)
     title = f"Paid as a share of billed, by {client.region.lower()}"
     return bars(client, known, ["member_region"], "loss_ratio_pct", title) + table(client, rows)
@@ -222,7 +261,7 @@ def split_tab(client: Client, name: str, column: str, single: str) -> str:
             + tiles(client, rows[0], [column, "paid_total", "claims"])
             + table(client, rows)
         )
-    title = f"Paid total by {client.heading(column).lower()}"
+    title = f"{client.heading('paid_total')} by {client.heading(column).lower()}"
     return bars(client, rows, [column], "paid_total", title) + table(client, rows)
 
 
@@ -241,7 +280,8 @@ def diagnosis_tab(client: Client) -> str:
 def model_tab(client: Client) -> str:
     row = client.rows("model_evaluation")[0]
     about = note(
-        "A SAS logistic regression predicts which members are in the top 10% by paid total. "
+        "A SAS logistic regression predicts which members are in the top 10% by "
+        f"{client.heading('paid_total').lower()}. "
         "These scores come from members it was not trained on. An AUC of 0.5 is guessing and 1 is "
         "perfect. Sensitivity is the share of high-cost members it finds."
     )
@@ -251,39 +291,48 @@ def model_tab(client: Client) -> str:
     return about + tiles(client, row, columns) + table(client, [row])
 
 
+# Each report and the table it needs.
 TABS = {
-    "KPIs": kpis_tab,
-    "Monthly trends": monthly_tab,
-    "Loss ratio": loss_ratio_tab,
-    "Network": network_tab,
-    "Diagnosis": diagnosis_tab,
-    "Model": model_tab,
+    "KPIs": (kpis_tab, "dash_headline"),
+    "Monthly trends": (monthly_tab, "dash_monthly"),
+    "Loss ratio": (loss_ratio_tab, "dash_loss_ratio_region"),
+    "Network": (network_tab, "network_summary"),
+    "Diagnosis": (diagnosis_tab, "diagnosis_summary"),
+    "Model": (model_tab, "model_evaluation"),
 }
 
 
 def dashboard(client: Client) -> str:
     buttons = sections = ""
-    for label, draw in TABS.items():
+    missing = []
+    for label, (draw, source) in TABS.items():
+        if not client.rows(source):
+            missing.append(label.lower())
+            continue
         key = label.lower().replace(" ", "-")
         buttons += f'<a href="#{key}">{label}</a>'
         sections += f'<section id="{key}"><h2>{label}</h2>{draw(client)}</section>'
     download = f'<a href="{client.id}.xlsx">Excel workbook</a>'
+    left_out = f"Not shown, because the source file lacks the data: {', '.join(missing)}."
     return (
         f'<p><a href="../index.html">All clients</a> · {download}</p>'
-        f'<nav aria-label="Reports">{buttons}</nav>{sections}'
+        + (note(left_out) if missing else "")
+        + f'<nav aria-label="Reports">{buttons}</nav>{sections}'
     )
 
 
 def write_workbook(client: Client, path: Path) -> None:
-    """One sheet per result file."""
+    """One sheet per result file that has something to show."""
     book = Workbook()
     book.remove(book.active)
     for source in sorted((RESULTS / client.id).glob("*.csv")):
-        rows = read_csv(source)
+        rows = client.rows(source.stem)
+        if not rows:
+            continue
         sheet = book.create_sheet(source.stem[:31])
-        sheet.append(list(rows[0]))
+        sheet.append([client.heading(c) if c.startswith("paid_") else c for c in rows[0]])
         for row in rows:
-            sheet.append([number(value) for value in row.values()])
+            sheet.append([cell_value(c, value) for c, value in row.items()])
         for cell in sheet[1]:
             cell.font = Font(bold=True)
             sheet.column_dimensions[cell.column_letter].width = 20
@@ -291,8 +340,8 @@ def write_workbook(client: Client, path: Path) -> None:
     book.save(path)
 
 
-def number(value: str) -> float | str | None:
-    if re.fullmatch(r"-?\d+(\.\d+)?", value):
+def cell_value(column: str, value: str) -> float | str | None:
+    if column != "diagnosis_code" and re.fullmatch(r"-?\d+(\.\d+)?", value):
         return float(value)
     return value or None
 
@@ -311,15 +360,16 @@ def main() -> int:
     site = ROOT / "site"
     shutil.rmtree(site, ignore_errors=True)
     site.mkdir()
-    regions = {
-        r["client_id"]: r["source_column"].capitalize()
-        for r in read_csv(ROOT / "config/column_map.csv")
-        if r["target_column"] == "region" and r["source_column"]
-    }
+    column_map = read_csv(ROOT / "config/column_map.csv")
     run = escape(sas_run())
     cards = ""
     for row in read_csv(ROOT / "config/datasets.csv"):
-        client = Client(row, regions.get(row["client_id"], "Region"))
+        source = {
+            r["target_column"]: r["source_column"]
+            for r in column_map
+            if r["client_id"] == row["client_id"] and r["source_column"]
+        }
+        client = Client(row, source)
         folder = site / client.id
         folder.mkdir()
         page = PAGE.substitute(title=escape(client.name), run=run, body=dashboard(client))
