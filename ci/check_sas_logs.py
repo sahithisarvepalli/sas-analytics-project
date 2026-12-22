@@ -203,9 +203,9 @@ def required_programs(root: Path) -> list[Path]:
 
 def sources_for(root: Path, program: Path) -> list[Path]:
     """*program* plus the shared files it includes."""
-    patterns = ["src/macros/*.sas", "src/pipeline/pipeline_config.sas"]
+    patterns = ["src/macros/*.sas", "src/pipeline/pipeline_config.sas", "config/*.csv"]
     if program == PIPELINE:
-        patterns += ["src/pipeline/*.sas", "config/*.csv"]
+        patterns.append("src/pipeline/*.sas")
     shared = {p.relative_to(root) for pattern in patterns for p in root.glob(pattern)}
     return sorted(shared | {program})
 

@@ -7,9 +7,10 @@ What a SAS OnDemand run hands back to this repo, and what CI checks.
 | Path | Written by | CI check |
 | --- | --- | --- |
 | `results/logs/tests/test_fetch_macros.log` | `save_logs.sas` | `ci/check_sas_logs.py` |
+| `results/logs/tests/test_staging.log` | `save_logs.sas` | `ci/check_sas_logs.py` |
 | `results/logs/src/pipeline/run_pipeline.log` | `save_logs.sas` | `ci/check_sas_logs.py` |
 
-Both logs are required. [quality-checks.md](quality-checks.md) lists what CI fails on.
+All three logs are required. [quality-checks.md](quality-checks.md) lists what CI fails on.
 `save_logs.sas` starts each log with the commit, the SAS release and the SHA-256 of every source
 file, and ends it with an `END` line.
 
@@ -18,6 +19,8 @@ file, and ends it with an `END` line.
 ```text
 NOTE: [fetch_kaggle_data] PASS client_a: insurance.csv rows=1338 sha256=<64 characters>
 NOTE: [fetch_kaggle_data] PASS client_b: healthcare_dataset.csv rows=55500 sha256=<64 characters>
+NOTE: [load_staging] PASS client_a: claims=1338 members=1338 providers=1 paid_total=17755825.19
+NOTE: [load_staging] PASS client_b: claims=55500 members=55500 providers=1 paid_total=1417432041.95
 NOTE: [run_pipeline] DONE. All steps passed for RUN_DATE=<date>.
 ```
 

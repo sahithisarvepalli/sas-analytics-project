@@ -49,15 +49,15 @@ ever asks for one, see
 
 ```text
 Signing in to SAS OnDemand (region apse1-2)...
-Copying 12 files to ~/sas-analytics-run...
+Copying 20 files to ~/sas-analytics-run...
 Running the SAS tests and the pipeline. This can take a few minutes...
-NOTE: [save_logs] tests/test_fetch_macros: 1 ERROR and 0 WARNING line(s).
+NOTE: [save_logs] tests/test_fetch_macros: 0 ERROR and 0 WARNING line(s).
+NOTE: [save_logs] tests/test_staging: 0 ERROR and 0 WARNING line(s).
 NOTE: [save_logs] src/pipeline/run_pipeline: 0 ERROR and 0 WARNING line(s).
 Pushed the logs and results to feat/my-change. CI checks them on the pull request.
 ```
 
-The 1 `ERROR` is on purpose: `test_fetch_macros` checks how a failure is handled, and declares it.
-Any other `ERROR` or `WARNING` stops the run before it commits.
+Any `ERROR` or `WARNING` stops the run before it commits.
 
 ## Next
 

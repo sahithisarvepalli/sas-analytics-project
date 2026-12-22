@@ -110,7 +110,7 @@ options notes source;
   run;
 %mend save_log;
 
-/* CI requires a log for each tests/test_*.sas and for run_pipeline.
-   test_fetch_macros has 1 ERROR line on purpose (EXPECT-LOG in the file). */
+/* CI requires a log for each tests/test_*.sas and for run_pipeline. */
 %save_log(tests/test_fetch_macros)
+%save_log(tests/test_staging)
 %save_log(src/pipeline/run_pipeline)

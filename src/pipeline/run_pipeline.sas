@@ -1,8 +1,9 @@
 /*
 Purpose: Run the pipeline end to end. The run order lives here, so program
          names say what each step does instead of carrying a number.
-Inputs:  config/datasets.csv and the Kaggle datasets it names.
-Outputs: data/raw/<client>/ (git-ignored). Ends with NOTE: [run_pipeline] DONE
+Inputs:  config/datasets.csv, the Kaggle datasets it names, and
+         config/column_map.csv.
+Outputs: data/raw/<client>/ and data/processed/staging/ (git-ignored). Ends with NOTE: [run_pipeline] DONE
          or an ERROR line; after a failed step the later steps are skipped.
 Usage:   Submit ondemand/save_logs.sas, which runs this file and saves its log.
 */
@@ -18,6 +19,9 @@ Usage:   Submit ondemand/save_logs.sas, which runs this file and saves its log.
 
 /* 1. Download the source files that are not in data/raw/ yet. */
 %run_step(fetch_kaggle_data)
+/* 2. Read each file into the common columns, then build the shared tables. */
+%run_step(ingest_source_files)
+%run_step(load_staging)
 
 %macro finish_pipeline();
   %if &PIPELINE_STATUS. = OK %then

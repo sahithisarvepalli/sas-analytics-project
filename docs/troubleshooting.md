@@ -88,7 +88,10 @@ account's region was `apse1-2`. The two codes are easy to mix up, and so are `us
 | `save_logs.sas did not finish` | Read the errors and last lines it shows for each program. The full logs are in `results/logs/`; `not written` means the run stopped before that program |
 | `GitHub has newer commits` | Run the `git pull` command it shows, then run again |
 | `Download with the login failed too` | Download the dataset from Kaggle, upload the CSV to `data/raw/<client_id>/` in the run folder (`sas-analytics-run`, or `sas-analytics-project` by hand), and run again |
-| `rows where config/datasets.csv expects` | Kaggle published a new version: check it, then update `config/datasets.csv` |
+| `rows where config/datasets.csv expects` | Kaggle published a new version: see [When Kaggle changes a file](add-or-update-a-dataset.md#when-kaggle-changes-a-file) |
+| `SHA-256 differs from config/datasets.csv` | The file has the same shape but other values: a new Kaggle version, or a damaged copy in `data/raw/`. Set `FORCE_DOWNLOAD` to 1 once to rule out the copy |
+| `not in the file` | A column named in `config/column_map.csv` is missing from the CSV: fix the name in the map |
+| `unusable rows` | The message names the first bad row and why. Fix the mapping, or handle the value in `stage_client.sas` |
 
 ## CI Problems
 

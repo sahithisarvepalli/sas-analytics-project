@@ -5,7 +5,7 @@ SASJS_CLI = @sasjs/cli@10.12.1
 help:
 	@echo "  make install   - Install the Python CI tools (ci/requirements.txt)"
 	@echo "  make lint      - Lint Python, Markdown, SAS, shell scripts and the workflow"
-	@echo "  make test      - Run the tests of the CI checks"
+	@echo "  make test      - Test the SAS log checker"
 	@echo "  make validate  - Run the SAS source, saved-log and repo checks"
 	@echo "  make sas-setup - Install SASPy on your computer (ondemand/requirements.txt)"
 	@echo "  make sas-login - Save your SAS OnDemand login and region, outside the repo"

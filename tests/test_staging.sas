@@ -1,0 +1,106 @@
+/*
+Purpose: Test the column mapping and the staging rules where they can go
+         wrong: commas in names, half cents, ages, repeated IDs, bad files.
+Inputs:  src/macros/ and config/, through pipeline_config.sas. Makes its own
+         files in the WORK folder.
+Outputs: One "NOTE: [test_staging] PASS" line per case, or an ERROR line with
+         FAIL.
+Usage:   %save_log(tests/test_staging) in ondemand/save_logs.sas.
+*/
+%include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
+%let TEST_NAME = test_staging;
+%let TEST_DIR = %sysfunc(pathname(work));
+%read_config()
+
+/* Four rows in client_b's layout. The last name ends with a comma. */
+data _null_;
+  file "&TEST_DIR./edge.csv";
+  put 'Name,Age,Gender,Date of Admission,Hospital,Billing Amount';
+  put '"Ann, A",0,Male,2024-01-31,"Smith, Jones and Sons",100.005';
+  put 'Bob,18,Female,2022-02-01,Lee LLC,-20.555';
+  put 'Cy,19,Female,2020-12-31,"Rogers and Vang,",18856.281305978155';
+  put 'Di,85,Male,2023-06-30,Lee LLC,1.005';
+run;
+%read_mapped_csv(client=client_b, path=&TEST_DIR./edge.csv, out=work.edge_source)
+%stage_client(source=work.edge_source, claims=work.edge_claim, members=work.edge_member,
+  providers=work.edge_provider, as_of=2026-12-08)
+
+/* A bar stands in for the comma, which would split the %expect arguments. */
+data _null_;
+  set work.edge_member;
+  call symputx(cats('REGION', member_id), translate(region, '|', ','), 'G');
+  call symputx(cats('AGE', member_id), age, 'G');
+run;
+data _null_;
+  set work.edge_claim;
+  call symputx(cats('PAID', claim_id), put(paid_amount, 12.2), 'G');
+  call symputx('PLACE', place_of_service, 'G');
+run;
+%expect(case=1 commas inside and at the end of a name are kept, actual=&REGION1. &REGION3.,
+        expected=Smith| Jones and Sons Rogers and Vang|)
+%expect(case=2 half cents round away from zero, actual=&PAID1. &PAID2. &PAID4.,
+        expected=100.01 -20.56 1.01)
+%expect(case=3 ages survive the birth date round trip, actual=&AGE1. &AGE2. &AGE3. &AGE4.,
+        expected=0 18 19 85)
+%expect(case=4 a client default beats the common default, actual=&PLACE., expected=Hospital)
+
+/* A file with real IDs and birth dates, and member 7 and provider 3 twice. */
+data work.column_map;
+  set work.column_map end=last;
+  output;
+  if last then do;
+    client_id = 'ids';
+    default_value = ' ';
+    do target_column = 'member_id', 'dob', 'provider_id', 'in_network', 'paid_amount';
+      source_column = target_column;
+      output;
+    end;
+  end;
+run;
+data _null_;
+  file "&TEST_DIR./ids.csv";
+  put 'member_id,dob,provider_id,in_network,paid_amount';
+  put '7,1980-01-15,3,False,10';
+  put '7,1990-01-01,3,True,20';
+  put '8,2000-02-29,4,True,30';
+run;
+%read_mapped_csv(client=ids, path=&TEST_DIR./ids.csv, out=work.ids_source)
+%stage_client(source=work.ids_source, claims=work.ids_claim, members=work.ids_member,
+  providers=work.ids_provider, as_of=2026-12-08)
+proc sql noprint;
+  select count(*), max(age) into :MEMBERS trimmed, :OLDEST trimmed from work.ids_member;
+  select count(*), sum(in_network) into :PROVIDERS trimmed, :IN_NETWORK trimmed
+    from work.ids_provider;
+quit;
+%expect(case=5 a repeated member keeps the first birth date, actual=&MEMBERS. &OLDEST.,
+        expected=2 46)
+%expect(case=6 a repeated provider keeps the first network, actual=&PROVIDERS. &IN_NETWORK.,
+        expected=2 1)
+
+/* A file that cannot be used says why. */
+data _null_;
+  file "&TEST_DIR./bad.csv";
+  put 'Age,Gender,Date of Admission,Hospital,Billing Amount';
+  put '40,Male,2024-01-31,Lee LLC,10';
+  put '41,Male,2024-13-31,Lee LLC,10';
+  put '42,Male,2024-01-31,Lee LLC,ten';
+run;
+%read_mapped_csv(client=client_b, path=&TEST_DIR./bad.csv, out=work.bad_source)
+%stage_client(source=work.bad_source, claims=work.bad_claim, members=work.bad_member,
+  providers=work.bad_provider, as_of=2026-12-08)
+%expect(case=7 unusable rows are counted and the first is named, actual=&STAGE_PROBLEM.,
+  expected=unusable rows: 2 of 3 and the first is row 2 service_date is not YYYY-MM-DD)
+
+data _null_;
+  file "&TEST_DIR./short.csv";
+  put 'Age,Gender,Date of Admission,Billing Amount';
+  put '40,Male,2024-01-31,10';
+run;
+%read_mapped_csv(client=client_b, path=&TEST_DIR./short.csv, out=work.short_source)
+%expect(case=8 a missing source column is named, actual=&MAP_PROBLEM.,
+        expected=Hospital not in the file)
+
+/* Without a run date every birth date would be missing. */
+%stage_client(source=work.edge_source, claims=work.no_claim, members=work.no_member,
+  providers=work.no_provider, as_of=)
+%expect(case=9 a blank run date is refused, actual=&STAGE_PROBLEM., expected=as_of is blank)

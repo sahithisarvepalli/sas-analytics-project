@@ -7,35 +7,13 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Only the files every run starts from. A new program or guide does not belong here.
 REQUIRED_PATHS = [
-    ".devcontainer/devcontainer.json",
-    ".devcontainer/setup.sh",
-    "README.md",
-    "CLAUDE.md",
-    "CONTRIBUTING.md",
+    "config/column_map.csv",
     "config/datasets.csv",
-    "docs/architecture.md",
-    "docs/devcontainer.md",
-    "docs/first-run.md",
-    "docs/output-contract.md",
-    "docs/python-to-sas-mapping.md",
-    "docs/quality-checks.md",
-    "docs/sas-execution-options.md",
-    "docs/setup-sas-ondemand.md",
-    "docs/troubleshooting.md",
-    "ondemand/check_setup.sas",
-    "ondemand/get_repo.sas",
-    "ondemand/run_on_sas.py",
-    "ondemand/sas_login.py",
-    "ondemand/sascfg_oda.py",
     "ondemand/save_logs.sas",
-    "ondemand/zip_results.sas",
-    "results/logs",
-    "src/macros",
-    "src/pipeline/fetch_kaggle_data.sas",
     "src/pipeline/pipeline_config.sas",
     "src/pipeline/run_pipeline.sas",
-    "tests/test_fetch_macros.sas",
 ]
 LOGIN_FILES = {"kaggle.json", ".authinfo", "_authinfo", "sascfg_personal.py"}
 SECRET_PATTERNS = {

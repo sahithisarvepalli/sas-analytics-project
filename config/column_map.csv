@@ -1,0 +1,28 @@
+client_id,source_column,target_column,default_value
+*,,member_id,_ROW_
+*,,provider_id,1
+*,,service_date,2023-01-01
+*,,diagnosis_code,Z00
+*,,procedure_code,99213
+*,,billed_amount,0
+*,,allowed_amount,0
+*,,paid_amount,
+*,,place_of_service,Office
+*,,age,
+*,,dob,
+*,,gender,U
+*,,region,Unknown
+*,,effective_date,2023-01-01
+*,,specialty,Unknown
+*,,in_network,True
+*,,provider_region,Unknown
+client_a,age,age,
+client_a,sex,gender,
+client_a,region,region,
+client_a,charges,paid_amount,
+client_b,Age,age,
+client_b,Gender,gender,
+client_b,Date of Admission,service_date,
+client_b,Hospital,region,
+client_b,Billing Amount,paid_amount,
+client_b,,place_of_service,Hospital

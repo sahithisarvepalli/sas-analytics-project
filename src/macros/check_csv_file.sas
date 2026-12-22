@@ -2,12 +2,13 @@
 Purpose: Check that a CSV has the columns and row count we expect, before
          anything is calculated from it.
 Inputs:  path= CSV file; columns= required names split by |; rows= expected
-         data rows (blank: not checked).
+         data rows; sha256= hash of the pinned file. Blank rows= or sha256=
+         is not checked.
 Outputs: Globals CSV_ROWS, CSV_SHA256 and CSV_PROBLEM (blank when all is well).
 Usage:   %check_csv_file(path=/path/insurance.csv, columns=age|sex, rows=1338)
          HASHING_FILE needs SAS 9.4M6 or later.
 */
-%macro check_csv_file(path=, columns=, rows=);
+%macro check_csv_file(path=, columns=, rows=, sha256=);
   %global CSV_ROWS CSV_SHA256 CSV_PROBLEM;
   %local missing;
   %let CSV_ROWS = 0;
@@ -45,5 +46,10 @@ Usage:   %check_csv_file(path=/path/insurance.csv, columns=age|sex, rows=1338)
   %else %if %length(&rows.) > 0 %then %do;
     %if &CSV_ROWS. ne &rows. %then
       %let CSV_PROBLEM = &CSV_ROWS. rows where config/datasets.csv expects &rows.;
+  %end;
+  /* Same shape but other values: only the hash can tell. */
+  %if %length(&CSV_PROBLEM.) = 0 and %length(&sha256.) > 0 %then %do;
+    %if "&CSV_SHA256." ne "&sha256." %then
+      %let CSV_PROBLEM = SHA-256 differs from config/datasets.csv;
   %end;
 %mend check_csv_file;
