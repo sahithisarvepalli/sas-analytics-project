@@ -175,7 +175,9 @@ def line(client: Client, rows: list[Row], value: str, title: str) -> str:
         next(s for s in (0.25, 0.3, 0.5, 0.75, 1, 1.5, 2, 2.5) if s * scale * 4 >= max(values))
         * scale
     )
-    gap = (width - left - right) / (len(rows) - 1)
+    # Months are placed by date, so a month without claims leaves a gap.
+    months = [int(r["month"][:4]) * 12 + int(r["month"][5:7]) for r in rows]
+    gap = (width - left - right) / (months[-1] - months[0])
 
     def y(amount: float) -> float:
         return height - bottom - amount / (step * 4) * (height - bottom - 12)
@@ -188,7 +190,7 @@ def line(client: Client, rows: list[Row], value: str, title: str) -> str:
     )
     points, hover = [], ""
     for i, (row, amount) in enumerate(zip(rows, values, strict=True)):
-        x = left + i * gap
+        x = left + (months[i] - months[0]) * gap
         points.append(f"{x:.1f},{y(amount):.1f}")
         if row["month"][5:7] == "01":
             grid += f'<text x="{x:.1f}" y="{height - 8}" text-anchor="middle">'
@@ -330,7 +332,7 @@ def write_workbook(client: Client, path: Path) -> None:
         sheet = book.create_sheet(source.stem[:31])
         sheet.append([client.heading(c) if c.startswith("paid_") else c for c in rows[0]])
         for row in rows:
-            sheet.append([number(value) for value in row.values()])
+            sheet.append([cell_value(c, value) for c, value in row.items()])
         for cell in sheet[1]:
             cell.font = Font(bold=True)
             sheet.column_dimensions[cell.column_letter].width = 20
@@ -338,8 +340,8 @@ def write_workbook(client: Client, path: Path) -> None:
     book.save(path)
 
 
-def number(value: str) -> float | str | None:
-    if re.fullmatch(r"-?\d+(\.\d+)?", value):
+def cell_value(column: str, value: str) -> float | str | None:
+    if column != "diagnosis_code" and re.fullmatch(r"-?\d+(\.\d+)?", value):
         return float(value)
     return value or None
 
