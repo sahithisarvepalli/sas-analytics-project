@@ -76,7 +76,7 @@ Usage:   Runs as the first step of run_pipeline.sas. A file that is already
 %mend fetch_client_file;
 
 %macro fetch_kaggle_data();
-  %local i n saved_options;
+  %local i saved_options;
   %if &PIPELINE_STATUS. ne OK %then %return;
   /* Macro tracing would print the login in the log, so it is off here even
      when PIPELINE_DEBUG=1. */
@@ -84,26 +84,13 @@ Usage:   Runs as the first step of run_pipeline.sas. A file that is already
                        %sysfunc(getoption(symbolgen));
   options nomprint nomlogic nosymbolgen;
 
-  %let n = 0;
   %read_config()
-  data _null_;
-    set work.datasets end=last;
-    call symputx(cats('client', _n_), client_id, 'L');
-    call symputx(cats('owner', _n_), kaggle_owner, 'L');
-    call symputx(cats('dataset', _n_), kaggle_dataset, 'L');
-    call symputx(cats('version', _n_), dataset_version, 'L');
-    call symputx(cats('file', _n_), source_file, 'L');
-    call symputx(cats('rows', _n_), expected_rows, 'L');
-    call symputx(cats('sha', _n_), sha256, 'L');
-    call symputx(cats('columns', _n_), required_columns, 'L');
-    if last then call symputx('n', _n_, 'L');
-  run;
 
-  %if &n. = 0 %then
+  %if &N_CLIENTS. = 0 %then
     %pipeline_fail(source=fetch_kaggle_data, message=config/datasets.csv has no datasets.);
-  %do i = 1 %to &n.;
-    %fetch_client_file(client=&&client&i., owner=&&owner&i., dataset=&&dataset&i.,
-      version=&&version&i., file=&&file&i., rows=&&rows&i., sha256=&&sha&i.,
+  %do i = 1 %to &N_CLIENTS.;
+    %fetch_client_file(client=&&client_id&i., owner=&&kaggle_owner&i., dataset=&&kaggle_dataset&i.,
+      version=&&dataset_version&i., file=&&source_file&i., rows=&&expected_rows&i., sha256=&&sha256&i.,
       columns=&&columns&i.)
   %end;
   options &saved_options.;
