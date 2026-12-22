@@ -36,7 +36,9 @@ sas-login:
 	python ondemand/sas_login.py
 
 sas-check:
+	@python ondemand/sas_login.py --if-missing
 	python ondemand/run_on_sas.py --check
 
 sas-run:
+	@python ondemand/sas_login.py --if-missing
 	python ondemand/run_on_sas.py

@@ -1,7 +1,7 @@
 """Ask for the SAS OnDemand login and region once, and save them outside the repo.
 
-``make sas-login`` runs it, and the dev container runs it with ``--if-missing`` when VS Code
-attaches. The login goes to ``.authinfo`` (``_authinfo`` on Windows) in your home folder,
+``make sas-login`` runs it. The first terminal in the dev container, ``make sas-check`` and
+``make sas-run`` run it with ``--if-missing``. The login goes to ``.authinfo`` (``_authinfo`` on Windows) in your home folder,
 readable only by you, where SASPy looks for it. The region goes to the clone's git settings.
 """
 
@@ -67,7 +67,6 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     home = Path.home()
     if args.if_missing and has_login(home):
-        print("SAS OnDemand login found. To change it, run: make sas-login")
         return 0
     if not sys.stdin.isatty():
         print("No SAS OnDemand login yet. In a terminal, run: make sas-login")
