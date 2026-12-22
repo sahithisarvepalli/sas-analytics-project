@@ -20,11 +20,31 @@ Inputs (CSV/Data)  ──►  SAS OnDemand for Academics  ──►  Outputs & L
 
 ---
 
+## Status
+
+| Part | State |
+| --- | --- |
+| Repo layout, CI checks, SAS OnDemand programs, Kaggle download | Written; first SAS OnDemand run pending |
+| KPI files, star schema, high-cost model, dashboard | Planned, not built yet |
+
+## Quick Start
+
+1. In SAS OnDemand, submit `ondemand/get_repo.sas`, `check_setup.sas`, `save_logs.sas` and
+   `zip_results.sas`, in that order.
+2. Unzip the download in your clone and commit `results/logs/`. Steps:
+   [docs/setup-sas-ondemand.md](docs/setup-sas-ondemand.md).
+3. Before pushing: `make install`, then `make lint test validate`.
+
+SAS downloads the Kaggle files itself. They stay in SAS OnDemand and are never committed.
+
+---
+
 ## Documentation
 
-- **SAS OnDemand Setup & Execution:** `docs/setup-sas-ondemand.md`
-- **Python-to-SAS Logic Mapping:** `docs/python-to-sas-mapping.md`
-- **Output Schemas & CI Contract:** `docs/output-contract.md`
+- **Architecture and Data Flow:** [docs/architecture.md](docs/architecture.md)
+- **SAS OnDemand Setup & Execution:** [docs/setup-sas-ondemand.md](docs/setup-sas-ondemand.md)
+- **Python-to-SAS Logic Mapping:** [docs/python-to-sas-mapping.md](docs/python-to-sas-mapping.md)
+- **Output Schemas & CI Contract:** [docs/output-contract.md](docs/output-contract.md)
 
 ---
 
