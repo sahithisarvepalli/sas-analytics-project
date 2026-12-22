@@ -123,3 +123,15 @@ run;
 
 %expect(case=10 smoking is read from the file and unknown without a column,
   actual=&SMOKERS. &NOT_IN_FILE., expected=Yes No Unknown)
+
+data _null_;
+  file "&TEST_DIR./smoker.csv";
+  put 'member_id,dob,provider_id,in_network,smoker,paid_amount';
+  put '7,1980-01-15,3,True,no,10';
+  put '8,2000-02-29,4,True,sometimes,20';
+run;
+%read_mapped_csv(client=ids, path=&TEST_DIR./smoker.csv, out=work.smoker_source)
+%stage_client(source=work.smoker_source, claims=work.smoker_claim, members=work.smoker_member,
+  providers=work.smoker_provider, as_of=2026-12-08)
+%expect(case=11 a smoking status that is not yes or no is refused, actual=&STAGE_PROBLEM.,
+  expected=smoker is not yes or no in 1 row(s) such as 2)
