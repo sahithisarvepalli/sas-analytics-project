@@ -53,6 +53,7 @@ Usage:   Every pipeline program includes this file first. To change a setting
 %include "&PROJECT_ROOT./src/macros/read_mapped_csv.sas";
 %include "&PROJECT_ROOT./src/macros/stage_client.sas";
 %include "&PROJECT_ROOT./src/macros/summarize_claims.sas";
+%include "&PROJECT_ROOT./src/macros/write_csv.sas";
 %include "&PROJECT_ROOT./src/macros/expect.sas";
 
 %macro set_pipeline_options();
