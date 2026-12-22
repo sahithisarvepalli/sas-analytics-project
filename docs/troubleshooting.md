@@ -16,7 +16,7 @@ Run these in the VS Code terminal, in the repo folder.
    | `usw2-2` | US 2 |
    | `euw1` | Europe 1 |
    | `apse1` | Asia Pacific 1 |
-   | `apse1-2` | Asia Pacific 2 |
+   | `apse1-2` (default) | Asia Pacific 2 |
 
 2. Save your login. This asks for your user ID, password and region, then signs in to test them:
 

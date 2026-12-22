@@ -36,7 +36,8 @@ def ask_word(prompt: str, secret: bool = False) -> str:
 
 
 def ask_region(current: str) -> str:
-    print("Home region: " + ", ".join(f"{key} ({name})" for key, name in REGIONS.items()))
+    print("Home region: the code in your SAS Studio web address, one of")
+    print("  " + ", ".join(f"{key} ({name})" for key, name in REGIONS.items()))
     while True:
         answer = input(f"Region [{current}]: ").strip() or current
         # Return the listed value, never the typed text: it is passed to git.

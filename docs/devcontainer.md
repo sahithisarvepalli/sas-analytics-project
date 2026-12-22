@@ -31,8 +31,8 @@ If no login is saved, the first new VS Code terminal asks for:
 
 1. your user ID or email;
 2. your password, which is not shown as you type and cannot contain a space;
-3. your home region: `usw2` (US 1, the default), `usw2-2` (US 2), `euw1` (Europe 1), `apse1`
-   (Asia Pacific 1) or `apse1-2` (Asia Pacific 2).
+3. your home region, which is the code in your SAS Studio web address. The default is `apse1-2`;
+   [troubleshooting.md](troubleshooting.md#set-up-and-check-the-connection) lists the others.
 
 It then signs in once to test them. `make sas-check` and `make sas-run` ask too if the
 login is still missing, and `make sas-login` asks at any time. Press Ctrl+C to skip.

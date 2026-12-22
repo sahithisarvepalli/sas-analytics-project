@@ -16,12 +16,13 @@ REGIONS = {
     "apse1": "Asia Pacific 1",
     "apse1-2": "Asia Pacific 2",
 }
+DEFAULT_REGION = "apse1-2"
 
 
 def find_region() -> str:
-    """ODA_REGION, or the sas.region setting of the clone you are in, or US 1."""
+    """ODA_REGION, or the sas.region setting of the clone you are in, or the default."""
     found = subprocess.run(["git", "config", "sas.region"], capture_output=True, text=True)
-    return os.environ.get("ODA_REGION") or found.stdout.strip() or "usw2"
+    return os.environ.get("ODA_REGION") or found.stdout.strip() or DEFAULT_REGION
 
 
 SAS_config_names = ["oda"]
