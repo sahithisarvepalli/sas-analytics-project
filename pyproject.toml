@@ -1,0 +1,13 @@
+# Tool settings for the Python CI checks in ci/. This repo ships no Python package.
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+addopts = "-ra -q --strict-markers --strict-config --cov=ci --cov-report=term-missing"
+testpaths = ["ci/tests"]
