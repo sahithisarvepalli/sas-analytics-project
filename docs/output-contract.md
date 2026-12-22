@@ -38,7 +38,7 @@ NOTE: [run_pipeline] DONE. All steps passed for RUN_DATE=<date>.
 | `dash_headline.csv` | `claims`, `paid_total`, `paid_avg` | Every client |
 | `dash_monthly.csv` | `month`, `claims`, `paid_total` | Every client |
 | `dash_region_network.csv` | `member_region`, `in_network`, `claims`, `paid_total` | Every client, top 10 regions |
-| `dash_loss_ratio_region.csv` | `member_region`, `billed_total`, `allowed_total`, `paid_total`, `loss_ratio_pct` | Every client, top 10 regions |
+| `dash_loss_ratio_region.csv` | `member_region`, `claims`, `billed_total`, `allowed_total`, `paid_total`, `loss_ratio_pct` | Every client, top 10 regions |
 
 The `dash_` files feed the planned charts, so CI never has to sum anything. The top 10 regions are
 those with the highest paid total.

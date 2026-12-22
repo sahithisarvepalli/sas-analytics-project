@@ -107,9 +107,10 @@ Usage:   %summarize_claims(claims=staging.claim, members=staging.member,
       group by client_id, month
       order by client_id, month;
 
-    /* Position 5 is paid_total. */
+    /* Position 6 is paid_total. */
     create table work._regions as
       select client_id, member_region,
+             count(*) as claims format=12.,
              round(sum(billed_amount), 0.01) as billed_total format=20.2,
              round(sum(allowed_amount), 0.01) as allowed_total format=20.2,
              round(sum(paid_amount), 0.01) as paid_total format=20.2,
@@ -118,7 +119,7 @@ Usage:   %summarize_claims(claims=staging.claim, members=staging.member,
                else . end as loss_ratio_pct format=12.2
       from work._claims
       group by client_id, member_region
-      order by 1, 5 desc, 2;
+      order by 1, 6 desc, 2;
   quit;
 
   /* The charts show the 10 regions with the highest paid total. */
