@@ -14,7 +14,7 @@ proof that they work, and CI checks that the log is there, is clean and belongs 
 | Input rows | A dataset did not load with the rows in `config/datasets.csv` |
 | Results | A file in `results/data/` differs in rows or SHA-256 from its `OUTPUT` line in the log |
 | Privacy | A log holds a user ID or a login, or a file under `data/` is committed |
-| Source style | The SAS linter, header, path or shell-command checks fail |
+| Source style | The SAS linter, header, path or shell-command checks fail, or a macro defined as `%macro name;` is called as `%name()` |
 
 A change to docs or CI alone needs no new run, because the hashes still match. A change to a
 macro, `pipeline_config.sas` or a program needs one.

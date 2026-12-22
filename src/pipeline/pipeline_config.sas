@@ -10,7 +10,10 @@ Usage:   Every pipeline program includes this file first. To change a setting
            %let RUN_DATE = 2026-12-08;
            %let FORCE_DOWNLOAD = 1;
 */
-%macro set_project_root;
+/* REMEMBER: define a macro that is called with () as %macro name();. After
+   %macro name; the call %name() leaves the () behind as SAS code. That is an
+   error, and it swallows the next statement up to its semicolon. */
+%macro set_project_root();
   %global PROJECT_ROOT;
   %let PROJECT_ROOT =;
   /* SYSEXIST first: %SYSGET on an unset variable writes a WARNING. */
@@ -47,7 +50,7 @@ Usage:   Every pipeline program includes this file first. To change a setting
 %include "&PROJECT_ROOT./src/macros/extract_from_zip.sas";
 %include "&PROJECT_ROOT./src/macros/check_csv_file.sas";
 
-%macro set_pipeline_options;
+%macro set_pipeline_options();
   %if &PIPELINE_DEBUG. = 1 %then %do;
     options mprint mlogic symbolgen;
   %end;

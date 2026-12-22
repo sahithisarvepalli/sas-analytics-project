@@ -74,7 +74,7 @@ Usage:   Runs as the first step of run_pipeline.sas. A file that is already
   %put NOTE: [fetch_kaggle_data] PASS &client.: &file. rows=&CSV_ROWS. sha256=&CSV_SHA256.;
 %mend fetch_client_file;
 
-%macro fetch_kaggle_data;
+%macro fetch_kaggle_data();
   %local i n saved_options;
   %if &PIPELINE_STATUS. ne OK %then %return;
   /* Macro tracing would print the login in the log, so it is off here even

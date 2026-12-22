@@ -21,6 +21,10 @@ HEADER = "/*\nPurpose: a\nInputs: b\nOutputs: c\nUsage: d\n*/\n"
         ('libname a "/tmp";\n', 1),
         ("x 'ls';\n", 1),
         ('filename a pipe "ls";\n', 1),
+        ("%macro a();\n%mend a;\n%a()\n", 0),
+        ("%macro a;\n%mend a;\n%a\n", 0),
+        ("/* %a() */\n%macro a;\n%mend a;\n%a\n", 0),
+        ("%macro a;\n%mend a;\n%a()\n", 1),
     ],
 )
 def test_program_body(

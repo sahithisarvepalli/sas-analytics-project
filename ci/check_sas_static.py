@@ -27,6 +27,37 @@ RISKY_EXECUTION_PATTERNS = {
 }
 
 
+BLOCK_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)
+MACRO_WITHOUT_PARENTHESES = re.compile(r"%macro\s+(\w+)\s*;", re.IGNORECASE)
+
+
+def leftover_parentheses_violations(paths: list[Path]) -> list[str]:
+    """Find %name() calls to a macro defined as %macro name; with no parentheses.
+
+    SAS leaves the () behind as code, which is an error and swallows the next statement.
+    """
+    # Blank out comments but keep their line breaks, so line numbers stay right.
+    texts = {
+        path: BLOCK_COMMENT.sub(
+            lambda m: "\n" * m.group().count("\n"), path.read_text(encoding="utf-8")
+        )
+        for path in paths
+    }
+    names = {
+        name.lower() for text in texts.values() for name in MACRO_WITHOUT_PARENTHESES.findall(text)
+    }
+    violations = []
+    for path, text in texts.items():
+        for call in re.finditer(r"%(\w+)\(", text):
+            name = call.group(1)
+            if name.lower() in names:
+                line = text.count("\n", 0, call.start()) + 1
+                violations.append(
+                    f"{path}:{line}: %{name} is called with (); define it as %macro {name}();"
+                )
+    return violations
+
+
 def hardcoded_path_violations(paths: list[Path]) -> list[str]:
     """Return one message per line with a hardcoded root in *paths* (any .sas file)."""
     violations = []
@@ -66,6 +97,7 @@ def main() -> int:
                 violations.append(f"{path}: risky shell execution pattern found ({label})")
 
     violations.extend(hardcoded_path_violations(sas_files))
+    violations.extend(leftover_parentheses_violations(sas_files))
 
     if violations:
         print("SAS static checks failed:", file=sys.stderr)

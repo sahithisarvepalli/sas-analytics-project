@@ -19,7 +19,7 @@ Usage:   Submit ondemand/save_logs.sas, which runs this file and saves its log.
 /* 1. Download the source files that are not in data/raw/ yet. */
 %run_step(fetch_kaggle_data)
 
-%macro finish_pipeline;
+%macro finish_pipeline();
   %if &PIPELINE_STATUS. = OK %then
     %put NOTE: [run_pipeline] DONE. All steps passed for RUN_DATE=&RUN_DATE..;
   %else

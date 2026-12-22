@@ -14,7 +14,7 @@ Usage:   Open this file in SAS Studio and submit it after every get_repo.sas.
 /* The pipeline and the tests find the repo through PROJECT_ROOT. */
 options set=PROJECT_ROOT="&REPO_DIR.";
 
-%macro check_setup;
+%macro check_setup();
   %local paths i path missing;
   %let paths = config/datasets.csv src/pipeline/pipeline_config.sas
                src/pipeline/run_pipeline.sas src/pipeline/fetch_kaggle_data.sas
