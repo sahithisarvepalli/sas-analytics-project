@@ -19,6 +19,7 @@ lint:
 	ruff check ci ondemand
 	ruff format --check ci ondemand
 	npx --yes markdownlint-cli@0.50.1 "**/*.md" --ignore node_modules
+	python ci/check_doc_links.py
 	npx --yes $(SASJS_CLI) lint
 
 test:
