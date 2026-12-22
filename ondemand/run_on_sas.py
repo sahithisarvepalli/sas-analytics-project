@@ -237,7 +237,9 @@ def run_and_download(sas: Any, root: Path, remote: str, commit: str) -> None:
     log = submit(
         sas,
         f"%let REPO_DIR = {remote};\n%let RUN_COMMIT = {commit};\n"
-        '%include "&REPO_DIR./ondemand/save_logs.sas";',
+        '%include "&REPO_DIR./ondemand/save_logs.sas";\n'
+        # Only shown when the run fails.
+        "%put SESSION_OPTIONS=%sysfunc(getoption(notes)) %sysfunc(getoption(source));",
     )
     summary = [line for line in log.splitlines() if line.startswith("NOTE: [save_logs]")]
     print("\n".join(summary))

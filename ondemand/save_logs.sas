@@ -20,6 +20,9 @@ Usage:   "make sas-run" on your computer runs this file for you. To run it by
 %end;
 /* pipeline_config.sas and the tests find the repo through PROJECT_ROOT. */
 options set=PROJECT_ROOT="&REPO_DIR.";
+/* REMEMBER: NONOTES also hides lines our own code writes with PUT or %PUT if
+   they start with NOTE:. A SASPy session may start with it on. */
+options notes source;
 
 /* Create each missing folder of a path relative to REPO_DIR, like mkdir -p. */
 %macro save_logs_mkdirs(path);
@@ -92,6 +95,8 @@ options set=PROJECT_ROOT="&REPO_DIR.";
   proc printto log="&REPO_DIR./results/logs/&program..log" new; run;
   %save_logs_run_info(&program.)
   %include "&REPO_DIR./&program..sas";
+  /* Ends a statement the program left open, or it would swallow PRINTTO. */
+  ;
   /* CI fails without this line: the log was cut off. */
   %put NOTE: [save_log] END &program.;
   proc printto; run;
