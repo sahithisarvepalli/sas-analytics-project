@@ -283,9 +283,7 @@ def check_results(root: Path) -> None:
 def commit_and_push(root: Path, branch: str, commit: str) -> None:
     git(root, "add", "--", "results")
     if git(root, "status", "--porcelain", "--", "results"):
-        git(
-            root, "commit", "-m", f"results: save SAS OnDemand run of {commit[:7]}", "--", "results"
-        )
+        git(root, "commit", "-m", f"test: save SAS OnDemand run of {commit[:7]}", "--", "results")
     git(root, "push", "origin", f"HEAD:refs/heads/{branch}")
     print(f"Pushed the logs and results to {branch}. CI checks them on the pull request.")
 

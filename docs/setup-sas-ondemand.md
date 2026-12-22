@@ -58,7 +58,7 @@ Run `make sas-run` when the SAS code or `config/` changed. Docs and CI changes n
    unzip -o ~/Downloads/sas-analytics-results.zip
    python ci/check_sas_logs.py --fix
    git add results/logs
-   git commit -m "results: save SAS OnDemand logs"
+   git commit -m "test: save SAS OnDemand logs"
    git push
    ```
 
