@@ -16,7 +16,7 @@ options set=PROJECT_ROOT="&REPO_DIR.";
 
 %macro check_setup();
   %local paths i path missing;
-  %let paths = config/datasets.csv src/pipeline/pipeline_config.sas
+  %let paths = config/datasets.csv config/column_map.csv src/pipeline/pipeline_config.sas
                src/pipeline/run_pipeline.sas src/pipeline/fetch_kaggle_data.sas
                src/macros tests/test_fetch_macros.sas results/logs;
   %let missing = 0;

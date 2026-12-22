@@ -57,11 +57,19 @@ def test_made_up_test_logins_are_not_secrets() -> None:
     assert guardrails.find_secrets("Basic dXNlcjprZXk= and Bearer KGAT_demo") == []
 
 
-def test_datasets_config_is_complete() -> None:
-    with (ROOT / "config/datasets.csv").open(newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    assert [r["client_id"] for r in rows] == ["client_a", "client_b"]
-    for row in rows:
-        blank = {k for k, v in row.items() if not v} - {"dataset_version"}
-        assert not blank
-        assert int(row["expected_rows"]) > 0
+def test_every_client_is_pinned_and_mapped() -> None:
+    def read(name: str) -> list[dict[str, str]]:
+        with (ROOT / name).open(newline="", encoding="utf-8") as f:
+            return list(csv.DictReader(f))
+
+    column_map = read("config/column_map.csv")
+    targets = [r["target_column"] for r in column_map if r["client_id"] == "*"]
+    assert len(targets) == len(set(targets))
+    for dataset in read("config/datasets.csv"):
+        # SAS does not check a blank hash.
+        assert dataset["sha256"]
+        own = [r for r in column_map if r["client_id"] == dataset["client_id"]]
+        assert {r["target_column"] for r in own} <= set(targets)
+        # The download check and the mapping must ask for the same columns.
+        mapped = {r["source_column"] for r in own if r["source_column"]}
+        assert mapped == set(dataset["required_columns"].split("|"))

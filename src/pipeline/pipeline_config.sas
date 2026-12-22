@@ -49,6 +49,7 @@ Usage:   Every pipeline program includes this file first. To change a setting
 %include "&PROJECT_ROOT./src/macros/download_file.sas";
 %include "&PROJECT_ROOT./src/macros/extract_from_zip.sas";
 %include "&PROJECT_ROOT./src/macros/check_csv_file.sas";
+%include "&PROJECT_ROOT./src/macros/read_config.sas";
 
 %macro set_pipeline_options();
   %if &PIPELINE_DEBUG. = 1 %then %do;
