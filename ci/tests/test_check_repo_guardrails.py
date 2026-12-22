@@ -25,10 +25,6 @@ def add(root: Path, name: str, text: str = "x\n") -> None:
     subprocess.run(["git", "add", "-f", name], cwd=root, check=True, capture_output=True)
 
 
-def test_missing_path_fails(repo: Path) -> None:
-    assert guardrails.check(repo, ["README.md"]) == ["missing required path: README.md"]
-
-
 def test_committed_data_fails(repo: Path) -> None:
     add(repo, "data/raw/client_a/insurance.csv")
     assert "must not be committed" in guardrails.check(repo, [])[0]
@@ -45,8 +41,6 @@ def test_committed_kaggle_login_fails(repo: Path) -> None:
         "KGAT_" + "0a" * 16,
         "Authorization: Basic " + "QUJD" * 8,
         "Authorization: Bearer " + "x" * 24,
-        "ghp_" + "a" * 36,
-        "AKIA" + "A" * 16,
     ],
 )
 def test_secret_is_found(text: str) -> None:

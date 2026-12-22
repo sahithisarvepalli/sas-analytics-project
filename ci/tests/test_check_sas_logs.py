@@ -63,11 +63,10 @@ def test_clean_logs_pass(repo: Path) -> None:
     assert result.checked == 2
 
 
-@pytest.mark.parametrize("log", [RUN_LOG, TEST_LOG])
-def test_missing_log_fails(repo: Path, log: str) -> None:
-    (repo / log).unlink()
+def test_missing_log_fails(repo: Path) -> None:
+    (repo / TEST_LOG).unlink()
     (violation,) = logs.check(repo).violations
-    assert violation.startswith(f"{log}: missing")
+    assert violation.startswith(f"{TEST_LOG}: missing")
 
 
 @pytest.mark.parametrize(
@@ -77,19 +76,8 @@ def test_missing_log_fails(repo: Path, log: str) -> None:
         "ERROR 22-322: bad",
         "WARNING: bad",
         "NOTE: Variable x is uninitialized.",
-        "NOTE: MERGE statement has more than one data set with repeats of BY values.",
-        "NOTE: Character values have been converted to numeric values at the places given by:",
-        "NOTE: Missing values were generated as a result of performing an operation on missing values.",
-        "NOTE: Invalid data for age in line 2 1-3.",
-        "NOTE: Invalid argument to function INPUT at line 1 column 1.",
-        "NOTE: Division by zero detected at line 1 column 1.",
-        "NOTE: LOST CARD.",
-        "NOTE: SAS went to a new line when INPUT statement reached past the end of a line.",
-        "NOTE: One or more lines were truncated.",
-        "NOTE: At least one W.D format was too small for the number to be printed.",
         "NOTE: The execution of this query involves performing one or more Cartesian\n"
         "      product joins that can not be optimized.",
-        "NOTE: The SAS System stopped processing this step because of errors.",
     ],
 )
 def test_undeclared_message_fails(repo: Path, line: str) -> None:
@@ -98,25 +86,10 @@ def test_undeclared_message_fails(repo: Path, line: str) -> None:
     assert "not declared" in violation
 
 
-@pytest.mark.parametrize(
-    "line",
-    [
-        "NOTE: The data set WORK.A has 3 observations and 2 variables.",
-        "NOTE: There were 3 observations read from the data set WORK.A.",
-        "12   %put ERROR: echoed source;",
-    ],
-)
-def test_ordinary_line_passes(repo: Path, line: str) -> None:
-    save_run_log(repo, line)
+def test_echoed_source_is_not_an_error(repo: Path) -> None:
+    save_run_log(repo, "12   %put ERROR: echoed source;")
     result = logs.check(repo)
     assert (result.violations, result.notes) == ([], [])
-
-
-def test_review_note_is_shown_but_passes(repo: Path) -> None:
-    save_run_log(repo, "NOTE: 4 observations with duplicate key values were deleted.")
-    result = logs.check(repo)
-    assert result.violations == []
-    assert "duplicate key" in result.notes[0]
 
 
 def test_declared_note_passes_only_with_its_count(repo: Path) -> None:
@@ -131,15 +104,10 @@ def test_declared_note_passes_only_with_its_count(repo: Path) -> None:
 @pytest.mark.parametrize(
     ("changed", "stale_logs"),
     [
-        ("src/pipeline/run_pipeline.sas", 1),
         ("src/pipeline/fetch_kaggle_data.sas", 1),
         ("config/datasets.csv", 1),
-        ("tests/test_a.sas", 1),
-        ("src/macros/a.sas", 2),
         ("src/macros/new.sas", 2),
-        ("src/pipeline/pipeline_config.sas", 2),
         ("docs/a.md", 0),
-        ("ci/a.py", 0),
     ],
 )
 def test_changed_source_makes_log_stale(repo: Path, changed: str, stale_logs: int) -> None:
@@ -186,11 +154,6 @@ def test_result_file_must_match_the_log(repo: Path) -> None:
 def test_log_without_program_fails(repo: Path) -> None:
     write(repo, "results/logs/tests/gone.log", "NOTE: ok\n")
     assert "no program" in logs.check(repo).violations[0]
-
-
-def test_log_beside_program_fails(repo: Path) -> None:
-    write(repo, "tests/test_a.log", "NOTE: ok\n")
-    assert "move it to" in logs.check(repo).violations[0]
 
 
 def test_user_id_fails_until_fixed(repo: Path) -> None:

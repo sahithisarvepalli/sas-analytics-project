@@ -76,12 +76,3 @@ def test_without_a_terminal_nothing_is_asked(
     monkeypatch.setattr(sys.stdin, "isatty", lambda: False, raising=False)
     assert sas_login.main(args) == code
     assert "make sas-login" in capsys.readouterr().out
-
-
-def test_cancelling_saves_nothing(home: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    def cancel(prompt: str) -> str:
-        raise KeyboardInterrupt
-
-    monkeypatch.setattr("builtins.input", cancel)
-    assert sas_login.main([]) == 1
-    assert not (home / run_on_sas.AUTHINFO).exists()

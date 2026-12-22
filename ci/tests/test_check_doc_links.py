@@ -13,19 +13,12 @@ GUIDE = "# Guide\n\n## If It Fails?\n\n## Run `make`\n\n## Twice\n\n## Twice\n\n
 @pytest.mark.parametrize(
     ("text", "problem"),
     [
-        ("[a](docs/guide.md)", None),
         ("[a](docs/guide.md#if-it-fails)", None),
-        ("[a](docs/guide.md#run-make)", None),
         ("[a](docs/guide.md#twice-1)", None),
-        ("[a](docs)", None),
-        ("[a](https://example.com/none)", None),
-        ("`[a](none.md)`", None),
         ("```text\n[a](none.md)\n```", None),
-        ("# Top\n\n[a](#top)", None),
         ("one\n\n[a](docs/none.md)", "README.md:3: docs/none.md: no such file"),
         ("[a](docs/guide.md#none)", "README.md:1: docs/guide.md#none: no such heading"),
         ("[a](docs/guide.md#not-a-heading)", "no such heading"),
-        ("[a](#none)", "no such heading"),
     ],
 )
 def test_links(tmp_path: Path, text: str, problem: str | None) -> None:

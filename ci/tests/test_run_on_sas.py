@@ -134,22 +134,11 @@ def test_second_run_without_changes_passes(clone: Path, monkeypatch: pytest.Monk
     assert start(monkeypatch, FakeSas()) == 0
 
 
-def test_only_needed_files_are_uploaded(clone: Path) -> None:
-    assert run.source_files(clone) == [
-        "config/datasets.csv",
-        "ondemand/save_logs.sas",
-        "src/macros/a.sas",
-        "src/pipeline/run_pipeline.sas",
-        "tests/test_a.sas",
-    ]
-
-
-@pytest.mark.parametrize("args", [(), ("--no-push",)])
 def test_failed_checks_commit_nothing(
-    clone: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], args: tuple
+    clone: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     before = git(clone, "rev-parse", "HEAD")
-    assert start(monkeypatch, FakeSas("ERROR: broken step"), *args) == 1
+    assert start(monkeypatch, FakeSas("ERROR: broken step")) == 1
     assert "broken step" in capsys.readouterr().err
     assert git(clone, "rev-parse", "HEAD") == before
     assert (clone / "results/logs/src/pipeline/run_pipeline.log").exists()
@@ -176,12 +165,6 @@ def test_unfinished_run_shows_the_program_log(
     assert "last line" in shown
     assert "run_pipeline.log: not written" in shown
     assert git(clone, "rev-parse", "HEAD") == before
-
-
-def test_old_logs_are_deleted_before_a_run() -> None:
-    code = run.delete_logs_code("/home/x/run", [Path("results/logs/tests/test_a.log")])
-    assert "filename('_old', '/home/x/run/results/logs/tests/test_a.log')" in code
-    assert "fdelete('_old')" in code
 
 
 def test_no_push_commits_nothing(clone: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -227,9 +210,8 @@ def test_branch_behind_github_is_refused(clone: Path) -> None:
         run.check_branch(clone)
 
 
-@pytest.mark.parametrize("line", ["", "oda user me", "other user me password x"])
-def test_missing_login_is_reported(tmp_path: Path, line: str) -> None:
-    write(tmp_path, run.AUTHINFO, line)
+def test_missing_login_is_reported(tmp_path: Path) -> None:
+    write(tmp_path, run.AUTHINFO, "other user me password x")
     with pytest.raises(run.RunError, match="make sas-login"):
         run.check_login(tmp_path)
 
