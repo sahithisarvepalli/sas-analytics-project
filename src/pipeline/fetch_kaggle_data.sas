@@ -1,6 +1,7 @@
 /*
 Purpose: Download each client's Kaggle dataset, take the CSV out of the zip
-         and check its columns, row count and SHA-256.
+         and check its row count and SHA-256. The columns are checked by
+         ingest_source_files.sas.
 Inputs:  config/datasets.csv; Kaggle over HTTPS. If Kaggle asks for a login,
          kaggle.json in the SAS OnDemand home folder (never in the repo).
 Outputs: data/raw/<client_id>/<source_file>, git-ignored, and one NOTE per
@@ -38,8 +39,7 @@ Usage:   Runs as the first step of run_pipeline.sas. A file that is already
     message=Download with the login failed too (HTTP &DOWNLOAD_HTTP_STATUS.). Upload the CSV by hand instead.);
 %mend get_kaggle_zip;
 
-%macro fetch_client_file(client=, owner=, dataset=, version=, file=, rows=, sha256=,
-                         columns=);
+%macro fetch_client_file(client=, owner=, dataset=, version=, file=, rows=, sha256=);
   %local folder path url downloaded ZIP_OK fref rc;
   %let folder = &RAW_DIR./&client.;
   %let path = &folder./&file.;
@@ -60,7 +60,7 @@ Usage:   Runs as the first step of run_pipeline.sas. A file that is already
   %end;
   %else %put NOTE: [fetch_kaggle_data] &client.: &file. is already in data/raw, not downloaded.;
 
-  %check_csv_file(path=&path., columns=&columns., rows=&rows., sha256=&sha256.)
+  %check_csv_file(path=&path., rows=&rows., sha256=&sha256.)
   %if %length(&CSV_PROBLEM.) > 0 %then %do;
     /* Do not leave a bad download behind: the next run would keep it. */
     %if &downloaded. = 1 %then %do;
@@ -90,8 +90,7 @@ Usage:   Runs as the first step of run_pipeline.sas. A file that is already
     %pipeline_fail(source=fetch_kaggle_data, message=config/datasets.csv has no datasets.);
   %do i = 1 %to &N_CLIENTS.;
     %fetch_client_file(client=&&client_id&i., owner=&&kaggle_owner&i., dataset=&&kaggle_dataset&i.,
-      version=&&dataset_version&i., file=&&source_file&i., rows=&&expected_rows&i., sha256=&&sha256&i.,
-      columns=&&columns&i.)
+      version=&&dataset_version&i., file=&&source_file&i., rows=&&expected_rows&i., sha256=&&sha256&i.)
   %end;
   options &saved_options.;
 %mend fetch_kaggle_data;

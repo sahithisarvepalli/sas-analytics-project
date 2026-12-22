@@ -6,6 +6,8 @@ Inputs:  source= dataset from read_mapped_csv.sas; as_of= run date,
          YYYY-MM-DD.
 Outputs: claims=, members= and providers= datasets. Global STAGE_PROBLEM:
          every rule that a row breaks, or blank when every row is usable.
+         Global STAGE_CHECKS: counts of what is allowed but worth a look, as
+         repeated_rows= negative_paid= member_conflicts= provider_conflicts=.
 Usage:   %stage_client(source=work.source, claims=work.claim,
                        members=work.member, providers=work.provider,
                        as_of=&RUN_DATE.)
@@ -13,8 +15,10 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
 /* REMEMBER: never write run_date=&RUN_DATE. as a parameter default. Names are
    not case-sensitive, so the parameter refers to itself and becomes blank. */
 %macro stage_client(source=, claims=, members=, providers=, as_of=);
-  %global STAGE_PROBLEM;
-  %local as_of_date n_rules;
+  %global STAGE_PROBLEM STAGE_CHECKS;
+  %local as_of_date n_rules n_repeated_ids repeated_rows negative_paid member_conflicts
+         provider_conflicts;
+  %let STAGE_CHECKS =;
   %if %length(&as_of.) = 0 %then %do;
     %let STAGE_PROBLEM = as_of is blank;
     %return;
@@ -22,18 +26,17 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
   %let STAGE_PROBLEM = no claim rows;
   %let as_of_date = %sysfunc(inputn(&as_of., yymmdd10.));
   /* REMEMBER: a _TEMPORARY_ array cannot use {*}, so its size must be given. */
-  %let n_rules = 12;
+  %let n_rules = 16;
 
   data &claims.(keep=client_id claim_id member_id provider_id service_date diagnosis_code
                      procedure_code billed_amount allowed_amount paid_amount place_of_service)
-       work._stage_members(keep=client_id claim_id member_id dob age gender region smoker
-                                effective_date)
+       work._stage_members(keep=client_id claim_id member_id dob age gender region smoker)
        work._stage_providers(keep=client_id claim_id provider_id specialty in_network
                                   provider_region);
     set &source. end=last;
     length claim_id member_id provider_id service_date 8 diagnosis_code procedure_code $ 8
            billed_amount allowed_amount paid_amount 8 place_of_service $ 20
-           dob age 8 gender $ 10 region $ 50 smoker $ 7 effective_date 8
+           dob age 8 gender $ 10 region $ 50 smoker $ 7
            specialty $ 80 in_network 8 provider_region $ 50
            problems $ 2000;
     /* The log is public, so a problem names the rule and the first three rows,
@@ -44,19 +47,19 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
       'billed_amount is not a number' 'allowed_amount is not a number'
       'age is not a number' 'dob is not YYYY-MM-DD' 'in_network is not yes or no'
       'diagnosis_code is over 8 characters' 'procedure_code is over 8 characters'
-      'smoker is not yes or no');
+      'smoker is not yes or no' 'claim_id is not a number' 'region is over 50 characters'
+      'service_date is after the run date' 'age is not 0 to 120');
     array is_bad{&n_rules.} _temporary_;
     array n_bad{&n_rules.} _temporary_ (&n_rules. * 0);
     array bad_rows{&n_rules.} $ 40 _temporary_;
-    format service_date dob effective_date yymmdd10. billed_amount allowed_amount paid_amount 14.2;
+    format service_date dob yymmdd10. billed_amount allowed_amount paid_amount 14.2;
 
     /* REMEMBER: ?? keeps a bad value from writing "Invalid data" notes, so
        the checks below can report it in plain words instead. */
-    claim_id = source_row;
+    claim_id = input(raw_claim_id, ?? 32.);
     member_id = input(raw_member_id, ?? 32.);
     provider_id = input(raw_provider_id, ?? 32.);
     service_date = input(raw_service_date, ?? yymmdd10.);
-    effective_date = input(raw_effective_date, ?? yymmdd10.);
 
     /* REMEMBER: ROUND(x, 0.01) rounds halves away from zero; ROUNDE
        rounds them to the even digit. Each row is rounded before any total,
@@ -85,7 +88,8 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
       otherwise smoker = ' ';
     end;
 
-    /* Codes are never cut. Descriptions are cut to their column width. */
+    /* Codes and regions are never cut, because the reports group by them. Other
+       descriptions are cut to their column width. */
     diagnosis_code = raw_diagnosis_code;
     procedure_code = raw_procedure_code;
     place_of_service = raw_place_of_service;
@@ -106,16 +110,22 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
     is_bad{10} = (lengthn(raw_diagnosis_code) > 8);
     is_bad{11} = (lengthn(raw_procedure_code) > 8);
     is_bad{12} = (smoker = ' ');
+    is_bad{13} = (claim_id = .);
+    is_bad{14} = (lengthn(raw_region) > 50);
+    is_bad{15} = (service_date > &as_of_date.);
+
+    /* REMEMBER: whole days / 365, not YRDIF. It drifts from the birthday by
+       the leap days, but it matches a birth date derived from an age above. */
+    if dob ne . then age = floor((&as_of_date. - dob) / 365);
+    /* A birth date after the run date gives an age below 0. */
+    is_bad{16} = (age ne . and not (0 <= age <= 120));
+
     do i = 1 to dim(is_bad);
       if is_bad{i} then do;
         n_bad{i} = n_bad{i} + 1;
         if n_bad{i} <= 3 then bad_rows{i} = catx(' ', bad_rows{i}, source_row);
       end;
     end;
-
-    /* REMEMBER: whole days / 365, not YRDIF. It drifts from the birthday by
-       the leap days, but it matches a birth date derived from an age above. */
-    if dob ne . then age = floor((&as_of_date. - dob) / 365);
 
     if last then do;
       do i = 1 to dim(is_bad);
@@ -125,6 +135,33 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
       call symputx('STAGE_PROBLEM', problems, 'G');
     end;
   run;
+
+  /* A repeated row can be a claim sent twice or two claims that look the same.
+     Without a claim ID nobody can tell, so it is counted, not removed. A repeated
+     claim ID is always wrong. */
+  /* REMEMBER: COUNT(DISTINCT x) leaves out missing values, so a blank next to a
+     value is not a conflict. */
+  proc sql noprint;
+    select count(*) - count(distinct claim_id) into :n_repeated_ids trimmed from &claims.;
+    select count(*) - count(distinct row_sha256) into :repeated_rows trimmed from &source.;
+    select count(*) into :negative_paid trimmed from &claims.
+      where paid_amount is not missing and paid_amount < 0;
+    select count(*) into :member_conflicts trimmed
+      from (select member_id from work._stage_members
+              group by member_id
+              having count(distinct dob) > 1 or count(distinct gender) > 1
+                  or count(distinct region) > 1 or count(distinct smoker) > 1);
+    select count(*) into :provider_conflicts trimmed
+      from (select provider_id from work._stage_providers
+              group by provider_id
+              having count(distinct specialty) > 1 or count(distinct in_network) > 1
+                  or count(distinct provider_region) > 1);
+  quit;
+  %let STAGE_CHECKS = repeated_rows=&repeated_rows. negative_paid=&negative_paid.;
+  %let STAGE_CHECKS = &STAGE_CHECKS. member_conflicts=&member_conflicts.;
+  %let STAGE_CHECKS = &STAGE_CHECKS. provider_conflicts=&provider_conflicts.;
+  %if %length(&STAGE_PROBLEM.) = 0 and &n_repeated_ids. > 0 %then
+    %let STAGE_PROBLEM = &n_repeated_ids. claim(s) repeat a claim_id;
 
   /* One row per member and per provider: the first claim's values win. */
   proc sort data=work._stage_members;

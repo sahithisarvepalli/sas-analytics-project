@@ -33,8 +33,7 @@ logs and results, checks them and pushes them. The SAS login stays on your compu
    `kaggle.json` from the SAS OnDemand home folder.
 3. Kaggle answers with a redirect to a storage server. The program follows it by hand and sends
    the login to Kaggle only.
-4. The file must be a zip, hold the named CSV, and match the columns, row count and
-   SHA-256 in `config/datasets.csv`. The row count and SHA-256 go to the log.
+4. The file must be a zip, hold the named CSV, and match the row count and SHA-256 in `config/datasets.csv`. The row count and SHA-256 go to the log.
 
 `dataset_version` is blank, so Kaggle sends its latest version. The SHA-256 is what pins the data:
 a new version fails the run until someone checks it and updates `config/datasets.csv`.
@@ -50,10 +49,13 @@ The rules are in `src/macros/stage_client.sas`:
 - Amounts are rounded to cents row by row, before any total.
 - Without a birth date, it is the run date minus the age times 365.25 days. The age is then the days
   since birth divided by 365, rounded down.
-- A member or provider with several claims takes the values of the first one.
+- A member or provider with several claims takes the values of the first one. The log counts those
+  whose later claims say something else.
+- A repeated claim ID stops the run. Neither Kaggle file has claim IDs, so there SAS cannot tell a
+  claim sent twice from two claims that look the same. It keeps both, and the log counts them.
 
-One unusable row stops the run, and the shared tables keep their last good contents. Member and
-provider IDs must be numbers for now.
+One unusable row stops the run, and the shared tables keep their last good contents. Claim,
+member and provider IDs must be numbers for now.
 
 ## The KPI Tables
 
