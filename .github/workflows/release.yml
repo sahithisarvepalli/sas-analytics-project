@@ -1,0 +1,46 @@
+name: Release
+
+# Drafts a release with its notes. Nothing is public, and no tag exists, until someone publishes it.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: New version, such as v1.0.0
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the notes need every commit and tag
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check the branch and version
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          [[ "$GITHUB_REF" == refs/heads/main ]] || fail "Run this on main"
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "Use a version such as v1.0.0"
+          if git rev-parse -q --verify "refs/tags/$VERSION" || gh release view "$VERSION"; then
+            fail "$VERSION already exists as a tag, a release or a draft"
+          fi
+      - run: make validate # never release results that fail a check
+      - name: Draft the release
+        run: |
+          python ci/release_notes.py "$VERSION" > notes.md
+          url=$(gh release create "$VERSION" --draft --target "$GITHUB_SHA" --title "$VERSION" --notes-file notes.md)
+          { echo "**[Review and publish the draft]($url)**"; echo; cat notes.md; } >> "$GITHUB_STEP_SUMMARY"
