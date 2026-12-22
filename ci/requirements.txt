@@ -1,5 +1,8 @@
 # Everything CI needs: the checks in ci/ use only the standard library.
 pytest>=8.0.0,<9.0.0
 pytest-cov>=4.1.0,<5.0.0
-ruff>=0.5.0,<1.0.0
+# Exact versions, so the same code passes or fails everywhere.
+ruff==0.17.8
+shellcheck-py==0.12.0.1
+check-jsonschema==0.40.0
 pre-commit>=3.7.0,<4.0.0

@@ -1,10 +1,10 @@
-.PHONY: help install lint test validate sas-setup sas-login sas-check sas-run
+.PHONY: help install lint lint-python lint-docs lint-sas lint-config test validate sas-setup sas-login sas-check sas-run
 
 SASJS_CLI = @sasjs/cli@10.12.1
 
 help:
 	@echo "  make install   - Install the Python CI tools (ci/requirements.txt)"
-	@echo "  make lint      - Lint Python, Markdown and SAS"
+	@echo "  make lint      - Lint Python, Markdown, SAS, shell scripts and the workflow"
 	@echo "  make test      - Run the tests of the CI checks"
 	@echo "  make validate  - Run the SAS source, saved-log and repo checks"
 	@echo "  make sas-setup - Install SASPy on your computer (ondemand/requirements.txt)"
@@ -15,12 +15,23 @@ help:
 install:
 	python -m pip install -r ci/requirements.txt
 
-lint:
+# The pre-commit hooks call these targets, so both use the same tools and versions.
+lint: lint-python lint-docs lint-sas lint-config
+
+lint-python:
 	ruff check ci ondemand
 	ruff format --check ci ondemand
+
+lint-docs:
 	npx --yes markdownlint-cli@0.50.1 "**/*.md" --ignore node_modules
 	python ci/check_doc_links.py
+
+lint-sas:
 	npx --yes $(SASJS_CLI) lint
+
+lint-config:
+	shellcheck .devcontainer/*.sh
+	check-jsonschema --builtin-schema vendor.github-workflows .github/workflows/*.yml
 
 test:
 	pytest

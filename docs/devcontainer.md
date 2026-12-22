@@ -17,7 +17,9 @@ You need Docker and the VS Code **Dev Containers** extension.
 | --- | --- |
 | Python 3.11, SASPy | Running SAS code in SAS OnDemand |
 | Java | SASPy's connection |
-| Ruff, pytest, pre-commit | Linting and testing the Python code |
+| Ruff, pytest | Linting and testing the Python code |
+| ShellCheck, check-jsonschema | Linting the shell scripts and the GitHub workflow |
+| pre-commit | Running the lint for the files you commit |
 | Node 22 | SASjs lint and markdownlint, which `make lint` downloads with `npx` |
 | VS Code extensions | SAS, Python, Pylance, Ruff, markdownlint |
 
