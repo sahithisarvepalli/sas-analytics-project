@@ -84,7 +84,7 @@ account's region was `apse1-2`. The two codes are easy to mix up, and so are `us
 | --- | --- |
 | `Commit these files first` | Commit the files it lists. It checks only `config/`, `src/`, `tests/` and `ondemand/` |
 | `Git does not know who you are` | Run the two `git config` commands it shows, with the name and email you use on GitHub. GitHub's **Settings > Emails** has a `noreply` address if you want to keep yours private |
-| `git commit failed: Author identity unknown` | The SAS run passed. Set the name and email as above, then run `git add results`, `git commit -m "results: save SAS OnDemand logs"` and `git push`; no new run is needed |
+| `git commit failed: Author identity unknown` | The SAS run passed. Set the name and email as above, then run `git add results`, `git commit -m "test: save SAS OnDemand logs"` and `git push`; no new run is needed |
 | `save_logs.sas did not finish` | Read the errors and last lines it shows for each program. The full logs are in `results/logs/`; `not written` means the run stopped before that program |
 | `GitHub has newer commits` | Run the `git pull` command it shows, then run again |
 | `Download with the login failed too` | Download the dataset from Kaggle, upload the CSV to `data/raw/<client_id>/` in the run folder (`sas-analytics-run`, or `sas-analytics-project` by hand), and run again |
@@ -98,6 +98,7 @@ account's region was `apse1-2`. The two codes are easy to mix up, and so are `us
 | You see | Do this |
 | --- | --- |
 | `missing` or `stale` | Run `make sas-run` on this branch |
+| `shellcheck: not found` or another missing tool in `make lint` | Run `make install`. The dev container was built before that tool was added |
 | `not declared with EXPECT-LOG` | Fix the program, or declare the message if it is intended ([quality-checks.md](quality-checks.md)) |
 
 ## SAS Studio Problems

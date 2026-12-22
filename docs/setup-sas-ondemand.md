@@ -7,7 +7,7 @@ One command, `make sas-run`, runs the branch in SAS OnDemand and pushes the logs
 
 Use the dev container: [first-run.md](first-run.md) has every step.
 
-Without it, install Python 3.11 or later, Java 8u162 or later, and Node 22 for `make lint`. Then
+Without it, install Python 3.11 or later, Java 8u162 or later, and Node 24 for `make lint`. Then
 run `make install`, `make sas-setup` and `make sas-login` in the clone. On Windows the login file is
 `_authinfo` instead of `.authinfo`.
 
@@ -58,7 +58,7 @@ Run `make sas-run` when the SAS code or `config/` changed. Docs and CI changes n
    unzip -o ~/Downloads/sas-analytics-results.zip
    python ci/check_sas_logs.py --fix
    git add results/logs
-   git commit -m "results: save SAS OnDemand logs"
+   git commit -m "test: save SAS OnDemand logs"
    git push
    ```
 

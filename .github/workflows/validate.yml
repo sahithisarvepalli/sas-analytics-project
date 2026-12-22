@@ -27,7 +27,7 @@ jobs:
           cache-dependency-path: ci/requirements.txt
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
       - run: make install
       - run: make lint
       - run: make test
