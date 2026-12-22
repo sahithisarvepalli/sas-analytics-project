@@ -42,8 +42,7 @@ CI compares each saved log with the files it was made from.
 
 | You changed | Run `make sas-run`? |
 | --- | --- |
-| `src/`, `config/` or `tests/` | Yes. CI stays red until you do |
-| `ondemand/save_logs.sas` | Yes, though CI cannot tell |
+| `src/`, `config/`, `tests/` or `ondemand/save_logs.sas` | Yes. CI stays red until you do |
 | Docs, `ci/`, `.devcontainer/` or other files in `ondemand/` | No |
 
 Never edit a `.log` by hand.

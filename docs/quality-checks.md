@@ -28,7 +28,7 @@ so they stop a problem before it reaches GitHub. The limit of 11 is the US Medic
 SAS itself compares each paid total with `config/datasets.csv`. A difference is an `ERROR` in the log.
 
 A change to docs or CI alone needs no new run, because the hashes still match. A change to a
-macro, `pipeline_config.sas` or a program needs one.
+macro, `pipeline_config.sas`, `save_logs.sas` or a program needs one.
 
 The log also shows the commit and the SAS release. They are there for a reader; CI relies on the
 hashes, because a file edited in SAS Studio keeps the same commit. None of this stops someone who
