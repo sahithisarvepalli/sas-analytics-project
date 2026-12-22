@@ -105,7 +105,7 @@ def test_declared_note_passes_only_with_its_count(repo: Path) -> None:
     ("changed", "stale_logs"),
     [
         ("src/pipeline/fetch_kaggle_data.sas", 1),
-        ("config/datasets.csv", 1),
+        ("config/datasets.csv", 2),
         ("src/macros/new.sas", 2),
         ("docs/a.md", 0),
     ],
