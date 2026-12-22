@@ -56,6 +56,14 @@ Never edit a `.log` by hand.
 Merge with **Create a merge commit** or **Rebase and merge**. **Squash and merge** would lose the
 separate commits.
 
+## Make a Release
+
+1. In GitHub, open **Actions > Release > Run workflow** on `main` and enter a version, such as
+   `v1.0.0`.
+2. Open the draft it links to. The notes list the `feat:` and `fix:` commits since the last release,
+   the headline results and the SAS run.
+3. Edit the notes if you like, then select **Publish release**. That creates the tag.
+
 ## Never Commit
 
 - Kaggle files, or anything else under `data/`.
