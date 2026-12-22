@@ -1,0 +1,97 @@
+/*
+Purpose: Test the high-cost model where it can go wrong: the percentile, the
+         split, the scores, repeat runs and data that cannot be modelled.
+Inputs:  src/macros/, through pipeline_config.sas. Makes its own members.
+Outputs: One "NOTE: [test_high_cost_model] PASS" line per case, or an ERROR
+         line with FAIL.
+Usage:   %save_log(tests/test_high_cost_model) in ondemand/save_logs.sas.
+*/
+%include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
+%let TEST_NAME = test_high_cost_model;
+
+data work.t_values;
+  do amount = 3, ., 1, 4, 2;
+    output;
+  end;
+run;
+%quantile_linear(data=work.t_values, var=amount, p=0.9)
+%expect(case=1 a percentile between two values is interpolated, actual=&QUANTILE., expected=3.7)
+data work.t_one;
+  amount = 4;
+run;
+%quantile_linear(data=work.t_one, var=amount, p=0.9)
+%expect(case=2 the percentile of one value is that value, actual=&QUANTILE., expected=4)
+
+/* Four pairs of a high-cost and another member: 3 ranked right and 1 tie. */
+data work.t_scored;
+  high_cost = 1;
+  do p_1 = 0.9, 0.4;
+    output;
+  end;
+  high_cost = 0;
+  do p_1 = 0.4, 0.1;
+    output;
+  end;
+run;
+%evaluate_predictions(data=work.t_scored, out=work.t_scores)
+proc sql noprint;
+  select catx(' ', accuracy_pct, sensitivity_pct, specificity_pct, auc) into :SCORES trimmed
+    from work.t_scores;
+quit;
+%expect(case=3 scores match the ones worked out by hand, actual=&SCORES., expected=75 50 100 0.875)
+
+/* 1,000 members whose cost rises with age. Everyone is in network, and one
+   member is alone in a region. */
+data work.t_members;
+  length member_region $ 50;
+  call streaminit(1);
+  in_network = 1;
+  claims = 1;
+  do member_id = 1 to 1000;
+    age = 20 + mod(member_id, 50);
+    if member_id = 1 then member_region = 'Alone';
+    else if mod(member_id, 3) = 0 then member_region = 'East';
+    else member_region = 'West';
+    paid_total = 1000 * age + 30000 * rand('uniform');
+    output;
+  end;
+run;
+
+%macro read_evaluation(name);
+  %global &name.;
+  proc sql noprint;
+    select catx(' ', train_members, test_members, accuracy_pct, sensitivity_pct,
+                specificity_pct, auc) into :&name. trimmed
+      from work.t_evaluation;
+  quit;
+%mend read_evaluation;
+
+%fit_high_cost_model(data=work.t_members, out=work.t_evaluation)
+%read_evaluation(FIRST_RUN)
+proc sql noprint;
+  select catx(' ', train_members, test_members, auc > 0.8) into :FOUND trimmed
+    from work.t_evaluation;
+quit;
+%expect(case=4 the model is tested on the held-back fifth and finds the pattern,
+  actual=&MODEL_PROBLEM.&FOUND., expected=800 200 1)
+%expect(case=5 a column with one value is left out, actual=&MODEL_PREDICTORS.,
+  expected=age member_region)
+
+/* The same members in another order must give the same scores. */
+proc sort data=work.t_members;
+  by descending paid_total;
+run;
+%fit_high_cost_model(data=work.t_members, out=work.t_evaluation)
+%read_evaluation(SECOND_RUN)
+%expect(case=6 a second run gives the same scores, actual=&SECOND_RUN., expected=&FIRST_RUN.)
+
+data work.t_small;
+  set work.t_members(obs=500);
+run;
+%fit_high_cost_model(data=work.t_small, out=work.t_evaluation)
+proc sql noprint;
+  select catx(' ', claims, nmiss(accuracy_pct, auc)) into :SKIPPED trimmed
+    from work.t_evaluation;
+quit;
+%expect(case=7 too few high-cost members gives no scores, actual=&SKIPPED. &MODEL_PROBLEM.,
+  expected=500 2 only 50 high-cost members and the model needs 55)

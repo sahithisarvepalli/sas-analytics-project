@@ -55,6 +55,7 @@ NOTE: [save_logs] tests/test_fetch_macros: 0 ERROR and 0 WARNING line(s).
 NOTE: [save_logs] tests/test_staging: 0 ERROR and 0 WARNING line(s).
 NOTE: [save_logs] tests/test_kpi_tables: 0 ERROR and 0 WARNING line(s).
 NOTE: [save_logs] tests/test_star_schema: 0 ERROR and 0 WARNING line(s).
+NOTE: [save_logs] tests/test_high_cost_model: 0 ERROR and 0 WARNING line(s).
 NOTE: [save_logs] src/pipeline/run_pipeline: 0 ERROR and 0 WARNING line(s).
 Pushed the logs and results to feat/my-change. CI checks them on the pull request.
 ```

@@ -115,4 +115,5 @@ options notes source;
 %save_log(tests/test_staging)
 %save_log(tests/test_kpi_tables)
 %save_log(tests/test_star_schema)
+%save_log(tests/test_high_cost_model)
 %save_log(src/pipeline/run_pipeline)

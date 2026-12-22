@@ -50,7 +50,8 @@ and are never committed.
 | Shared claim, member and provider tables | Built; SAS checks claims and paid totals |
 | KPI tables and result files | Built; every table must add up to the claims |
 | Star schema | Built; replaced only when every key check passes |
-| High-cost model, dashboard | Planned |
+| High-cost model | Built; tested on members it has not seen |
+| Dashboard | Planned |
 
 ## Documentation
 

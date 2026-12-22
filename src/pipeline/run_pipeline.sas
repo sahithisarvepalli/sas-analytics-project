@@ -23,8 +23,10 @@ Usage:   Submit ondemand/save_logs.sas, which runs this file and saves its log.
 /* 2. Read each file into the common columns, then build the shared tables. */
 %run_step(ingest_source_files)
 %run_step(load_staging)
-/* 3. Summarize the claims, then write the files that are committed. */
+/* 3. Summarize the claims and test the high-cost model, then write the files
+      that are committed. */
 %run_step(build_kpi_tables)
+%run_step(score_high_cost_members)
 %run_step(export_results)
 /* 4. Build the star schema that stays in SAS OnDemand. */
 %run_step(load_star_schema)

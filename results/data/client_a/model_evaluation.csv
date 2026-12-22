@@ -1,0 +1,2 @@
+claims,train_members,test_members,accuracy_pct,sensitivity_pct,specificity_pct,auc
+1338,1070,268,54.85,40.74,56.43,0.5208

@@ -21,14 +21,14 @@ logs and results, checks them and pushes them. The SAS login stays on your compu
 | 2 | `src/pipeline/ingest_source_files.sas` | Reads each CSV into the common columns through `config/column_map.csv` |
 | 3 | `src/pipeline/load_staging.sas` | Builds the shared claim, member and provider tables in `data/processed/staging/` |
 | 4 | `src/pipeline/build_kpi_tables.sas` | Builds the KPI and chart tables in `data/processed/kpi/` |
-| 5 | `src/pipeline/export_results.sas` | Writes the tables that are committed to `results/data/<client_id>/` |
-| 6 | `src/pipeline/load_star_schema.sas` | Builds and checks the star schema in `data/processed/dw/` |
+| 5 | `src/pipeline/score_high_cost_members.sas` | Fits and tests the high-cost model for each client |
+| 6 | `src/pipeline/export_results.sas` | Writes the tables that are committed to `results/data/<client_id>/` |
+| 7 | `src/pipeline/load_star_schema.sas` | Builds and checks the star schema in `data/processed/dw/` |
 
 ## Planned, Not Built
 
 | Step | Program |
 | --- | --- |
-| 7 | `score_high_cost_members.sas` |
 | 8 | The workbook and the published dashboard, drawn by CI from `results/data/` |
 
 ## The Kaggle Download
@@ -70,6 +70,22 @@ provider IDs must be numbers for now.
   which neither Kaggle file has.
 - The run stops if a KPI table's claims or paid total differ from the staged claims, so a claim
   lost or doubled in a join cannot go unnoticed.
+
+## The High-Cost Model
+
+`PROC LOGISTIC` predicts which members are in the top 10% by paid total, from age, region and network.
+
+- A fifth of the members, taken from both classes with a fixed seed, is held back. The scores come
+  only from them, and a second run gives the same scores.
+- Both classes weigh the same in training, because only 10% of members are high-cost.
+- A region needs 100 training members. Smaller ones are grouped as `Other`, or join the largest
+  region when that group is too small as well.
+- A column with one value is left out. The log lists the columns used.
+- A client with fewer than 55 high-cost members gets no model and blank scores.
+
+Read the scores together. Calling nobody high-cost is already 90% accurate, so look at sensitivity,
+the share of high-cost members found, and AUC, where 0.5 is guessing and 1 is perfect. Predictions
+for single members are never saved.
 
 ## The Star Schema
 
