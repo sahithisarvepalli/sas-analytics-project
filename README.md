@@ -16,7 +16,7 @@ and are never committed.
 
 | Part | State |
 | --- | --- |
-| Kaggle download, CI checks, dev container, `make sas-run` | Written; first SAS OnDemand run pending |
+| Kaggle download, CI checks, dev container, `make sas-run` | Working; logs in `results/logs/` |
 | KPI files, star schema, high-cost model, dashboard | Planned |
 
 ## Quick Start
