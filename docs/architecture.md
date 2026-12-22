@@ -111,8 +111,11 @@ every claim has its member, provider and date. A failed run keeps the last good 
 ## The Site
 
 `make site` writes `site/`, which is never committed. Open `site/index.html` in a browser. Each client
-has one page with six reports, and an Excel workbook with one sheet per result file.
+has one page with up to six reports, and an Excel workbook with one sheet per result file.
 
+- A report, column or sheet that holds only a default value, such as `Z00` or in network, is left
+  out, and the page says so. `config/column_map.csv` shows which columns a client's file really has.
+- Amounts carry the source file's own name, such as `Billing Amount`. SAS calls them `paid_amount`.
 - Every number is read from `results/data/`. Python formats and draws it, and calculates nothing.
 - `.github/workflows/publish-site.yml` publishes to GitHub Pages when results, config or the page
   change on `main`, and only after `make validate` passes. In the repo settings, **Pages > Source**
