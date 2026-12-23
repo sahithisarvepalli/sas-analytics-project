@@ -2,9 +2,25 @@
 
 What this project does and why, for someone who has never seen SAS.
 
-Read [Start here](https://github.com/sahithisarvepalli/sahithisarvepalli/blob/main/docs/start-here.md)
-first. It explains claims, joins, star schemas, model scores, Git and CI, which this guide uses without
-explaining them again.
+## Words to Know First
+
+| Word | Meaning |
+| --- | --- |
+| Claim | One request to an insurer to pay for care, such as a doctor's visit |
+| Member, provider | The insured person, and the doctor or hospital that gave the care |
+| In network | The doctor or hospital has a price agreement with the insurer |
+| Pipeline | Steps that turn raw files into results, the same way every time |
+| Key | The column that identifies a row, such as a claim number |
+| Join | Looking up a row of one table in another, such as a claim's member to find the region |
+| KPI | A number people watch, such as the average amount per claim |
+| Star schema | Tables arranged for reports: a fact table of claims in the middle, with who, where and when around it |
+| AUC | How well a model ranks people. 0.5 is a coin toss and 1 is perfect |
+| Branch, pull request, merge | A separate copy of the code to work on, a request to add it to `main`, and adding it |
+| CI | GitHub checks every change by itself |
+| Dev container | A ready-made setup that opens in VS Code, with every tool installed |
+
+Joins are where totals go wrong most often. If a member is listed twice, their claims count twice. If a
+member is missing, their claims vanish. Neither gives an error, so this project checks the totals.
 
 On this page:
 
