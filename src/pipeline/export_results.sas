@@ -11,26 +11,26 @@ Usage:   Runs after score_high_cost_members.sas in run_pipeline.sas.
 %include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
 
 %macro export_results();
-  %local i j tables table file by_kpis by_monthly by_loss_ratio by_network_summary
+  %local i j tables table file by_kpis by_monthly by_paid_to_billed by_network_summary
          by_diagnosis_summary by_dash_headline by_dash_monthly by_dash_region_network
-         by_dash_loss_ratio_region by_model_evaluation;
+         by_dash_paid_to_billed_region by_model_evaluation;
   /* What each table is grouped by, outermost first. The others have one row. */
   %let by_kpis = member_region in_network age_band;
   %let by_monthly = month member_region in_network;
-  %let by_loss_ratio = member_region in_network;
+  %let by_paid_to_billed = member_region in_network;
   %let by_network_summary = in_network;
   %let by_diagnosis_summary = diagnosis_code;
   %let by_dash_monthly = month;
   %let by_dash_region_network = member_region in_network;
-  %let by_dash_loss_ratio_region = member_region;
+  %let by_dash_paid_to_billed_region = member_region;
 
   %do i = 1 %to &N_CLIENTS.;
     %let tables = network_summary diagnosis_summary dash_headline dash_monthly
-                  dash_region_network dash_loss_ratio_region model_evaluation;
+                  dash_region_network dash_paid_to_billed_region model_evaluation;
     /* A region with one claim would show that claim's amount, so the full
        region tables are written only where config/datasets.csv says all. */
-    %if "&&region_detail&i." = "all" %then %let tables = kpis monthly loss_ratio &tables.;
-    %else %put NOTE: [export_results] &&client_id&i.: kpis monthly and loss_ratio stay in SAS OnDemand.;
+    %if "&&region_detail&i." = "all" %then %let tables = kpis monthly paid_to_billed &tables.;
+    %else %put NOTE: [export_results] &&client_id&i.: kpis monthly and paid_to_billed stay in SAS OnDemand.;
 
     %make_folders(root=&PROJECT_ROOT., path=results/data/&&client_id&i.)
     %do j = 1 %to %sysfunc(countw(&tables.));

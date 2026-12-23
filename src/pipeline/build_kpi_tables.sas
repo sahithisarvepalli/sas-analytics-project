@@ -18,8 +18,8 @@ Usage:   Runs after load_star_schema.sas in run_pipeline.sas. The tables are
   %make_folders(root=&PROJECT_ROOT., path=data/processed/kpi)
   libname kpi "&PROJECT_ROOT./data/processed/kpi";
   proc copy in=work out=kpi memtype=data;
-    select kpis monthly loss_ratio network_summary diagnosis_summary
-           dash_headline dash_monthly dash_region_network dash_loss_ratio_region;
+    select kpis monthly paid_to_billed network_summary diagnosis_summary
+           dash_headline dash_monthly dash_region_network dash_paid_to_billed_region;
   run;
   quit;
 

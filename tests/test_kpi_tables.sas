@@ -64,8 +64,8 @@ proc sql noprint;
   select case when age_band = ' ' then 'blank' else age_band end, paid_total
     into :BANDS separated by ' ', :IGNORED separated by ' '
     from work.kpis where client_id = 'a' order by paid_total;
-  select catx(' ', in_network, put(loss_ratio_pct, 8.2)) into :RATIOS separated by ' '
-    from work.loss_ratio where client_id = 'a' and member_region = 'East';
+  select catx(' ', in_network, put(paid_to_billed_pct, 8.2)) into :RATIOS separated by ' '
+    from work.paid_to_billed where client_id = 'a' and member_region = 'East';
   select catx(' ', client_id, in_network, put(utilization_pct, 8.2)) into :SHARES separated by ' '
     from work.network_summary;
   select catx(' ', put(month, yymmdd10.), claims) into :MONTHS separated by ' '
@@ -73,7 +73,7 @@ proc sql noprint;
 quit;
 %expect(case=2 band edges belong to the lower band and age 0 has none, actual=&BANDS.,
         expected=46-60 blank 60+ 0-18 19-30)
-%expect(case=3 loss ratio is a ratio of sums and missing without billing, actual=&RATIOS.,
+%expect(case=3 paid-to-billed is a ratio of sums and missing without billing, actual=&RATIOS.,
         expected=False . True 27.50)
 %expect(case=4 network shares add up per client, actual=&SHARES.,
         expected=a False 20.00 a True 80.00 b True 100.00)
@@ -81,9 +81,9 @@ quit;
         expected=2023-01-01 1 2023-02-01 4)
 
 /* A bar stands in for the comma and # for the quote, which %expect cannot take. */
-%write_csv(data=work.loss_ratio, client=a, path=&TEST_DIR./loss_ratio.csv)
+%write_csv(data=work.paid_to_billed, client=a, path=&TEST_DIR./paid_to_billed.csv)
 data _null_;
-  infile "&TEST_DIR./loss_ratio.csv" truncover;
+  infile "&TEST_DIR./paid_to_billed.csv" truncover;
   input line $char200.;
   if _n_ = 4 then call symputx('CSV_LINE', translate(line, '|#', ',"'));
 run;
