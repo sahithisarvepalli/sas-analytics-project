@@ -1,0 +1,5 @@
+member_region,in_network,claims,billed_total,allowed_total,paid_total,paid_to_billed_pct,allowed_ratio_pct
+northeast,True,324,0.00,0.00,4343668.64,,
+northwest,True,325,0.00,0.00,4035711.93,,
+southeast,True,364,0.00,0.00,5363689.80,,
+southwest,True,325,0.00,0.00,4012754.82,,

@@ -1,10 +1,10 @@
 NOTE: PROCEDURE PRINTTO used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
-NOTE: [save_log] START tests/test_star_schema commit=d6c5abdf76fc6d7dfe92b3e530749511982da192 sas=9.04.01M9P060525
+NOTE: [save_log] START tests/test_star_schema commit=8826fdcec7deaa6becb96e1908937d5dcab69491 sas=9.04.01M9P060525
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       cpu time            0.00 seconds
@@ -13,8 +13,8 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: [save_log] SOURCE tests/test_star_schema.sas sha256=02da675602862bbed9f89bc91f581ee6182468913b776413dac59381c77b1f3b
 NOTE: [save_log] SOURCE ondemand/save_logs.sas sha256=50f616a82a29648db245f61fee1f667adb8904b4a07b650121463833f994da5a
-NOTE: [save_log] SOURCE src/pipeline/build_kpi_tables.sas sha256=2093f587546ab037db67acfcaff861920e2a83a4682e524d7ddf526cf4557ed8
-NOTE: [save_log] SOURCE src/pipeline/export_results.sas sha256=131f2ac1f5f44668b8885ffe9f3588640b7fd058817ec315580e7dbfbe54ffca
+NOTE: [save_log] SOURCE src/pipeline/build_kpi_tables.sas sha256=7274f902cf096c2c44542578a4c425aa6959abafadc0d833ed0a60d3e20ad55d
+NOTE: [save_log] SOURCE src/pipeline/export_results.sas sha256=cd601e8d48cac8b2d2c58fe04f3b94734a7a44432723720b38a5dd4afb81f5ed
 NOTE: [save_log] SOURCE src/pipeline/fetch_kaggle_data.sas sha256=bb3b670a480a9f68e958911beb2063a2f16e079b3206f5c6354061a06c836c38
 NOTE: [save_log] SOURCE src/pipeline/ingest_source_files.sas sha256=ef3c4c8278522d7ec80138d9c9991fff77a36c92a77e84ec134205f63e45ad47
 NOTE: [save_log] SOURCE src/pipeline/load_staging.sas sha256=fd624073d1032214abf7ae492ebf0e6ca0ebb48d41b6f26ea9208e5927d58467
@@ -41,23 +41,23 @@ NOTE: [save_log] SOURCE src/macros/read_kaggle_login.sas sha256=08a2ac973c02b756
 NOTE: [save_log] SOURCE src/macros/read_mapped_csv.sas sha256=b12a98c5b67202211c40ab1b8b7135ccad7957a03ab6dc687947c95ccc08401f
 NOTE: [save_log] SOURCE src/macros/replace_star_schema.sas sha256=44141ff09f0d620b4acaa709ee789d1d678760bfb6eeab4621955fcc13657f51
 NOTE: [save_log] SOURCE src/macros/stage_client.sas sha256=e4b4af68cbe98348fbacc221b1df3033609c0f9a4d82424e6ac905a5a89d0198
-NOTE: [save_log] SOURCE src/macros/summarize_claims.sas sha256=b22570f1ec30fbf3c6da9b6eb2c29ccb0cee17578a1e3a8555c5c7889499d9ac
+NOTE: [save_log] SOURCE src/macros/summarize_claims.sas sha256=2d7489e69c8d537575a8e0b65188cc7bf5a32f57f08ef73a6a62166e200b575f
 NOTE: [save_log] SOURCE src/macros/write_csv.sas sha256=6c1fb0d4be24c89d2e4713368eccc4743926d7d384a4da9f29ac25be7588507c
 NOTE: [save_log] SOURCE config/column_map.csv sha256=a445a5824d28279b75ac23441dbb88732e64d5666275acc16e747b5c700b0675
 NOTE: [save_log] SOURCE config/datasets.csv sha256=60e4c07baa79a4d5dc5e01d11367e36bf21b3d7ff8d0fe2b5f4f3ab594108dfa
 NOTE: DATA statement used (Total process time):
       real time           0.01 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
-NOTE: [pipeline_config] PROJECT_ROOT=~/sas-analytics-run RUN_DATE=2026-12-22 status=OK
+NOTE: [pipeline_config] PROJECT_ROOT=~/sas-analytics-run RUN_DATE=2026-12-23 status=OK
 
 NOTE: The data set WORK.T_MEMBER has 2 observations and 6 variables.
 NOTE: The data set WORK.T_PROVIDER has 2 observations and 5 variables.
 NOTE: The data set WORK.T_CLAIM has 2 observations and 11 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Format AGE_BAND is already on the library WORK.FORMATS.
@@ -76,7 +76,7 @@ NOTE: Table WORK.FACT_CLAIMS created, with 2 rows and 11 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -97,7 +97,7 @@ NOTE: PROCEDURE SQL used (Total process time):
 NOTE: [test_star_schema] PASS 1 clients can share IDs
 NOTE: Libref T_SAVED was successfully assigned as follows: 
       Engine:        V9 
-      Physical Name: /saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/saved
+      Physical Name: /saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/saved
 
 NOTE: Copying WORK.FACT_CLAIMS to T_SAVED.FACT_CLAIMS (memtype=DATA).
 NOTE: There were 2 observations read from the data set WORK.FACT_CLAIMS.
@@ -116,7 +116,7 @@ NOTE: There were 7 observations read from the data set WORK.DW_CHECKS.
 NOTE: The data set T_SAVED.DW_CHECKS has 7 observations and 2 variables.
 NOTE: PROCEDURE COPY used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
@@ -131,7 +131,7 @@ NOTE: There were 2 observations read from the data set WORK.T_CLAIM.
 NOTE: The data set WORK.T_BROKEN has 2 observations and 11 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: Format AGE_BAND is already on the library WORK.FORMATS.
@@ -150,14 +150,14 @@ NOTE: Table WORK.FACT_CLAIMS created, with 2 rows and 11 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
 NOTE: The data set WORK.DIM_DATE has 5538 observations and 6 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: Table WORK.DW_CHECKS created, with 7 rows and 2 columns.
@@ -201,7 +201,7 @@ NOTE: Table WORK.FACT_CLAIMS created, with 2 rows and 11 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.02 seconds
+      cpu time            0.01 seconds
       
 
 
