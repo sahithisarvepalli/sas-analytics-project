@@ -61,6 +61,7 @@ and are never committed.
 
 | Guide | Read it for |
 | --- | --- |
+| [Beginner guide](docs/beginner-guide.md) | New here? The whole project from the basics, following one claim through every step |
 | [First run](docs/first-run.md) | Every step from a fresh computer to a passing SAS run |
 | [Add or update a dataset](docs/add-or-update-a-dataset.md) | What to put in `config/`, and where to find it |
 | [Contributing](CONTRIBUTING.md) | Branches, commits, pull requests, when to run SAS again |
