@@ -4,7 +4,7 @@ NOTE: PROCEDURE PRINTTO used (Total process time):
       
 
 
-NOTE: [save_log] START tests/test_fetch_macros commit=d6c5abdf76fc6d7dfe92b3e530749511982da192 sas=9.04.01M9P060525
+NOTE: [save_log] START tests/test_fetch_macros commit=8826fdcec7deaa6becb96e1908937d5dcab69491 sas=9.04.01M9P060525
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       cpu time            0.00 seconds
@@ -13,8 +13,8 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: [save_log] SOURCE tests/test_fetch_macros.sas sha256=19b13142efe63749e00234e75b9d0d23d648a32b53de97a80e2842f04443d41c
 NOTE: [save_log] SOURCE ondemand/save_logs.sas sha256=50f616a82a29648db245f61fee1f667adb8904b4a07b650121463833f994da5a
-NOTE: [save_log] SOURCE src/pipeline/build_kpi_tables.sas sha256=2093f587546ab037db67acfcaff861920e2a83a4682e524d7ddf526cf4557ed8
-NOTE: [save_log] SOURCE src/pipeline/export_results.sas sha256=131f2ac1f5f44668b8885ffe9f3588640b7fd058817ec315580e7dbfbe54ffca
+NOTE: [save_log] SOURCE src/pipeline/build_kpi_tables.sas sha256=7274f902cf096c2c44542578a4c425aa6959abafadc0d833ed0a60d3e20ad55d
+NOTE: [save_log] SOURCE src/pipeline/export_results.sas sha256=cd601e8d48cac8b2d2c58fe04f3b94734a7a44432723720b38a5dd4afb81f5ed
 NOTE: [save_log] SOURCE src/pipeline/fetch_kaggle_data.sas sha256=bb3b670a480a9f68e958911beb2063a2f16e079b3206f5c6354061a06c836c38
 NOTE: [save_log] SOURCE src/pipeline/ingest_source_files.sas sha256=ef3c4c8278522d7ec80138d9c9991fff77a36c92a77e84ec134205f63e45ad47
 NOTE: [save_log] SOURCE src/pipeline/load_staging.sas sha256=fd624073d1032214abf7ae492ebf0e6ca0ebb48d41b6f26ea9208e5927d58467
@@ -41,19 +41,19 @@ NOTE: [save_log] SOURCE src/macros/read_kaggle_login.sas sha256=08a2ac973c02b756
 NOTE: [save_log] SOURCE src/macros/read_mapped_csv.sas sha256=b12a98c5b67202211c40ab1b8b7135ccad7957a03ab6dc687947c95ccc08401f
 NOTE: [save_log] SOURCE src/macros/replace_star_schema.sas sha256=44141ff09f0d620b4acaa709ee789d1d678760bfb6eeab4621955fcc13657f51
 NOTE: [save_log] SOURCE src/macros/stage_client.sas sha256=e4b4af68cbe98348fbacc221b1df3033609c0f9a4d82424e6ac905a5a89d0198
-NOTE: [save_log] SOURCE src/macros/summarize_claims.sas sha256=b22570f1ec30fbf3c6da9b6eb2c29ccb0cee17578a1e3a8555c5c7889499d9ac
+NOTE: [save_log] SOURCE src/macros/summarize_claims.sas sha256=2d7489e69c8d537575a8e0b65188cc7bf5a32f57f08ef73a6a62166e200b575f
 NOTE: [save_log] SOURCE src/macros/write_csv.sas sha256=6c1fb0d4be24c89d2e4713368eccc4743926d7d384a4da9f29ac25be7588507c
 NOTE: [save_log] SOURCE config/column_map.csv sha256=a445a5824d28279b75ac23441dbb88732e64d5666275acc16e747b5c700b0675
 NOTE: [save_log] SOURCE config/datasets.csv sha256=60e4c07baa79a4d5dc5e01d11367e36bf21b3d7ff8d0fe2b5f4f3ab594108dfa
 NOTE: DATA statement used (Total process time):
-      real time           0.02 seconds
+      real time           0.01 seconds
       cpu time            0.01 seconds
       
 
-NOTE: [pipeline_config] PROJECT_ROOT=~/sas-analytics-run RUN_DATE=2026-12-22 status=OK
+NOTE: [pipeline_config] PROJECT_ROOT=~/sas-analytics-run RUN_DATE=2026-12-23 status=OK
 
 NOTE: The file _TZIP is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/test_fetch.zip,
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/test_fetch.zip,
       Member Name=inner/sample.csv
 
 NOTE: 3 records were written to the file _TZIP.
@@ -68,41 +68,41 @@ NOTE: Fileref _TZIP has been deassigned.
 
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Fileref _XZIP has been deassigned.
 
 NOTE: The infile _XIN is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/test_fetch.zip,
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/test_fetch.zip,
       Member Name=inner/sample.csv,Size=79,
       Compressed Size=80,CRC-32=5425C704,
-      Date/Time=12-22-2026 14:51:42
+      Date/Time=12-23-2026 10:48:42
 
 NOTE: UNBUFFERED is the default with RECFM=N.
 NOTE: The file _XOUT is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/sample.csv,
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/sample.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43
+      Last Modified=23Dec2026:10:48:43
 
 NOTE: 1 record was read from the infile _XIN.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: Fileref _XIN has been deassigned.
 NOTE: Fileref _XOUT has been deassigned.
 
-NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/sample.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/sample.csv,
+NOTE: The infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/sample.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/sample.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43,
+      Last Modified=23Dec2026:10:48:43,
       File Size (bytes)=79
 
-NOTE: 3 records were read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/sample.csv".
+NOTE: 3 records were read from the infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/sample.csv".
       The minimum record length was 16.
       The maximum record length was 33.
 NOTE: DATA statement used (Total process time):
@@ -112,31 +112,31 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: [test_fetch_macros] PASS 1 a CSV inside a zip folder is extracted and passes
 
-NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/sample.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/sample.csv,
+NOTE: The infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/sample.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/sample.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43,
+      Last Modified=23Dec2026:10:48:43,
       File Size (bytes)=79
 
-NOTE: 3 records were read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/sample.csv".
+NOTE: 3 records were read from the infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/sample.csv".
       The minimum record length was 16.
       The maximum record length was 33.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: [test_fetch_macros] PASS 2 missing column is named
 
-NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/sample.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/sample.csv,
+NOTE: The infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/sample.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/sample.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43,
+      Last Modified=23Dec2026:10:48:43,
       File Size (bytes)=79
 
-NOTE: 3 records were read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/sample.csv".
+NOTE: 3 records were read from the infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/sample.csv".
       The minimum record length was 16.
       The maximum record length was 33.
 NOTE: DATA statement used (Total process time):
@@ -146,19 +146,19 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: [test_fetch_macros] PASS 3 wrong row count is reported
 
-NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/sample.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/sample.csv,
+NOTE: The infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/sample.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/sample.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43,
+      Last Modified=23Dec2026:10:48:43,
       File Size (bytes)=79
 
-NOTE: 3 records were read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/sample.csv".
+NOTE: 3 records were read from the infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/sample.csv".
       The minimum record length was 16.
       The maximum record length was 33.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: [test_fetch_macros] PASS 4 a changed file is reported
@@ -171,24 +171,24 @@ NOTE: DATA statement used (Total process time):
 NOTE: Fileref _XZIP has been deassigned.
 NOTE: [test_fetch_macros] PASS 5 absent member is reported
 
-NOTE: The file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/login.json" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/login.json,
+NOTE: The file "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/login.json" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/login.json,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43
+      Last Modified=23Dec2026:10:48:43
 
-NOTE: 1 record was written to the file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/login.json".
+NOTE: 1 record was written to the file "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/login.json".
       The minimum record length was 31.
       The maximum record length was 31.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: JSON data is only read once.  To read the JSON again, reassign the JSON LIBNAME.
 NOTE: Libref _KGLOGIN was successfully assigned as follows: 
       Engine:        JSON 
-      Physical Name: /saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/login.json
+      Physical Name: /saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/login.json
 
 NOTE: There were 1 observations read from the data set _KGLOGIN.ROOT.
 NOTE: The data set WORK.TEST_LOGIN has 1 observations and 1 variables.
@@ -202,18 +202,18 @@ NOTE: Libref _KGLOGIN has been deassigned.
 NOTE: There were 1 observations read from the data set WORK.TEST_LOGIN.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: [test_fetch_macros] PASS 6 key becomes a Basic header
 
-NOTE: The file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/login.json" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/login.json,
+NOTE: The file "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/login.json" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/login.json,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43
+      Last Modified=23Dec2026:10:48:43
 
-NOTE: 1 record was written to the file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/login.json".
+NOTE: 1 record was written to the file "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/login.json".
       The minimum record length was 37.
       The maximum record length was 37.
 NOTE: DATA statement used (Total process time):
@@ -224,7 +224,7 @@ NOTE: DATA statement used (Total process time):
 NOTE: JSON data is only read once.  To read the JSON again, reassign the JSON LIBNAME.
 NOTE: Libref _KGLOGIN was successfully assigned as follows: 
       Engine:        JSON 
-      Physical Name: /saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/login.json
+      Physical Name: /saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/login.json
 
 NOTE: There were 1 observations read from the data set _KGLOGIN.ROOT.
 NOTE: The data set WORK.TEST_LOGIN has 1 observations and 1 variables.

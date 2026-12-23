@@ -34,13 +34,13 @@ NOTE: [run_pipeline] DONE. All steps passed for RUN_DATE=<date>.
 | --- | --- | --- |
 | `kpis.csv` | `age_band`, `member_region`, `in_network`, `claims`, `paid_total`, `paid_avg` | `region_detail` = `all` |
 | `monthly.csv` | `month`, `member_region`, `in_network`, `claims`, `paid_total` | `region_detail` = `all` |
-| `loss_ratio.csv` | `member_region`, `in_network`, `claims`, `billed_total`, `allowed_total`, `paid_total`, `loss_ratio_pct`, `allowed_ratio_pct` | `region_detail` = `all` |
+| `paid_to_billed.csv` | `member_region`, `in_network`, `claims`, `billed_total`, `allowed_total`, `paid_total`, `paid_to_billed_pct`, `allowed_ratio_pct` | `region_detail` = `all` |
 | `network_summary.csv` | `in_network`, `claims`, `paid_total`, `paid_avg`, `utilization_pct` | Every client |
 | `diagnosis_summary.csv` | `diagnosis_code`, `claims`, `paid_total`, `paid_avg`, `billed_total` | Every client |
 | `dash_headline.csv` | `claims`, `paid_total`, `paid_avg` | Every client |
 | `dash_monthly.csv` | `month`, `claims`, `paid_total` | Every client |
 | `dash_region_network.csv` | `member_region`, `in_network`, `claims`, `paid_total` | Every client, top 10 regions |
-| `dash_loss_ratio_region.csv` | `member_region`, `claims`, `billed_total`, `allowed_total`, `paid_total`, `loss_ratio_pct` | Every client, top 10 regions |
+| `dash_paid_to_billed_region.csv` | `member_region`, `claims`, `billed_total`, `allowed_total`, `paid_total`, `paid_to_billed_pct` | Every client, top 10 regions |
 | `model_evaluation.csv` | `claims`, `train_members`, `test_members`, `accuracy_pct`, `sensitivity_pct`, `specificity_pct`, `auc` | Every client, one row |
 
 The `dash_` files feed the charts, so CI never has to sum anything. The top 10 regions are

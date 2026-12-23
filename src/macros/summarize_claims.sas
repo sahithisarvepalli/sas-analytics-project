@@ -4,9 +4,9 @@ Purpose: Summarize staged claims into the KPI tables, one set of rows per
 Inputs:  claims=, members=, providers= the fact table and the member and
          provider dimensions from build_star_schema.sas, with one or more
          clients in them.
-Outputs: In WORK: KPIS, MONTHLY, LOSS_RATIO, NETWORK_SUMMARY and
+Outputs: In WORK: KPIS, MONTHLY, PAID_TO_BILLED, NETWORK_SUMMARY and
          DIAGNOSIS_SUMMARY, then the chart tables DASH_HEADLINE,
-         DASH_MONTHLY, DASH_REGION_NETWORK and DASH_LOSS_RATIO_REGION.
+         DASH_MONTHLY, DASH_REGION_NETWORK and DASH_PAID_TO_BILLED_REGION.
          Global KPI_PROBLEM (blank when every table adds up to the claims).
 Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
                            providers=dw.dim_provider)
@@ -47,7 +47,7 @@ Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
 
     /* REMEMBER: a ratio of sums, not a mean of each claim's ratio, or a small
        claim would count as much as a large one. */
-    create table work.loss_ratio as
+    create table work.paid_to_billed as
       select client_id, member_region, in_network,
              count(*) as claims format=12.,
              round(sum(billed_amount), 0.01) as billed_total format=20.2,
@@ -55,7 +55,7 @@ Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
              round(sum(paid_amount), 0.01) as paid_total format=20.2,
              case when sum(billed_amount) > 0
                then round(sum(paid_amount) / sum(billed_amount) * 100, 0.01)
-               else . end as loss_ratio_pct format=12.2,
+               else . end as paid_to_billed_pct format=12.2,
              case when sum(billed_amount) > 0
                then round(sum(allowed_amount) / sum(billed_amount) * 100, 0.01)
                else . end as allowed_ratio_pct format=12.2
@@ -114,14 +114,14 @@ Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
              round(sum(paid_amount), 0.01) as paid_total format=20.2,
              case when sum(billed_amount) > 0
                then round(sum(paid_amount) / sum(billed_amount) * 100, 0.01)
-               else . end as loss_ratio_pct format=12.2
+               else . end as paid_to_billed_pct format=12.2
       from work._claims
       group by client_id, member_region
       order by 1, 6 desc, 2;
   quit;
 
   /* The charts show the 10 regions with the highest paid total. */
-  data work.dash_loss_ratio_region;
+  data work.dash_paid_to_billed_region;
     set work._regions;
     by client_id;
     if first.client_id then region_rank = 0;
@@ -130,12 +130,12 @@ Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
     drop region_rank;
   run;
 
-  %let tables = kpis monthly loss_ratio network_summary diagnosis_summary;
+  %let tables = kpis monthly paid_to_billed network_summary diagnosis_summary;
   proc sql noprint;
     create table work.dash_region_network as
       select l.client_id, l.member_region, l.in_network, l.claims, l.paid_total
-      from work.loss_ratio as l
-        inner join work.dash_loss_ratio_region as r
+      from work.paid_to_billed as l
+        inner join work.dash_paid_to_billed_region as r
           on l.client_id = r.client_id and l.member_region = r.member_region
       order by l.client_id, l.member_region, l.in_network;
 

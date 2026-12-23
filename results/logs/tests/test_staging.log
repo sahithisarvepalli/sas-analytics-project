@@ -4,17 +4,17 @@ NOTE: PROCEDURE PRINTTO used (Total process time):
       
 
 
-NOTE: [save_log] START tests/test_staging commit=d6c5abdf76fc6d7dfe92b3e530749511982da192 sas=9.04.01M9P060525
+NOTE: [save_log] START tests/test_staging commit=8826fdcec7deaa6becb96e1908937d5dcab69491 sas=9.04.01M9P060525
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
 NOTE: [save_log] SOURCE tests/test_staging.sas sha256=305c5c7b0f668639f0a1a648792e54c2a9fe7a0571c0879514281edb2199bb88
 NOTE: [save_log] SOURCE ondemand/save_logs.sas sha256=50f616a82a29648db245f61fee1f667adb8904b4a07b650121463833f994da5a
-NOTE: [save_log] SOURCE src/pipeline/build_kpi_tables.sas sha256=2093f587546ab037db67acfcaff861920e2a83a4682e524d7ddf526cf4557ed8
-NOTE: [save_log] SOURCE src/pipeline/export_results.sas sha256=131f2ac1f5f44668b8885ffe9f3588640b7fd058817ec315580e7dbfbe54ffca
+NOTE: [save_log] SOURCE src/pipeline/build_kpi_tables.sas sha256=7274f902cf096c2c44542578a4c425aa6959abafadc0d833ed0a60d3e20ad55d
+NOTE: [save_log] SOURCE src/pipeline/export_results.sas sha256=cd601e8d48cac8b2d2c58fe04f3b94734a7a44432723720b38a5dd4afb81f5ed
 NOTE: [save_log] SOURCE src/pipeline/fetch_kaggle_data.sas sha256=bb3b670a480a9f68e958911beb2063a2f16e079b3206f5c6354061a06c836c38
 NOTE: [save_log] SOURCE src/pipeline/ingest_source_files.sas sha256=ef3c4c8278522d7ec80138d9c9991fff77a36c92a77e84ec134205f63e45ad47
 NOTE: [save_log] SOURCE src/pipeline/load_staging.sas sha256=fd624073d1032214abf7ae492ebf0e6ca0ebb48d41b6f26ea9208e5927d58467
@@ -41,7 +41,7 @@ NOTE: [save_log] SOURCE src/macros/read_kaggle_login.sas sha256=08a2ac973c02b756
 NOTE: [save_log] SOURCE src/macros/read_mapped_csv.sas sha256=b12a98c5b67202211c40ab1b8b7135ccad7957a03ab6dc687947c95ccc08401f
 NOTE: [save_log] SOURCE src/macros/replace_star_schema.sas sha256=44141ff09f0d620b4acaa709ee789d1d678760bfb6eeab4621955fcc13657f51
 NOTE: [save_log] SOURCE src/macros/stage_client.sas sha256=e4b4af68cbe98348fbacc221b1df3033609c0f9a4d82424e6ac905a5a89d0198
-NOTE: [save_log] SOURCE src/macros/summarize_claims.sas sha256=b22570f1ec30fbf3c6da9b6eb2c29ccb0cee17578a1e3a8555c5c7889499d9ac
+NOTE: [save_log] SOURCE src/macros/summarize_claims.sas sha256=2d7489e69c8d537575a8e0b65188cc7bf5a32f57f08ef73a6a62166e200b575f
 NOTE: [save_log] SOURCE src/macros/write_csv.sas sha256=6c1fb0d4be24c89d2e4713368eccc4743926d7d384a4da9f29ac25be7588507c
 NOTE: [save_log] SOURCE config/column_map.csv sha256=a445a5824d28279b75ac23441dbb88732e64d5666275acc16e747b5c700b0675
 NOTE: [save_log] SOURCE config/datasets.csv sha256=60e4c07baa79a4d5dc5e01d11367e36bf21b3d7ff8d0fe2b5f4f3ab594108dfa
@@ -50,13 +50,13 @@ NOTE: DATA statement used (Total process time):
       cpu time            0.00 seconds
       
 
-NOTE: [pipeline_config] PROJECT_ROOT=~/sas-analytics-run RUN_DATE=2026-12-22 status=OK
+NOTE: [pipeline_config] PROJECT_ROOT=~/sas-analytics-run RUN_DATE=2026-12-23 status=OK
 
 NOTE: The infile "~/sas-analytics-run/config/datasets.csv" is:
       Filename=~/sas-analytics-run/config/datasets.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:50:16,
+      Last Modified=23Dec2026:10:47:01,
       File Size (bytes)=451
 
 NOTE: 2 records were read from the infile "~/sas-analytics-run/config/datasets.csv".
@@ -65,7 +65,7 @@ NOTE: 2 records were read from the infile "~/sas-analytics-run/config/datasets.c
 NOTE: The data set WORK.DATASETS has 2 observations and 10 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -80,7 +80,7 @@ NOTE: The infile "~/sas-analytics-run/config/column_map.csv" is:
       Filename=~/sas-analytics-run/config/column_map.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:50:14,
+      Last Modified=23Dec2026:10:46:59,
       File Size (bytes)=1051
 
 NOTE: 41 records were read from the infile "~/sas-analytics-run/config/column_map.csv".
@@ -93,13 +93,13 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/edge.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/edge.csv,
+NOTE: The file "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/edge.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/edge.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43
+      Last Modified=23Dec2026:10:48:43
 
-NOTE: 5 records were written to the file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/edge.csv".
+NOTE: 5 records were written to the file "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/edge.csv".
       The minimum record length was 35.
       The maximum record length was 61.
 NOTE: DATA statement used (Total process time):
@@ -108,20 +108,20 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/edge.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/edge.csv,
+NOTE: The infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/edge.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/edge.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43,
+      Last Modified=23Dec2026:10:48:43,
       File Size (bytes)=256
 
-NOTE: 1 record was read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/edge.csv".
+NOTE: 1 record was read from the infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/edge.csv".
       The minimum record length was 57.
       The maximum record length was 57.
 NOTE: The data set WORK._MAP_HEADER has 6 observations and 2 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Table WORK._MAP_COLUMNS created, with 18 rows and 4 columns.
@@ -129,7 +129,7 @@ NOTE: Table WORK._MAP_COLUMNS created, with 18 rows and 4 columns.
 NOTE: No rows were selected.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.01 seconds
-      cpu time            0.03 seconds
+      cpu time            0.02 seconds
       
 
 
@@ -140,14 +140,14 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/edge.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/edge.csv,
+NOTE: The infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/edge.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/edge.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43,
+      Last Modified=23Dec2026:10:48:43,
       File Size (bytes)=256
 
-NOTE: 4 records were read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/edge.csv".
+NOTE: 4 records were read from the infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/edge.csv".
       The minimum record length was 35.
       The maximum record length was 61.
 NOTE: The data set WORK.EDGE_SOURCE has 4 observations and 21 variables.
@@ -176,7 +176,7 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.02 seconds
       
 
 
@@ -184,7 +184,7 @@ NOTE: There were 4 observations read from the data set WORK._STAGE_MEMBERS.
 NOTE: The data set WORK._STAGE_MEMBERS has 4 observations and 8 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -215,7 +215,7 @@ NOTE: Deleting WORK._STAGE_MEMBERS (memtype=DATA).
 NOTE: Deleting WORK._STAGE_PROVIDERS (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -245,13 +245,13 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/ids.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/ids.csv,
+NOTE: The file "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/ids.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/ids.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43
+      Last Modified=23Dec2026:10:48:43
 
-NOTE: 4 records were written to the file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/ids.csv".
+NOTE: 4 records were written to the file "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/ids.csv".
       The minimum record length was 28.
       The maximum record length was 64.
 NOTE: DATA statement used (Total process time):
@@ -260,14 +260,14 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/ids.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/ids.csv,
+NOTE: The infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/ids.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/ids.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43,
+      Last Modified=23Dec2026:10:48:43,
       File Size (bytes)=154
 
-NOTE: 1 record was read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/ids.csv".
+NOTE: 1 record was read from the infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/ids.csv".
       The minimum record length was 64.
       The maximum record length was 64.
 NOTE: The data set WORK._MAP_HEADER has 7 observations and 2 variables.
@@ -292,14 +292,14 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/ids.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/ids.csv,
+NOTE: The infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/ids.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/ids.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43,
+      Last Modified=23Dec2026:10:48:43,
       File Size (bytes)=154
 
-NOTE: 3 records were read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/ids.csv".
+NOTE: 3 records were read from the infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/ids.csv".
       The minimum record length was 28.
       The maximum record length was 30.
 NOTE: The data set WORK.IDS_SOURCE has 3 observations and 21 variables.
@@ -328,7 +328,7 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.02 seconds
       
 
 
@@ -336,7 +336,7 @@ NOTE: There were 3 observations read from the data set WORK._STAGE_MEMBERS.
 NOTE: The data set WORK._STAGE_MEMBERS has 3 observations and 8 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -344,7 +344,7 @@ NOTE: There were 3 observations read from the data set WORK._STAGE_MEMBERS.
 NOTE: The data set WORK.IDS_MEMBER has 2 observations and 7 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -352,7 +352,7 @@ NOTE: There were 3 observations read from the data set WORK._STAGE_PROVIDERS.
 NOTE: The data set WORK._STAGE_PROVIDERS has 3 observations and 6 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -379,13 +379,13 @@ NOTE: PROCEDURE SQL used (Total process time):
 NOTE: [test_staging] PASS 5 a repeated member keeps the first birth date
 NOTE: [test_staging] PASS 6 a repeated provider keeps the first network
 
-NOTE: The file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/bad.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/bad.csv,
+NOTE: The file "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/bad.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/bad.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43
+      Last Modified=23Dec2026:10:48:43
 
-NOTE: 5 records were written to the file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/bad.csv".
+NOTE: 5 records were written to the file "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/bad.csv".
       The minimum record length was 29.
       The maximum record length was 52.
 NOTE: DATA statement used (Total process time):
@@ -394,14 +394,14 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/bad.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/bad.csv,
+NOTE: The infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/bad.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/bad.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43,
+      Last Modified=23Dec2026:10:48:43,
       File Size (bytes)=175
 
-NOTE: 1 record was read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/bad.csv".
+NOTE: 1 record was read from the infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/bad.csv".
       The minimum record length was 52.
       The maximum record length was 52.
 NOTE: The data set WORK._MAP_HEADER has 5 observations and 2 variables.
@@ -426,14 +426,14 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/bad.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/bad.csv,
+NOTE: The infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/bad.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/bad.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43,
+      Last Modified=23Dec2026:10:48:43,
       File Size (bytes)=175
 
-NOTE: 4 records were read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/bad.csv".
+NOTE: 4 records were read from the infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/bad.csv".
       The minimum record length was 29.
       The maximum record length was 31.
 NOTE: The data set WORK.BAD_SOURCE has 4 observations and 21 variables.
@@ -470,7 +470,7 @@ NOTE: There were 4 observations read from the data set WORK._STAGE_MEMBERS.
 NOTE: The data set WORK._STAGE_MEMBERS has 4 observations and 8 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -478,7 +478,7 @@ NOTE: There were 4 observations read from the data set WORK._STAGE_MEMBERS.
 NOTE: The data set WORK.BAD_MEMBER has 4 observations and 7 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -512,13 +512,13 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: [test_staging] PASS 7 every broken rule is listed with its rows
 
-NOTE: The file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/short.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/short.csv,
+NOTE: The file "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/short.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/short.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43
+      Last Modified=23Dec2026:10:48:43
 
-NOTE: 2 records were written to the file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/short.csv".
+NOTE: 2 records were written to the file "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/short.csv".
       The minimum record length was 23.
       The maximum record length was 47.
 NOTE: DATA statement used (Total process time):
@@ -527,14 +527,14 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/short.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/short.csv,
+NOTE: The infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/short.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/short.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43,
+      Last Modified=23Dec2026:10:48:43,
       File Size (bytes)=72
 
-NOTE: 1 record was read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/short.csv".
+NOTE: 1 record was read from the infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/short.csv".
       The minimum record length was 47.
       The maximum record length was 47.
 NOTE: The data set WORK._MAP_HEADER has 5 observations and 2 variables.
@@ -562,7 +562,7 @@ NOTE: Deleting WORK._MAP_HEADER (memtype=DATA).
 NOTE: Deleting WORK._MAP_COLUMNS (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -575,13 +575,13 @@ NOTE: [test_staging] PASS 8 every missing and every new column is listed
 NOTE: [test_staging] PASS 9 a blank run date is refused
 NOTE: [test_staging] PASS 10 smoking is read from the file and unknown without a column
 
-NOTE: The file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/smoker.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/smoker.csv,
+NOTE: The file "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/smoker.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/smoker.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43
+      Last Modified=23Dec2026:10:48:43
 
-NOTE: 3 records were written to the file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/smoker.csv".
+NOTE: 3 records were written to the file "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/smoker.csv".
       The minimum record length was 28.
       The maximum record length was 64.
 NOTE: DATA statement used (Total process time):
@@ -590,14 +590,14 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/smoker.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/smoker.csv,
+NOTE: The infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/smoker.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/smoker.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43,
+      Last Modified=23Dec2026:10:48:43,
       File Size (bytes)=130
 
-NOTE: 1 record was read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/smoker.csv".
+NOTE: 1 record was read from the infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/smoker.csv".
       The minimum record length was 64.
       The maximum record length was 64.
 NOTE: The data set WORK._MAP_HEADER has 7 observations and 2 variables.
@@ -611,7 +611,7 @@ NOTE: Table WORK._MAP_COLUMNS created, with 18 rows and 4 columns.
 NOTE: No rows were selected.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.01 seconds
-      cpu time            0.01 seconds
+      cpu time            0.02 seconds
       
 
 
@@ -622,20 +622,20 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/smoker.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/smoker.csv,
+NOTE: The infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/smoker.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/smoker.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43,
+      Last Modified=23Dec2026:10:48:43,
       File Size (bytes)=130
 
-NOTE: 2 records were read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/smoker.csv".
+NOTE: 2 records were read from the infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/smoker.csv".
       The minimum record length was 28.
       The maximum record length was 35.
 NOTE: The data set WORK.SMOKER_SOURCE has 2 observations and 21 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -653,12 +653,12 @@ NOTE: The data set WORK._STAGE_MEMBERS has 2 observations and 8 variables.
 NOTE: The data set WORK._STAGE_PROVIDERS has 2 observations and 6 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.02 seconds
       
 
 
@@ -690,26 +690,26 @@ NOTE: There were 2 observations read from the data set WORK._STAGE_PROVIDERS.
 NOTE: The data set WORK.SMOKER_PROVIDER has 2 observations and 5 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: Deleting WORK._STAGE_MEMBERS (memtype=DATA).
 NOTE: Deleting WORK._STAGE_PROVIDERS (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: [test_staging] PASS 11 a smoking status that is not yes or no is refused
 NOTE: [test_staging] PASS 12 a member and a provider with two sets of details are counted
 
-NOTE: The file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/twice.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/twice.csv,
+NOTE: The file "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/twice.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/twice.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43
+      Last Modified=23Dec2026:10:48:43
 
-NOTE: 4 records were written to the file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/twice.csv".
+NOTE: 4 records were written to the file "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/twice.csv".
       The minimum record length was 29.
       The maximum record length was 52.
 NOTE: DATA statement used (Total process time):
@@ -718,14 +718,14 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/twice.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/twice.csv,
+NOTE: The infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/twice.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/twice.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43,
+      Last Modified=23Dec2026:10:48:43,
       File Size (bytes)=143
 
-NOTE: 1 record was read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/twice.csv".
+NOTE: 1 record was read from the infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/twice.csv".
       The minimum record length was 52.
       The maximum record length was 52.
 NOTE: The data set WORK._MAP_HEADER has 5 observations and 2 variables.
@@ -750,14 +750,14 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/twice.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/twice.csv,
+NOTE: The infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/twice.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/twice.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43,
+      Last Modified=23Dec2026:10:48:43,
       File Size (bytes)=143
 
-NOTE: 3 records were read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/twice.csv".
+NOTE: 3 records were read from the infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/twice.csv".
       The minimum record length was 29.
       The maximum record length was 29.
 NOTE: The data set WORK.TWICE_SOURCE has 3 observations and 21 variables.
@@ -781,12 +781,12 @@ NOTE: The data set WORK._STAGE_MEMBERS has 3 observations and 8 variables.
 NOTE: The data set WORK._STAGE_PROVIDERS has 3 observations and 6 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -794,7 +794,7 @@ NOTE: There were 3 observations read from the data set WORK._STAGE_MEMBERS.
 NOTE: The data set WORK._STAGE_MEMBERS has 3 observations and 8 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -810,7 +810,7 @@ NOTE: There were 3 observations read from the data set WORK._STAGE_PROVIDERS.
 NOTE: The data set WORK._STAGE_PROVIDERS has 3 observations and 6 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -830,13 +830,13 @@ NOTE: PROCEDURE DATASETS used (Total process time):
 
 NOTE: [test_staging] PASS 13 a repeated row without a claim ID is counted and kept
 
-NOTE: The file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/same_id.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/same_id.csv,
+NOTE: The file "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/same_id.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/same_id.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43
+      Last Modified=23Dec2026:10:48:44
 
-NOTE: 3 records were written to the file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/same_id.csv".
+NOTE: 3 records were written to the file "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/same_id.csv".
       The minimum record length was 28.
       The maximum record length was 64.
 NOTE: DATA statement used (Total process time):
@@ -845,14 +845,14 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/same_id.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/same_id.csv,
+NOTE: The infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/same_id.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/same_id.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43,
+      Last Modified=23Dec2026:10:48:44,
       File Size (bytes)=123
 
-NOTE: 1 record was read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/same_id.csv".
+NOTE: 1 record was read from the infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/same_id.csv".
       The minimum record length was 64.
       The maximum record length was 64.
 NOTE: The data set WORK._MAP_HEADER has 7 observations and 2 variables.
@@ -866,31 +866,31 @@ NOTE: Table WORK._MAP_COLUMNS created, with 18 rows and 4 columns.
 NOTE: No rows were selected.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.01 seconds
-      cpu time            0.01 seconds
+      cpu time            0.02 seconds
       
 
 
 NOTE: There were 18 observations read from the data set WORK._MAP_COLUMNS.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
-NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/same_id.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/same_id.csv,
+NOTE: The infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/same_id.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/same_id.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43,
+      Last Modified=23Dec2026:10:48:44,
       File Size (bytes)=123
 
-NOTE: 2 records were read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/same_id.csv".
+NOTE: 2 records were read from the infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/same_id.csv".
       The minimum record length was 28.
       The maximum record length was 28.
 NOTE: The data set WORK.SAME_SOURCE has 2 observations and 21 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -898,7 +898,7 @@ NOTE: Deleting WORK._MAP_HEADER (memtype=DATA).
 NOTE: Deleting WORK._MAP_COLUMNS (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -913,7 +913,7 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -929,7 +929,7 @@ NOTE: There were 2 observations read from the data set WORK._STAGE_MEMBERS.
 NOTE: The data set WORK.SAME_MEMBER has 1 observations and 7 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -945,25 +945,25 @@ NOTE: There were 2 observations read from the data set WORK._STAGE_PROVIDERS.
 NOTE: The data set WORK.SAME_PROVIDER has 1 observations and 5 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Deleting WORK._STAGE_MEMBERS (memtype=DATA).
 NOTE: Deleting WORK._STAGE_PROVIDERS (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: [test_staging] PASS 14 a repeated claim ID is refused
 
-NOTE: The file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/range.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/range.csv,
+NOTE: The file "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/range.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/range.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43
+      Last Modified=23Dec2026:10:48:44
 
-NOTE: 4 records were written to the file "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/range.csv".
+NOTE: 4 records were written to the file "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/range.csv".
       The minimum record length was 30.
       The maximum record length was 73.
 NOTE: DATA statement used (Total process time):
@@ -972,14 +972,14 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/range.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/range.csv,
+NOTE: The infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/range.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/range.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43,
+      Last Modified=23Dec2026:10:48:44,
       File Size (bytes)=189
 
-NOTE: 1 record was read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/range.csv".
+NOTE: 1 record was read from the infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/range.csv".
       The minimum record length was 52.
       The maximum record length was 52.
 NOTE: The data set WORK._MAP_HEADER has 5 observations and 2 variables.
@@ -1004,20 +1004,20 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/range.csv" is:
-      Filename=/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/range.csv,
+NOTE: The infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/range.csv" is:
+      Filename=/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/range.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=22Dec2026:14:51:43,
+      Last Modified=23Dec2026:10:48:44,
       File Size (bytes)=189
 
-NOTE: 3 records were read from the infile "/saswork/SAS_work09990000A826_odaws01-apse1-2.oda.sas.com/SAS_workAAC50000A826_odaws01-apse1-2.oda.sas.com/range.csv".
+NOTE: 3 records were read from the infile "/saswork/SAS_workF50000019F69_odaws01-apse1-2.oda.sas.com/SAS_workFF7C00019F69_odaws01-apse1-2.oda.sas.com/range.csv".
       The minimum record length was 30.
       The maximum record length was 73.
 NOTE: The data set WORK.RANGE_SOURCE has 3 observations and 21 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -1040,7 +1040,7 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -1079,7 +1079,7 @@ NOTE: Deleting WORK._STAGE_MEMBERS (memtype=DATA).
 NOTE: Deleting WORK._STAGE_PROVIDERS (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 

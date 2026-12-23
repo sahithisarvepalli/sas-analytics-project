@@ -32,7 +32,7 @@ MADE_FROM = {
     "utilization_pct": "in_network",
     "diagnosis_code": "diagnosis_code",
     "billed_total": "billed_amount",
-    "loss_ratio_pct": "billed_amount",
+    "paid_to_billed_pct": "billed_amount",
     "allowed_total": "allowed_amount",
     "allowed_ratio_pct": "allowed_amount",
 }
@@ -40,8 +40,8 @@ MADE_FROM = {
 SUBJECT = {
     "monthly": "month",
     "dash_monthly": "month",
-    "loss_ratio": "loss_ratio_pct",
-    "dash_loss_ratio_region": "loss_ratio_pct",
+    "paid_to_billed": "paid_to_billed_pct",
+    "dash_paid_to_billed_region": "paid_to_billed_pct",
     "network_summary": "in_network",
     "diagnosis_summary": "diagnosis_code",
 }
@@ -112,7 +112,9 @@ class Client:
         if column == "paid_avg":
             return f"Average {self.amount}"
         name = column.removesuffix("_pct").replace("_", " ").capitalize()
-        return {"In network": "Network", "Auc": "AUC"}.get(name, name)
+        return {"In network": "Network", "Auc": "AUC", "Paid to billed": "Paid-to-billed"}.get(
+            name, name
+        )
 
 
 def tiles(client: Client, row: Row, columns: list[str]) -> str:
@@ -242,14 +244,14 @@ def monthly_tab(client: Client) -> str:
     )
 
 
-def loss_ratio_tab(client: Client) -> str:
-    rows = client.rows("dash_loss_ratio_region")
-    known = [r for r in rows if r["loss_ratio_pct"]]
+def paid_to_billed_tab(client: Client) -> str:
+    rows = client.rows("dash_paid_to_billed_region")
+    known = [r for r in rows if r["paid_to_billed_pct"]]
     if not known:
-        text = "No claim has a billed amount, so there is no loss ratio."
+        text = "No claim has a billed amount, so there is no paid-to-billed figure."
         return note(text) + table(client, rows)
     title = f"Paid as a share of billed, by {client.region.lower()}"
-    return bars(client, known, ["member_region"], "loss_ratio_pct", title) + table(client, rows)
+    return bars(client, known, ["member_region"], "paid_to_billed_pct", title) + table(client, rows)
 
 
 def split_tab(client: Client, name: str, column: str, single: str) -> str:
@@ -295,7 +297,7 @@ def model_tab(client: Client) -> str:
 TABS = {
     "KPIs": (kpis_tab, "dash_headline"),
     "Monthly trends": (monthly_tab, "dash_monthly"),
-    "Loss ratio": (loss_ratio_tab, "dash_loss_ratio_region"),
+    "Paid-to-billed": (paid_to_billed_tab, "dash_paid_to_billed_region"),
     "Network": (network_tab, "network_summary"),
     "Diagnosis": (diagnosis_tab, "diagnosis_summary"),
     "Model": (model_tab, "model_evaluation"),

@@ -336,8 +336,8 @@ NOTE: [run_pipeline] DONE. All steps passed for RUN_DATE=2026-12-22.
 - **It does not run every night.** It runs when a person starts it.
 - **It cannot follow a person over time.** The files have no member ID, so each row counts as a new member.
 - **It keeps no history.** Each run rebuilds the tables.
-- **It has no premiums.** The code's "loss ratio" is paid ÷ billed, which is not the usual meaning in
-  insurance. It is blank for both clients, because neither file has billed amounts.
+- **It has no premiums**, so it cannot show a true loss ratio. It has paid-to-billed instead, which is
+  blank for both clients, because neither file has billed amounts.
 - **It is not for commercial use.** SAS OnDemand is for learning.
 
 ## 11. Check Yourself

@@ -4,7 +4,7 @@ NOTE: PROCEDURE PRINTTO used (Total process time):
       
 
 
-NOTE: [save_log] START tests/test_high_cost_model commit=d6c5abdf76fc6d7dfe92b3e530749511982da192 sas=9.04.01M9P060525
+NOTE: [save_log] START tests/test_high_cost_model commit=8826fdcec7deaa6becb96e1908937d5dcab69491 sas=9.04.01M9P060525
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       cpu time            0.00 seconds
@@ -13,8 +13,8 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: [save_log] SOURCE tests/test_high_cost_model.sas sha256=059c0198ef0c24a55c6fd17bf8be35ea7ad452c152b877733b55a7e23626f2b3
 NOTE: [save_log] SOURCE ondemand/save_logs.sas sha256=50f616a82a29648db245f61fee1f667adb8904b4a07b650121463833f994da5a
-NOTE: [save_log] SOURCE src/pipeline/build_kpi_tables.sas sha256=2093f587546ab037db67acfcaff861920e2a83a4682e524d7ddf526cf4557ed8
-NOTE: [save_log] SOURCE src/pipeline/export_results.sas sha256=131f2ac1f5f44668b8885ffe9f3588640b7fd058817ec315580e7dbfbe54ffca
+NOTE: [save_log] SOURCE src/pipeline/build_kpi_tables.sas sha256=7274f902cf096c2c44542578a4c425aa6959abafadc0d833ed0a60d3e20ad55d
+NOTE: [save_log] SOURCE src/pipeline/export_results.sas sha256=cd601e8d48cac8b2d2c58fe04f3b94734a7a44432723720b38a5dd4afb81f5ed
 NOTE: [save_log] SOURCE src/pipeline/fetch_kaggle_data.sas sha256=bb3b670a480a9f68e958911beb2063a2f16e079b3206f5c6354061a06c836c38
 NOTE: [save_log] SOURCE src/pipeline/ingest_source_files.sas sha256=ef3c4c8278522d7ec80138d9c9991fff77a36c92a77e84ec134205f63e45ad47
 NOTE: [save_log] SOURCE src/pipeline/load_staging.sas sha256=fd624073d1032214abf7ae492ebf0e6ca0ebb48d41b6f26ea9208e5927d58467
@@ -41,7 +41,7 @@ NOTE: [save_log] SOURCE src/macros/read_kaggle_login.sas sha256=08a2ac973c02b756
 NOTE: [save_log] SOURCE src/macros/read_mapped_csv.sas sha256=b12a98c5b67202211c40ab1b8b7135ccad7957a03ab6dc687947c95ccc08401f
 NOTE: [save_log] SOURCE src/macros/replace_star_schema.sas sha256=44141ff09f0d620b4acaa709ee789d1d678760bfb6eeab4621955fcc13657f51
 NOTE: [save_log] SOURCE src/macros/stage_client.sas sha256=e4b4af68cbe98348fbacc221b1df3033609c0f9a4d82424e6ac905a5a89d0198
-NOTE: [save_log] SOURCE src/macros/summarize_claims.sas sha256=b22570f1ec30fbf3c6da9b6eb2c29ccb0cee17578a1e3a8555c5c7889499d9ac
+NOTE: [save_log] SOURCE src/macros/summarize_claims.sas sha256=2d7489e69c8d537575a8e0b65188cc7bf5a32f57f08ef73a6a62166e200b575f
 NOTE: [save_log] SOURCE src/macros/write_csv.sas sha256=6c1fb0d4be24c89d2e4713368eccc4743926d7d384a4da9f29ac25be7588507c
 NOTE: [save_log] SOURCE config/column_map.csv sha256=a445a5824d28279b75ac23441dbb88732e64d5666275acc16e747b5c700b0675
 NOTE: [save_log] SOURCE config/datasets.csv sha256=60e4c07baa79a4d5dc5e01d11367e36bf21b3d7ff8d0fe2b5f4f3ab594108dfa
@@ -50,7 +50,7 @@ NOTE: DATA statement used (Total process time):
       cpu time            0.01 seconds
       
 
-NOTE: [pipeline_config] PROJECT_ROOT=~/sas-analytics-run RUN_DATE=2026-12-22 status=OK
+NOTE: [pipeline_config] PROJECT_ROOT=~/sas-analytics-run RUN_DATE=2026-12-23 status=OK
 
 NOTE: The data set WORK.T_VALUES has 5 observations and 1 variables.
 NOTE: DATA statement used (Total process time):
@@ -77,7 +77,7 @@ NOTE: DATA statement used (Total process time):
 NOTE: Deleting WORK._QUANTILE (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: [test_high_cost_model] PASS 1 a percentile between two values is interpolated
@@ -107,7 +107,7 @@ NOTE: DATA statement used (Total process time):
 NOTE: Deleting WORK._QUANTILE (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: [test_high_cost_model] PASS 2 the percentile of one value is that value
@@ -122,7 +122,7 @@ NOTE: DATA statement used (Total process time):
 NOTE: The data set WORK._RANKED has 4 observations and 3 variables.
 NOTE: PROCEDURE RANK used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: Table WORK.T_SCORES created, with 1 rows and 4 columns.
@@ -136,7 +136,7 @@ NOTE: PROCEDURE SQL used (Total process time):
 NOTE: Deleting WORK._RANKED (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
@@ -174,7 +174,7 @@ NOTE: There were 1000 observations read from the data set WORK._MEMBERS.
 NOTE: The data set WORK._QUANTILE has 1000 observations and 1 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -187,7 +187,7 @@ NOTE: DATA statement used (Total process time):
 NOTE: Deleting WORK._QUANTILE (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -215,7 +215,7 @@ NOTE: PROCEDURE SORT used (Total process time):
 NOTE: The data set WORK._SPLIT has 1000 observations and 11 variables.
 NOTE: PROCEDURE SURVEYSELECT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Table WORK._REGIONS created, with 3 rows and 2 columns.
@@ -227,13 +227,13 @@ NOTE: Table WORK._CLASS_SIZES created, with 2 rows and 2 columns.
 NOTE: Table WORK._TRAIN created, with 800 rows and 8 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.02 seconds
-      cpu time            0.03 seconds
+      real time           0.01 seconds
+      cpu time            0.02 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
@@ -259,7 +259,7 @@ NOTE: There were 800 observations read from the data set WORK._TRAIN.
 NOTE: The data set WORK._SCORED has 200 observations and 11 variables.
 NOTE: PROCEDURE LOGISTIC used (Total process time):
       real time           0.00 seconds
-      cpu time            0.02 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
@@ -278,7 +278,7 @@ NOTE: Table WORK._SCORES created, with 1 rows and 4 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -292,7 +292,7 @@ NOTE: Table WORK.T_EVALUATION created, with 1 rows and 7 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -306,7 +306,7 @@ NOTE: Deleting WORK._SCORED (memtype=DATA).
 NOTE: Deleting WORK._SCORES (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
@@ -326,7 +326,7 @@ NOTE: There were 1000 observations read from the data set WORK.T_MEMBERS.
 NOTE: The data set WORK.T_MEMBERS has 1000 observations and 7 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Table WORK.T_EVALUATION created, with 1 rows and 7 columns.
@@ -351,7 +351,7 @@ NOTE: There were 1000 observations read from the data set WORK._MEMBERS.
 NOTE: The data set WORK._QUANTILE has 1000 observations and 1 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -385,7 +385,7 @@ NOTE: There were 1000 observations read from the data set WORK._MEMBERS.
 NOTE: The data set WORK._MEMBERS has 1000 observations and 8 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -405,7 +405,7 @@ NOTE: Table WORK._TRAIN created, with 800 rows and 8 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.02 seconds
-      cpu time            0.03 seconds
+      cpu time            0.02 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
@@ -469,7 +469,7 @@ NOTE: Table WORK.T_EVALUATION created, with 1 rows and 7 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -522,7 +522,7 @@ NOTE: There were 500 observations read from the data set WORK._MEMBERS.
 NOTE: The data set WORK._QUANTILE has 500 observations and 1 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -535,7 +535,7 @@ NOTE: DATA statement used (Total process time):
 NOTE: Deleting WORK._QUANTILE (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -543,7 +543,7 @@ NOTE: There were 500 observations read from the data set WORK._MEMBERS.
 NOTE: The data set WORK._MEMBERS has 500 observations and 8 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
@@ -578,7 +578,7 @@ NOTE: There were 1000 observations read from the data set WORK.T_SMOKERS.
 NOTE: The data set WORK._MEMBERS has 1000 observations and 7 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -600,7 +600,7 @@ NOTE: DATA statement used (Total process time):
 NOTE: Deleting WORK._QUANTILE (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -608,7 +608,7 @@ NOTE: There were 1000 observations read from the data set WORK._MEMBERS.
 NOTE: The data set WORK._MEMBERS has 1000 observations and 8 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
@@ -628,7 +628,7 @@ NOTE: PROCEDURE SORT used (Total process time):
 NOTE: The data set WORK._SPLIT has 1000 observations and 11 variables.
 NOTE: PROCEDURE SURVEYSELECT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: Table WORK._REGIONS created, with 3 rows and 2 columns.
@@ -641,12 +641,12 @@ NOTE: Table WORK._TRAIN created, with 800 rows and 8 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.01 seconds
-      cpu time            0.01 seconds
+      cpu time            0.02 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
@@ -705,7 +705,7 @@ NOTE: Table WORK.T_EVALUATION created, with 1 rows and 7 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -724,7 +724,7 @@ NOTE: PROCEDURE DATASETS used (Total process time):
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: [test_high_cost_model] PASS 8 smoking is used and predicts the cost

@@ -65,8 +65,9 @@ it. The high-cost model reads the staged tables, because it needs the exact age.
 [output-contract.md](output-contract.md) lists every table and column.
 
 - Age bands are 0-18, 19-30, 31-45, 46-60 and 60+. An age of 0 gets a blank band.
-- A loss ratio is the paid total divided by the billed total. It is blank without billed amounts,
-  which neither Kaggle file has.
+- Paid-to-billed is the paid total divided by the billed total. It is blank without billed amounts,
+  which neither Kaggle file has. It is not a loss ratio, which compares claims with premiums, and no
+  source has premiums.
 - The run stops if a KPI table's claims or paid total differ from the fact table, so a claim
   lost or doubled in a join cannot go unnoticed.
 
