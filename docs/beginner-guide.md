@@ -14,7 +14,7 @@ On this page:
 4. [Follow One Claim Through the Pipeline](#4-follow-one-claim-through-the-pipeline)
 5. [What Happens When You Run It](#5-what-happens-when-you-run-it)
 6. [What GitHub Checks](#6-what-github-checks)
-7. [How It Got Here](#7-how-it-got-here)
+7. [Best Practices to Take Away](#7-best-practices-to-take-away)
 8. [Run It Yourself](#8-run-it-yourself)
 9. [Where to Find Things](#9-where-to-find-things)
 10. [What It Does Not Do](#10-what-it-does-not-do)
@@ -261,28 +261,18 @@ EXPECT-LOG: 1 NOTE Missing values were generated
 
 [quality-checks.md](quality-checks.md) has the full list.
 
-## 7. How It Got Here
+## 7. Best Practices to Take Away
 
-The pull requests show the order in which it was built. Each part had to work before the next one started.
+You can use these in any SAS project.
 
-| Order | What was added | Why then |
-| --- | --- | --- |
-| 1 | Folders, the Kaggle download, `make sas-run` | The riskiest question first: can SAS OnDemand download the files, and can we bring logs back? |
-| 2 | Clean tables for both clients | Everything else is built on them |
-| 3 | KPI tables | The first results, checked against known totals |
-| 4 | Privacy checks | Results were about to be public |
-| 5 | Star schema | One checked set of tables for all reports |
-| 6 | The model, then smoking status | AUC for Acme went from 0.52 to 0.95 with that one column |
-| 7 | The website | Drawn only from the saved results |
-| 8 | Repairs after a review | See below |
-
-The review found gaps that are easy to miss:
-
-- **Placeholders looked like findings** on the website. They are now left out.
-- **A test could stop early** and still look fine. GitHub now counts the `PASS` lines.
-- **SAS carried on after some errors.** Now any SAS error stops the pipeline.
-- **Repeated rows went unnoticed.** The log now counts them: 1 for Acme and 534 for MedTrust. They are kept,
-  because without a claim ID nobody can tell a repeat from two similar claims.
+- **Read the log before the results.** A serious problem can be only a `NOTE`.
+- **Save the log with the code.** Others can then see that the program ran, and with which code.
+- **Stop at the first error.** Later steps would otherwise work with wrong data.
+- **Check new tables before replacing old ones.** If a check fails, the last good tables stay.
+- **Compare totals with a number from outside the program.** The program cannot find its own mistake.
+- **Test the failures too.** A check that has never complained may not work.
+- **Say what you do not know.** Leave placeholders out of reports, and count odd rows in the log.
+- **Keep settings out of the code.** Column names and expected totals are in `config/`.
 
 ## 8. Run It Yourself
 
