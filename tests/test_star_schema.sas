@@ -1,6 +1,6 @@
 /*
 Purpose: Test the star schema where it can go wrong: shared IDs, leap years,
-         broken and repeated keys.
+         old claims, broken and repeated keys.
 Inputs:  src/macros/, through pipeline_config.sas. Makes its own tables.
 Outputs: One "NOTE: [test_star_schema] PASS" line per case, or an ERROR line
          with FAIL. Saves tables only in a folder under WORK.
@@ -64,7 +64,7 @@ data work.t_broken;
   if client_id = 'b' then do;
     member_id = 2;
     provider_id = .;
-    service_date = '31DEC2009'd;
+    service_date = '31DEC2030'd;
   end;
 run;
 %build_star_schema(claims=work.t_broken, members=work.t_member, providers=work.t_provider,
@@ -88,3 +88,12 @@ run;
 %check_star_schema(claims=work.t_claim)
 %expect(case=6 a repeated member is counted, actual=&DW_PROBLEM.,
   expected=1 duplicate member keys)
+
+data work.t_old;
+  set work.t_claim;
+  if client_id = 'b' then service_date = '27NOV2008'd;
+run;
+%build_star_schema(claims=work.t_old, members=work.t_member, providers=work.t_provider,
+  as_of=2024-02-29)
+%check_star_schema(claims=work.t_old)
+%expect(case=7 a claim from before 2010 has its date, actual=&DW_PROBLEM., expected=)

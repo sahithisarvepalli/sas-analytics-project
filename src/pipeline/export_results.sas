@@ -4,7 +4,7 @@ Inputs:  data/processed/kpi/ from build_kpi_tables.sas and
          score_high_cost_members.sas; region_detail in config/datasets.csv.
 Outputs: results/data/<client_id>/<table>.csv, and one OUTPUT line per file
          with its rows and SHA-256, which CI compares with the file. Groups
-         of fewer than 11 claims are left out; a table with nothing else in it
+         of fewer than 11 members are left out; a table with nothing else in it
          is not written.
 Usage:   Runs after score_high_cost_members.sas in run_pipeline.sas.
 */

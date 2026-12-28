@@ -1,3 +1,4 @@
-client_id,client_name,kaggle_owner,kaggle_dataset,dataset_version,source_file,expected_rows,expected_paid_total,sha256,region_detail
-client_a,Acme Health Plans,mirichoi0218,insurance,,insurance.csv,1338,17755825.19,388eff679557d08ac19f463d025de5e0b4adc482537c8456d19934d78621fd47,all
-client_b,MedTrust Group,prasad22,healthcare-dataset,,healthcare_dataset.csv,55500,1417432041.95,d8c23c7dddaf0e1f5daf26182eb908c219d28a63bb574377c3ba6cb09be8a342,top10
+client_id,client_name,kaggle_owner,kaggle_dataset,dataset_version,expected_paid_total,region_detail,data_as_of,missing_text,amount_name,data_note
+client_a,Acme Health Plans,mirichoi0218,insurance,,17755825.19,all,,,,
+client_b,MedTrust Group,prasad22,healthcare-dataset,,1417432041.95,top10,,,,
+client_c,Medicare Synthetic 2009,rohitrox,healthcare-provider-fraud-detection-analysis,,556543140.00,all,2009-12-31,NA,reimbursed amount,"Synthetic data based on the CMS DE-SynPUF public files. These are not real patients or providers, and the figures say nothing about the real Medicare population. Not produced or endorsed by CMS."

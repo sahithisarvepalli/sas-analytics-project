@@ -1,9 +1,9 @@
 /*
 Purpose: Turn one client's text columns into typed claim, member and provider
          tables. Amounts are rounded to cents per row and a missing birth
-         date is derived from the age.
-Inputs:  source= dataset from read_mapped_csv.sas; as_of= run date,
-         YYYY-MM-DD.
+         date is derived from the age. An ID such as CLM123 becomes 123.
+Inputs:  source= dataset from read_mapped_csv.sas; as_of= the date to
+         work out ages on, YYYY-MM-DD.
 Outputs: claims=, members= and providers= datasets. Global STAGE_PROBLEM:
          every rule that a row breaks, or blank when every row is usable.
          Global STAGE_CHECKS: counts of what is allowed but worth a look, as
@@ -23,10 +23,14 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
     %let STAGE_PROBLEM = as_of is blank;
     %return;
   %end;
-  %let STAGE_PROBLEM = no claim rows;
   %let as_of_date = %sysfunc(inputn(&as_of., yymmdd10.));
+  %if &as_of_date. = . %then %do;
+    %let STAGE_PROBLEM = as_of is not a date;
+    %return;
+  %end;
+  %let STAGE_PROBLEM = no claim rows;
   /* REMEMBER: a _TEMPORARY_ array cannot use {*}, so its size must be given. */
-  %let n_rules = 16;
+  %let n_rules = 17;
 
   data &claims.(keep=client_id claim_id member_id provider_id service_date diagnosis_code
                      procedure_code billed_amount allowed_amount paid_amount place_of_service)
@@ -38,7 +42,7 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
            billed_amount allowed_amount paid_amount 8 place_of_service $ 20
            dob age 8 gender $ 10 region $ 50 smoker $ 7
            specialty $ 80 in_network 8 provider_region $ 50
-           problems $ 2000;
+           problems $ 2000 prefix $ 20;
     /* The log is public, so a problem names the rule and the first three rows,
        never the value. */
     array rule{&n_rules.} $ 40 _temporary_ (
@@ -48,17 +52,31 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
       'age is not a number' 'dob is not YYYY-MM-DD' 'in_network is not yes or no'
       'diagnosis_code is over 8 characters' 'procedure_code is over 8 characters'
       'smoker is not yes or no' 'claim_id is not a number' 'region is over 50 characters'
-      'service_date is after the run date' 'age is not 0 to 120');
+      'service_date is after the as-of date' 'age is not 0 to 120'
+      'an ID has other letters in front');
     array is_bad{&n_rules.} _temporary_;
     array n_bad{&n_rules.} _temporary_ (&n_rules. * 0);
     array bad_rows{&n_rules.} $ 40 _temporary_;
+    array raw_id{3} raw_claim_id raw_member_id raw_provider_id;
+    array id{3} claim_id member_id provider_id;
+    array first_prefix{3} $ 20 _temporary_;
     format service_date dob yymmdd10. billed_amount allowed_amount paid_amount 14.2;
 
     /* REMEMBER: ?? keeps a bad value from writing "Invalid data" notes, so
        the checks below can report it in plain words instead. */
-    claim_id = input(raw_claim_id, ?? 32.);
-    member_id = input(raw_member_id, ?? 32.);
-    provider_id = input(raw_provider_id, ?? 32.);
+    /* Letters in front of an ID are dropped only when every row has the same
+       ones, so two IDs cannot become the same number. */
+    is_bad{17} = 0;
+    do i = 1 to dim(id);
+      prefix = ' ';
+      if prxmatch('/^[A-Za-z]+[1-9]\d*\s*$/', raw_id{i}) then do;
+        prefix = compress(raw_id{i}, , 'd');
+        id{i} = input(compress(raw_id{i}, , 'kd'), ?? 32.);
+      end;
+      else id{i} = input(raw_id{i}, ?? 32.);
+      if _n_ = 1 then first_prefix{i} = prefix;
+      if id{i} ne . and prefix ne first_prefix{i} then is_bad{17} = 1;
+    end;
     service_date = input(raw_service_date, ?? yymmdd10.);
 
     /* REMEMBER: ROUND(x, 0.01) rounds halves away from zero; ROUNDE
@@ -117,7 +135,7 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
     /* REMEMBER: whole days / 365, not YRDIF. It drifts from the birthday by
        the leap days, but it matches a birth date derived from an age above. */
     if dob ne . then age = floor((&as_of_date. - dob) / 365);
-    /* A birth date after the run date gives an age below 0. */
+    /* A birth date after the as-of date gives an age below 0. */
     is_bad{16} = (age ne . and not (0 <= age <= 120));
 
     do i = 1 to dim(is_bad);

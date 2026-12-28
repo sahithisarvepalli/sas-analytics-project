@@ -48,11 +48,11 @@ Usage:   %check_csv_file(path=/path/insurance.csv, columns=age|sex, rows=1338)
   %else %if &CSV_ROWS. = 0 %then %let CSV_PROBLEM = no data rows;
   %else %if %length(&rows.) > 0 %then %do;
     %if &CSV_ROWS. ne &rows. %then
-      %let CSV_PROBLEM = &CSV_ROWS. rows where config/datasets.csv expects &rows.;
+      %let CSV_PROBLEM = &CSV_ROWS. rows where config/source_files.csv expects &rows.;
   %end;
   /* Same shape but other values: only the hash can tell. */
   %if %length(&CSV_PROBLEM.) = 0 and %length(&sha256.) > 0 %then %do;
     %if "&CSV_SHA256." ne "&sha256." %then
-      %let CSV_PROBLEM = SHA-256 differs from config/datasets.csv;
+      %let CSV_PROBLEM = SHA-256 differs from config/source_files.csv;
   %end;
 %mend check_csv_file;

@@ -14,7 +14,7 @@ log is missing, or when a saved log:
   each one must match the file in the repo now;
 - stops before its ``END`` line;
 - for a test, has fewer ``PASS`` lines than the program has ``%expect`` calls;
-- for the pipeline, does not show every dataset in ``config/datasets.csv`` with the expected
+- for the pipeline, does not show every file in ``config/source_files.csv`` with the expected
   rows, or does not record a committed file in ``results/data/`` with its rows and SHA-256;
 - still contains a SAS OnDemand user ID (``--fix`` replaces it; the pre-commit hook does
   this for you);
@@ -259,12 +259,13 @@ def check_pipeline_data(root: Path, log: Path, lines: list[str]) -> list[str]:
     problems = []
     if "NOTE: [run_pipeline] DONE." not in text:
         problems.append(f"{log}: the pipeline did not reach DONE")
-    with (root / "config/datasets.csv").open(newline="", encoding="utf-8") as f:
+    with (root / "config/source_files.csv").open(newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             passed = f"PASS {row['client_id']}: {row['source_file']} rows={row['expected_rows']} "
             if passed not in text:
                 problems.append(
-                    f"{log}: {row['client_id']} was not loaded with {row['expected_rows']} rows"
+                    f"{log}: {row['client_id']} {row['source_file']} was not loaded with "
+                    f"{row['expected_rows']} rows"
                 )
     outputs = {m.group(1): m.groups()[1:] for line in lines if (m := OUTPUT_LINE.match(line))}
     problems += [

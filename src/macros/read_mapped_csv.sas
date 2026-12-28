@@ -2,21 +2,29 @@
 Purpose: Read a client's CSV into the common columns, as text. Columns are
          found by name, so their order in the file does not matter.
 Inputs:  client= client_id in WORK.COLUMN_MAP (see read_config.sas);
-         path= the CSV; out= dataset to write.
+         role= claims or members, the kind of file; path= the CSV; out= dataset
+         to write; missing_text= text that means no value, such as NA; place=
+         place of service of every claim in the file. The last two can be blank.
 Outputs: out= with CLIENT_ID, SOURCE_ROW, ROW_SHA256 (the hash of the whole
          line, to find repeated rows) and one text column RAW_<target> per
-         target column. Global MAP_PROBLEM: every column that is missing or
-         that the map does not mention, or blank when all is well.
+         target column, or per member column for role=members. Global
+         MAP_PROBLEM: every column that is missing or that the map does not
+         mention, or blank when all is well.
 Usage:   %read_mapped_csv(client=client_a, path=/path/insurance.csv, out=work.source)
          stage_client.sas turns the text into numbers and dates.
 */
-%macro read_mapped_csv(client=, path=, out=);
+%macro read_mapped_csv(client=, role=claims, path=, out=, missing_text=, place=);
   %global MAP_PROBLEM;
-  %local n_columns n_targets n_unknown missing extra t;
+  %local n_columns n_targets n_unknown missing extra t targets own;
   %let MAP_PROBLEM =;
   %let extra =;
   %let n_columns = 0;
   %let n_targets = 0;
+  /* The rows of the map for this kind of file. */
+  %let own = client_id = "&client." and file_role = "&role.";
+  %let targets = client_id = '*';
+  %if &role. = members %then
+    %let targets = &targets. and (file_role = 'members' or target_column = 'member_id');
 
   /* REMEMBER: INPUT @ loads the line into _INFILE_ and waits. Change _INFILE_
      and the next INPUT reads the changed text. */
@@ -38,17 +46,17 @@ Usage:   %read_mapped_csv(client=client_a, path=/path/insurance.csv, out=work.so
     create table work._map_columns as
       select base.target_column, own.source_column, header.position,
              coalescec(own.default_value, base.default_value) as default_value
-      from work.column_map(where=(client_id = '*')) as base
-        left join work.column_map(where=(client_id = "&client.")) as own
+      from work.column_map(where=(&targets.)) as base
+        left join work.column_map(where=(&own.)) as own
           on base.target_column = own.target_column
         left join work._map_header as header
           on own.source_column = header.source_column
       order by base.target_column;
     select count(*) into :n_unknown trimmed
       from work.column_map
-      where client_id = "&client."
+      where &own.
         and target_column not in
-          (select target_column from work.column_map where client_id = '*')
+          (select target_column from work.column_map where &targets.)
         and target_column ne '_IGNORE_';
     /* A new column may mean that the file changed or holds personal data, so
        someone should look first. The odd characters could break the message. */
@@ -56,7 +64,7 @@ Usage:   %read_mapped_csv(client=client_a, path=/path/insurance.csv, out=work.so
       into :extra separated by ' and '
       from work._map_header
       where source_column not in
-        (select source_column from work.column_map where client_id = "&client.");
+        (select source_column from work.column_map where &own.);
   quit;
 
   data _null_;
@@ -74,7 +82,7 @@ Usage:   %read_mapped_csv(client=client_a, path=/path/insurance.csv, out=work.so
   run;
 
   %if &n_unknown. > 0 %then
-    %let MAP_PROBLEM = config/column_map.csv maps to a column that has no * row;
+    %let MAP_PROBLEM = config/column_map.csv maps to a column that has no * row for a &role. file;
   %else %do;
     %if %length(&missing.) > 0 %then %let MAP_PROBLEM = missing column(s): &missing.;
     %if %length(&missing.) > 0 and %length(&extra.) > 0 %then %let MAP_PROBLEM = &MAP_PROBLEM. -;
@@ -82,20 +90,25 @@ Usage:   %read_mapped_csv(client=client_a, path=/path/insurance.csv, out=work.so
       %let MAP_PROBLEM = &MAP_PROBLEM. not in config/column_map.csv: &extra.;
   %end;
   %if %length(&MAP_PROBLEM.) = 0 %then %do;
-    data &out.(drop=_column);
+    /* REMEMBER: every text column takes its full width in each row. COMPRESS=YES
+       leaves out the trailing blanks, which matters with many rows. */
+    data &out.(drop=_column compress=yes);
       length client_id $ 32 source_row 8 row_sha256 $ 64
         %do t = 1 %to &n_targets.;
           raw_&&target&t.
         %end;
-        $ 200;
-      array _value{&n_columns.} $ 200 _temporary_;
+        $ 80;
+      array _value{&n_columns.} $ 80 _temporary_;
       infile "&path." dsd lrecl=32767 truncover firstobs=2;
       input @;
       _infile_ = compress(_infile_, '0D'x);
       if _infile_ = ' ' then delete;
       row_sha256 = hashing('sha256', _infile_);
       do _column = 1 to &n_columns.;
-        input _value{_column} : $200. @;
+        input _value{_column} : $80. @;
+        %if %length(&missing_text.) > 0 %then %do;
+          if _value{_column} = "&missing_text." then _value{_column} = ' ';
+        %end;
       end;
       client_id = "&client.";
       source_row + 1;
@@ -109,6 +122,9 @@ Usage:   %read_mapped_csv(client=client_a, path=/path/insurance.csv, out=work.so
         %else %do;
           raw_&&target&t. = "&&default&t.";
         %end;
+      %end;
+      %if %length(&place.) > 0 %then %do;
+        raw_place_of_service = "&place.";
       %end;
     run;
   %end;

@@ -88,10 +88,11 @@ account's region was `apse1-2`. The two codes are easy to mix up, and so are `us
 | `save_logs.sas did not finish` | Read the errors and last lines it shows for each program. The full logs are in `results/logs/`; `not written` means the run stopped before that program |
 | `GitHub has newer commits` | Run the `git pull --rebase` command it shows, then run again |
 | `Download with the login failed too` | Download the dataset from Kaggle, upload the CSV to `data/raw/<client_id>/` in the run folder (`sas-analytics-run`, or `sas-analytics-project` by hand), and run again |
-| `rows where config/datasets.csv expects` | Kaggle published a new version: see [When Kaggle changes a file](add-or-update-a-dataset.md#when-kaggle-changes-a-file) |
-| `SHA-256 differs from config/datasets.csv` | The file has the same shape but other values: a new Kaggle version, or a damaged copy in `data/raw/`. To rule out the copy, [download the file again](add-or-update-a-dataset.md#download-a-file-again) |
+| `rows where config/source_files.csv expects` | Kaggle published a new version: see [When Kaggle changes a file](add-or-update-a-dataset.md#when-kaggle-changes-a-file) |
+| `SHA-256 differs from config/source_files.csv` | The file has the same shape but other values: a new Kaggle version, or a damaged copy in `data/raw/`. To rule out the copy, [download the file again](add-or-update-a-dataset.md#download-a-file-again) |
 | `missing column(s)` | A column named in `config/column_map.csv` is missing from the CSV: fix the name in the map |
 | `not in config/column_map.csv` | The CSV has a column that nobody mapped: map it, or mark it `_IGNORE_` |
+| `has a code that config/value_map.csv does not list` | Find the code in the source file and add its label to the map |
 | `in 2 row(s) such as` | The message names each broken rule and its first rows. Fix the mapping, or handle the value in `stage_client.sas` |
 
 ## CI Problems

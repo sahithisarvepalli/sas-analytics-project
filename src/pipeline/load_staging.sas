@@ -1,6 +1,7 @@
 /*
 Purpose: Build the common claim, member and provider tables for all clients.
-Inputs:  WORK.SOURCE_<client_id> from ingest_source_files.sas; RUN_DATE.
+Inputs:  WORK.SOURCE_<client_id> from ingest_source_files.sas; RUN_DATE, or
+         data_as_of in config/datasets.csv for a client that has one.
 Outputs: data/processed/staging/: CLAIM, MEMBER and PROVIDER, with CLIENT_ID,
          and one NOTE per client with its totals and the counts of
          repeated rows, negative amounts and conflicting details. The paid
@@ -11,12 +12,15 @@ Usage:   Runs after ingest_source_files.sas in run_pipeline.sas. The tables are
 %include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
 
 %macro load_staging();
-  %local i n_claims n_members n_providers paid_total counts;
+  %local i as_of n_claims n_members n_providers paid_total counts;
 
   %do i = 1 %to &N_CLIENTS.;
+    /* Old claims need their own date, or every member would be years too old. */
+    %let as_of = &&data_as_of&i.;
+    %if %length(&as_of.) = 0 %then %let as_of = &RUN_DATE.;
     %stage_client(source=work.source_&&client_id&i., claims=work.claim_&&client_id&i.,
       members=work.member_&&client_id&i., providers=work.provider_&&client_id&i.,
-      as_of=&RUN_DATE.)
+      as_of=&as_of.)
     %if %length(&STAGE_PROBLEM.) > 0 %then %do;
       %pipeline_fail(source=load_staging, message=&&client_id&i.: &STAGE_PROBLEM..)
       %return;

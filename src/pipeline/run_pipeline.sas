@@ -1,8 +1,7 @@
 /*
 Purpose: Run the pipeline end to end. The run order lives here, so program
          names say what each step does instead of carrying a number.
-Inputs:  config/datasets.csv, the Kaggle datasets it names, and
-         config/column_map.csv.
+Inputs:  The files in config/, and the Kaggle datasets they name.
 Outputs: data/raw/<client>/ and data/processed/ (git-ignored), and
          results/data/<client>/. Ends with NOTE: [run_pipeline] DONE or an
          ERROR line; after a failed step the later steps are skipped.
