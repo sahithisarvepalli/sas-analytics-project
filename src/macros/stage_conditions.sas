@@ -14,6 +14,7 @@ Usage:   %stage_conditions(client=client_c, members=work.members, out=work.condi
   %local n_conditions n_unknown;
   %let CONDITION_PROBLEM =;
   %let n_conditions = 0;
+  %let n_unknown = 0;
   %if %length(&members.) > 0 %then %do;
     proc sql noprint;
       select count(*) into :n_conditions trimmed
@@ -33,37 +34,34 @@ Usage:   %stage_conditions(client=client_c, members=work.members, out=work.condi
   %end;
 
   /* REMEMBER: an array and OUTPUT turn one wide row into several long ones, like
-     PROC TRANSPOSE. VLABEL returns the label of the column in use. */
-  data work._flags(keep=client_id member_id condition code);
-    set &members.;
-    length member_id 8 condition $ 50 code $ 80;
+     PROC TRANSPOSE. VLABEL returns the label of the column in use. The hash object
+     holds the few labels in memory, so no table with every member and condition
+     is written first. */
+  data &out.(keep=client_id member_id condition);
+    length source_value value_label $ 80;
+    if _n_ = 1 then do;
+      declare hash labels(dataset:
+        "work.value_map(where=(client_id = '&client.' and target_column = '_CONDITION_'))");
+      labels.defineKey('source_value');
+      labels.defineData('value_label');
+      labels.defineDone();
+      call missing(source_value, value_label);
+    end;
+    set &members. end=last;
+    length member_id 8 condition $ 50;
     array flag{*} raw_condition1-raw_condition&n_conditions.;
     member_id = parse_id(raw_member_id);
     do i = 1 to dim(flag);
       condition = vlabel(flag{i});
-      code = flag{i};
-      output;
+      if labels.find(key: flag{i}) ne 0 then _n_unknown + 1;
+      else if value_label = 'Yes' then output;
+      else if value_label ne 'No' then _n_unknown + 1;
     end;
+    if last then call symputx('n_unknown', _n_unknown, 'L');
   run;
-  proc sql noprint;
-    create table work._labels as
-      select f.client_id, f.member_id, f.condition, v.value_label
-      from work._flags as f
-        left join work.value_map(where=(client_id = "&client."
-            and target_column = '_CONDITION_')) as v
-          on f.code = v.source_value;
-    select count(*) into :n_unknown trimmed
-      from work._labels
-      where value_label not in ('Yes', 'No');
-    create table &out. as
-      select distinct client_id, member_id, condition
-      from work._labels
-      where value_label = 'Yes'
-      order by client_id, member_id, condition;
-  quit;
+  proc sort data=&out. nodupkey;
+    by client_id member_id condition;
+  run;
   %if &n_unknown. > 0 %then
     %let CONDITION_PROBLEM = &n_unknown. condition value(s) are not Yes or No in config/value_map.csv;
-  proc datasets library=work nolist nowarn;
-    delete _flags _labels;
-  quit;
 %mend stage_conditions;
