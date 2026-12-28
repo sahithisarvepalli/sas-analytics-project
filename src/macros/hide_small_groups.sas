@@ -1,20 +1,24 @@
 /*
 Purpose: Leave out the groups that are too small to publish: a count of 1 to 10
-         claims could point to one person.
-Inputs:  data= summary table with CLIENT_ID and CLAIMS; client= client_id to
+         members could point to one person. A member can have many claims, so
+         counting claims alone is not enough.
+Inputs:  data= summary table with CLIENT_ID and MEMBERS; client= client_id to
          keep; by= the columns it is grouped by, outermost first, or blank.
-Outputs: out= the rows that can be published, in the same order. Globals
-         VISIBLE_ROWS and HIDDEN_ROWS.
+Outputs: out= the rows that can be published, in the same order
+         and without MEMBERS. Globals VISIBLE_ROWS and HIDDEN_ROWS.
 Usage:   %hide_small_groups(data=kpi.monthly, client=client_a, out=work.export,
                             by=month member_region)
          checks the months first, then the regions inside each month.
 */
 /* REMEMBER: hiding one small group is not enough, because the total minus the
    visible groups gives it away. Leave out the next smallest too, until the
-   hidden groups together have enough claims. */
-%macro hide_small_groups(data=, client=, by=, out=, min_claims=11);
+   hidden groups together have enough members. */
+%macro hide_small_groups(data=, client=, by=, out=, min_members=11);
   %global VISIBLE_ROWS HIDDEN_ROWS;
-  %local depths depth column outer keys match n_rows;
+  %local depths depth column outer keys match n_rows dsid has_members;
+  %let dsid = %sysfunc(open(&data.));
+  %let has_members = %sysfunc(varnum(&dsid., members));
+  %let dsid = %sysfunc(close(&dsid.));
   %let depths = 0;
   %if %length(&by.) > 0 %then %let depths = %sysfunc(countw(&by.));
 
@@ -31,21 +35,24 @@ Usage:   %hide_small_groups(data=kpi.monthly, client=client_a, out=work.export,
     %let column = %scan(&by., &depth.);
     %let keys = &keys., &column.;
     %let match = &match. and a.&column. = b.&column.;
+    /* A member can be in several rows of a group, so the largest row is the
+       number of members that the group has for certain. A sum could be too high. */
     proc sql;
       create table work._sizes as
-        select &keys., sum(claims) as group_claims
+        select &keys., max(members) as group_members
         from work._visible%eval(&depth. - 1)
         group by &keys.;
     quit;
     proc sort data=work._sizes;
-      by &outer. group_claims &column.;
+      by &outer. group_members &column.;
     run;
     data work._sizes;
       set work._sizes;
       by &outer.;
       if first.%scan(&outer., -1) then smaller = 0;
-      big_enough = (group_claims >= &min_claims. and (smaller = 0 or smaller >= &min_claims.));
-      smaller + group_claims;
+      big_enough = (group_members >= &min_members. and (smaller = 0 or smaller >= &min_members.));
+      retain smaller;
+      smaller = max(smaller, group_members);
     run;
     proc sql;
       create table work._visible&depth. as
@@ -57,7 +64,8 @@ Usage:   %hide_small_groups(data=kpi.monthly, client=client_a, out=work.export,
     %let outer = &outer. &column.;
   %end;
 
-  proc sort data=work._visible&depths. out=&out.(drop=_order);
+  proc sort data=work._visible&depths. out=&out.(drop=_order
+    %if &has_members. > 0 %then members; );
     by _order;
   run;
   proc sql noprint;

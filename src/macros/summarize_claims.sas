@@ -7,6 +7,7 @@ Inputs:  claims=, members=, providers= the fact table and the member and
 Outputs: In WORK: KPIS, MONTHLY, PAID_TO_BILLED, NETWORK_SUMMARY and
          DIAGNOSIS_SUMMARY, then the chart tables DASH_HEADLINE,
          DASH_MONTHLY, DASH_REGION_NETWORK and DASH_PAID_TO_BILLED_REGION.
+         Each has CLAIMS and MEMBERS, the size of the group.
          Global KPI_PROBLEM (blank when every table adds up to the claims).
 Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
                            providers=dw.dim_provider)
@@ -18,7 +19,7 @@ Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
 
   proc sql;
     create table work._claims as
-      select c.client_id, c.claim_id, m.region as member_region,
+      select c.client_id, c.claim_id, c.member_id, m.region as member_region,
              case when p.in_network = 1 then 'True' else 'False' end as in_network length=5,
              m.age_band, intnx('month', c.date_key, 0) as month format=yymmdd10.,
              c.diagnosis_code, c.billed_amount, c.allowed_amount, c.paid_amount
@@ -30,7 +31,7 @@ Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
 
     create table work.kpis as
       select client_id, age_band, member_region, in_network,
-             count(*) as claims format=12.,
+             count(*) as claims format=12., count(distinct member_id) as members format=12.,
              round(sum(paid_amount), 0.01) as paid_total format=20.2,
              round(mean(paid_amount), 0.000001) as paid_avg format=20.6
       from work._claims
@@ -39,7 +40,7 @@ Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
 
     create table work.monthly as
       select client_id, month, member_region, in_network,
-             count(*) as claims format=12.,
+             count(*) as claims format=12., count(distinct member_id) as members format=12.,
              round(sum(paid_amount), 0.01) as paid_total format=20.2
       from work._claims
       group by client_id, month, member_region, in_network
@@ -49,7 +50,7 @@ Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
        claim would count as much as a large one. */
     create table work.paid_to_billed as
       select client_id, member_region, in_network,
-             count(*) as claims format=12.,
+             count(*) as claims format=12., count(distinct member_id) as members format=12.,
              round(sum(billed_amount), 0.01) as billed_total format=20.2,
              round(sum(allowed_amount), 0.01) as allowed_total format=20.2,
              round(sum(paid_amount), 0.01) as paid_total format=20.2,
@@ -65,7 +66,7 @@ Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
 
     create table work.dash_headline as
       select client_id,
-             count(*) as claims format=12.,
+             count(*) as claims format=12., count(distinct member_id) as members format=12.,
              round(sum(paid_amount), 0.01) as paid_total format=20.2,
              round(mean(paid_amount), 0.000001) as paid_avg format=20.6
       from work._claims
@@ -74,41 +75,41 @@ Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
 
     create table work._network as
       select client_id, in_network,
-             count(*) as claims format=12.,
+             count(*) as claims format=12., count(distinct member_id) as members format=12.,
              round(sum(paid_amount), 0.01) as paid_total format=20.2,
              round(mean(paid_amount), 0.000001) as paid_avg format=20.6
       from work._claims
       group by client_id, in_network;
     create table work.network_summary as
-      select n.client_id, n.in_network, n.claims, n.paid_total, n.paid_avg,
+      select n.client_id, n.in_network, n.claims, n.members, n.paid_total, n.paid_avg,
              round(n.claims / h.claims * 100, 0.01) as utilization_pct format=12.2
       from work._network as n
         inner join work.dash_headline as h on n.client_id = h.client_id
       order by n.client_id, n.in_network;
 
-    /* Position 4 is paid_total: highest first, then by code. */
+    /* Position 5 is paid_total: highest first, then by code. */
     create table work.diagnosis_summary as
       select client_id, diagnosis_code,
-             count(*) as claims format=12.,
+             count(*) as claims format=12., count(distinct member_id) as members format=12.,
              round(sum(paid_amount), 0.01) as paid_total format=20.2,
              round(mean(paid_amount), 0.000001) as paid_avg format=20.6,
              round(sum(billed_amount), 0.01) as billed_total format=20.2
       from work._claims
       group by client_id, diagnosis_code
-      order by 1, 4 desc, 2;
+      order by 1, 5 desc, 2;
 
     create table work.dash_monthly as
       select client_id, month,
-             count(*) as claims format=12.,
+             count(*) as claims format=12., count(distinct member_id) as members format=12.,
              round(sum(paid_amount), 0.01) as paid_total format=20.2
       from work._claims
       group by client_id, month
       order by client_id, month;
 
-    /* Position 6 is paid_total. */
+    /* Position 7 is paid_total. */
     create table work._regions as
       select client_id, member_region,
-             count(*) as claims format=12.,
+             count(*) as claims format=12., count(distinct member_id) as members format=12.,
              round(sum(billed_amount), 0.01) as billed_total format=20.2,
              round(sum(allowed_amount), 0.01) as allowed_total format=20.2,
              round(sum(paid_amount), 0.01) as paid_total format=20.2,
@@ -117,7 +118,7 @@ Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
                else . end as paid_to_billed_pct format=12.2
       from work._claims
       group by client_id, member_region
-      order by 1, 6 desc, 2;
+      order by 1, 7 desc, 2;
   quit;
 
   /* The charts show the 10 regions with the highest paid total. */
@@ -133,7 +134,8 @@ Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
   %let tables = kpis monthly paid_to_billed network_summary diagnosis_summary;
   proc sql noprint;
     create table work.dash_region_network as
-      select l.client_id, l.member_region, l.in_network, l.claims, l.paid_total
+      select l.client_id, l.member_region, l.in_network, l.claims, l.members,
+             l.paid_total
       from work.paid_to_billed as l
         inner join work.dash_paid_to_billed_region as r
           on l.client_id = r.client_id and l.member_region = r.member_region

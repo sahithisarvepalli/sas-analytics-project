@@ -88,7 +88,7 @@ data _null_;
   if _n_ = 4 then call symputx('CSV_LINE', translate(line, '|#', ',"'));
 run;
 %expect(case=6 a CSV quotes commas and leaves missing values empty, actual=&CSV_LINE.,
-        expected=#Smith| Jones#|True|2|0.00|0.00|15.00||)
+        expected=#Smith| Jones#|True|2|2|0.00|0.00|15.00||)
 
 /* Eleven regions paid 1 to 11, and a claim whose member does not exist. */
 data work.t_claim work.t_member(keep=client_id member_id age_band region)
@@ -137,6 +137,7 @@ data work.t_groups;
   infile "&TEST_DIR./groups.csv" dsd truncover;
   length client_id $ 32 member_region $ 50 in_network $ 5 claims 8;
   input client_id member_region in_network claims;
+  members = claims;
 run;
 %hide_small_groups(data=work.t_groups, client=a, by=member_region in_network, out=work.t_visible)
 proc sql noprint;
@@ -145,3 +146,27 @@ proc sql noprint;
 quit;
 %expect(case=9 a small group is hidden and cannot be worked out from the total,
   actual=&VISIBLE. hidden &HIDDEN_ROWS., expected=West True 30 West False 15 hidden 4)
+
+/* One member has all 12 claims of code B, so code B is too small. */
+data work.t_repeat;
+  length client_id $ 32 diagnosis_code $ 8 claims members 8;
+  client_id = 'a';
+  do diagnosis_code = 'A', 'B', 'C', 'D';
+    claims = 40;
+    members = 30;
+    if diagnosis_code = 'B' then do;
+      claims = 12;
+      members = 1;
+    end;
+    if diagnosis_code = 'C' then members = 11;
+    output;
+  end;
+run;
+%hide_small_groups(data=work.t_repeat, client=a, by=diagnosis_code, out=work.t_visible)
+proc sql noprint;
+  select diagnosis_code into :VISIBLE separated by ' ' from work.t_visible;
+  select count(*) into :MEMBER_COLUMNS trimmed from dictionary.columns
+    where libname = 'WORK' and memname = 'T_VISIBLE' and upcase(name) = 'MEMBERS';
+quit;
+%expect(case=10 many claims of one member are a small group, actual=&VISIBLE. &MEMBER_COLUMNS.,
+  expected=A D 0)

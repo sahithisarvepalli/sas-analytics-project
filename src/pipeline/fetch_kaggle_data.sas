@@ -1,9 +1,10 @@
 /*
-Purpose: Download each client's Kaggle dataset, take the CSV out of the zip
-         and check its row count and SHA-256. The columns are checked by
+Purpose: Download each client's Kaggle dataset, take its files out of the
+         zip and check their row counts and SHA-256. The columns are checked by
          ingest_source_files.sas.
-Inputs:  config/datasets.csv; Kaggle over HTTPS. If Kaggle asks for a login,
-         kaggle.json in the SAS OnDemand home folder (never in the repo).
+Inputs:  config/datasets.csv and config/source_files.csv; Kaggle over
+         HTTPS. If Kaggle asks for a login, kaggle.json in the SAS OnDemand home
+         folder (never in the repo).
 Outputs: data/raw/<client_id>/<source_file>, git-ignored, and one NOTE per
          file with its row count and SHA-256.
 Usage:   Runs as the first step of run_pipeline.sas. A file that is already
@@ -39,41 +40,53 @@ Usage:   Runs as the first step of run_pipeline.sas. A file that is already
     message=Download with the login failed too (HTTP &DOWNLOAD_HTTP_STATUS.). Upload the CSV by hand instead.);
 %mend get_kaggle_zip;
 
-%macro fetch_client_file(client=, owner=, dataset=, version=, file=, rows=, sha256=);
-  %local folder path url downloaded ZIP_OK fref rc;
+/* Get every file of one client. The zip holds them all, so it is downloaded once. */
+%macro fetch_client_files(client=, owner=, dataset=, version=);
+  %local f file folder path url zip have_zip downloaded ZIP_OK fref rc;
   %let folder = &RAW_DIR./&client.;
-  %let path = &folder./&file.;
-  %let downloaded = 0;
+  %let zip = %sysfunc(pathname(work))/&client..zip;
+  %let have_zip = 0;
 
-  %if &FORCE_DOWNLOAD. = 1 or not %sysfunc(fileexist(&path.)) %then %do;
-    %let url = https://www.kaggle.com/api/v1/datasets/download/&owner./&dataset.;
-    %if %length(&version.) > 0 %then %let url = &url.?datasetVersionNumber=&version.;
-    %get_kaggle_zip(url=&url., zip=%sysfunc(pathname(work))/&client..zip)
-    %if &ZIP_OK. ne 1 %then %return;
-    %make_folders(root=&PROJECT_ROOT., path=data/raw/&client.)
-    %extract_from_zip(zip=%sysfunc(pathname(work))/&client..zip, member=&file., out=&path.)
-    %if &EXTRACT_OK. ne 1 %then %do;
-      %pipeline_fail(source=fetch_kaggle_data, message=&file. is not in the zip from Kaggle.)
-      %return;
-    %end;
-    %let downloaded = 1;
-  %end;
-  %else %put NOTE: [fetch_kaggle_data] &client.: &file. is already in data/raw, not downloaded.;
+  %do f = 1 %to &N_FILES.;
+    %if &&file_client&f. = &client. %then %do;
+      %let file = &&source_file&f.;
+      %let path = &folder./&file.;
+      %let downloaded = 0;
 
-  %check_csv_file(path=&path., rows=&rows., sha256=&sha256.)
-  %if %length(&CSV_PROBLEM.) > 0 %then %do;
-    /* Do not leave a bad download behind: the next run would keep it. */
-    %if &downloaded. = 1 %then %do;
-      %let fref = _bad;
-      %let rc = %sysfunc(filename(fref, &path.));
-      %let rc = %sysfunc(fdelete(&fref.));
-      %let rc = %sysfunc(filename(fref));
+      %if &FORCE_DOWNLOAD. = 1 or not %sysfunc(fileexist(&path.)) %then %do;
+        %if &have_zip. = 0 %then %do;
+          %let url = https://www.kaggle.com/api/v1/datasets/download/&owner./&dataset.;
+          %if %length(&version.) > 0 %then %let url = &url.?datasetVersionNumber=&version.;
+          %get_kaggle_zip(url=&url., zip=&zip.)
+          %if &ZIP_OK. ne 1 %then %return;
+          %let have_zip = 1;
+          %make_folders(root=&PROJECT_ROOT., path=data/raw/&client.)
+        %end;
+        %extract_from_zip(zip=&zip., member=&file., out=&path.)
+        %if &EXTRACT_OK. ne 1 %then %do;
+          %pipeline_fail(source=fetch_kaggle_data, message=&file. is not in the zip from Kaggle.)
+          %return;
+        %end;
+        %let downloaded = 1;
+      %end;
+      %else %put NOTE: [fetch_kaggle_data] &client.: &file. is already in data/raw, not downloaded.;
+
+      %check_csv_file(path=&path., rows=&&expected_rows&f., sha256=&&sha256&f.)
+      %if %length(&CSV_PROBLEM.) > 0 %then %do;
+        /* Do not leave a bad download behind: the next run would keep it. */
+        %if &downloaded. = 1 %then %do;
+          %let fref = _bad;
+          %let rc = %sysfunc(filename(fref, &path.));
+          %let rc = %sysfunc(fdelete(&fref.));
+          %let rc = %sysfunc(filename(fref));
+        %end;
+        %pipeline_fail(source=fetch_kaggle_data, message=&client. &file.: &CSV_PROBLEM.)
+        %return;
+      %end;
+      %put NOTE: [fetch_kaggle_data] PASS &client.: &file. rows=&CSV_ROWS. sha256=&CSV_SHA256.;
     %end;
-    %pipeline_fail(source=fetch_kaggle_data, message=&client. &file.: &CSV_PROBLEM.)
-    %return;
   %end;
-  %put NOTE: [fetch_kaggle_data] PASS &client.: &file. rows=&CSV_ROWS. sha256=&CSV_SHA256.;
-%mend fetch_client_file;
+%mend fetch_client_files;
 
 %macro fetch_kaggle_data();
   %local i saved_options;
@@ -89,8 +102,8 @@ Usage:   Runs as the first step of run_pipeline.sas. A file that is already
   %if &N_CLIENTS. = 0 %then
     %pipeline_fail(source=fetch_kaggle_data, message=config/datasets.csv has no datasets.);
   %do i = 1 %to &N_CLIENTS.;
-    %fetch_client_file(client=&&client_id&i., owner=&&kaggle_owner&i., dataset=&&kaggle_dataset&i.,
-      version=&&dataset_version&i., file=&&source_file&i., rows=&&expected_rows&i., sha256=&&sha256&i.)
+    %fetch_client_files(client=&&client_id&i., owner=&&kaggle_owner&i.,
+      dataset=&&kaggle_dataset&i., version=&&dataset_version&i.)
   %end;
   options &saved_options.;
 %mend fetch_kaggle_data;

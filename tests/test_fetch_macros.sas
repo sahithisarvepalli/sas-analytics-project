@@ -33,11 +33,11 @@ filename _tzip clear;
 
 %check_csv_file(path=&TEST_DIR./sample.csv, columns=Age, rows=3)
 %expect(case=3 wrong row count is reported, actual=&CSV_PROBLEM.,
-        expected=2 rows where config/datasets.csv expects 3)
+        expected=2 rows where config/source_files.csv expects 3)
 
 %check_csv_file(path=&TEST_DIR./sample.csv, columns=Age, rows=2, sha256=0)
 %expect(case=4 a changed file is reported, actual=&CSV_PROBLEM.,
-        expected=SHA-256 differs from config/datasets.csv)
+        expected=SHA-256 differs from config/source_files.csv)
 
 %extract_from_zip(zip=&TEST_DIR./test_fetch.zip, member=other.csv, out=&TEST_DIR./other.csv)
 %expect(case=5 absent member is reported, actual=&EXTRACT_OK., expected=0)

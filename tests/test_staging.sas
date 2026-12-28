@@ -1,6 +1,7 @@
 /*
 Purpose: Test the column mapping and the staging rules where they can go
-         wrong: commas in names, half cents, ages, repeated IDs, bad files.
+         wrong: commas in names, half cents, ages, repeated IDs, bad files, and
+         members in a file of their own.
 Inputs:  src/macros/ and config/, through pipeline_config.sas. Makes its own
          files in the WORK folder.
 Outputs: One "NOTE: [test_staging] PASS" line per case, or an ERROR line with
@@ -50,6 +51,7 @@ data work.column_map;
   output;
   if last then do;
     client_id = 'ids';
+    file_role = 'claims';
     default_value = ' ';
     do target_column = 'claim_id', 'member_id', 'dob', 'provider_id', 'in_network', 'smoker',
         'paid_amount';
@@ -184,9 +186,105 @@ run;
 data _null_;
   length expected $ 300;
   expected = catx(' - ', 'region is over 50 characters in 1 row(s) such as 3',
-    'service_date is after the run date in 1 row(s) such as 2',
+    'service_date is after the as-of date in 1 row(s) such as 2',
     'age is not 0 to 120 in 2 row(s) such as 2 3');
   call symputx('ALL_PROBLEMS', expected, 'G');
 run;
 %expect(case=15 impossible values and a region that would be cut are refused,
   actual=&STAGE_PROBLEM., expected=&ALL_PROBLEMS.)
+
+/* IDs with letters in front, as client_c has. The second file mixes two kinds. */
+data _null_;
+  file "&TEST_DIR./letters.csv";
+  put 'claim_id,member_id,dob,provider_id,in_network,smoker,paid_amount';
+  put 'CLM51,BENE7,1980-01-15,PRV3,True,no,10';
+  put 'CLM52,BENE8,1980-01-15,PRV3,True,no,20';
+  file "&TEST_DIR./mixed.csv";
+  put 'claim_id,member_id,dob,provider_id,in_network,smoker,paid_amount';
+  put 'CLM51,BENE7,1980-01-15,PRV3,True,no,10';
+  put 'CLM52,X7,1980-01-15,PRV3,True,no,20';
+run;
+%read_mapped_csv(client=ids, path=&TEST_DIR./letters.csv, out=work.letters_source)
+%stage_client(source=work.letters_source, claims=work.letters_claim, members=work.letters_member,
+  providers=work.letters_provider, as_of=2026-12-08)
+proc sql noprint;
+  select catx(' ', claim_id, member_id, provider_id) into :LETTERS separated by ' '
+    from work.letters_claim order by claim_id;
+quit;
+%expect(case=16 letters in front of an ID are dropped, actual=&LETTERS.&STAGE_PROBLEM.,
+  expected=51 7 3 52 8 3)
+%read_mapped_csv(client=ids, path=&TEST_DIR./mixed.csv, out=work.mixed_source)
+%stage_client(source=work.mixed_source, claims=work.mixed_claim, members=work.mixed_member,
+  providers=work.mixed_provider, as_of=2026-12-08)
+%expect(case=17 IDs that would become the same number are refused, actual=&STAGE_PROBLEM.,
+  expected=an ID has other letters in front in 1 row(s) such as 2)
+
+/* Client two has its members in a second file, coded values, and NA for none. */
+data _null_;
+  file "&TEST_DIR./two_map.csv";
+  put 'two,claims,claim,claim_id,';
+  put 'two,claims,person,member_id,';
+  put 'two,claims,code,diagnosis_code,';
+  put 'two,claims,paid,paid_amount,';
+  put 'two,members,person,member_id,';
+  put 'two,members,sex,gender,';
+  put 'two,members,state,region,';
+  file "&TEST_DIR./two_claims.csv";
+  put 'claim,person,code,paid';
+  put '3,8,0389,30';
+  put '1,7,NA,10';
+  put '2,8,4019,20';
+  file "&TEST_DIR./two_members.csv";
+  put 'state,person,sex';
+  put '39,7,1';
+  put '5,8,2';
+run;
+data work.column_map;
+  infile "&TEST_DIR./two_map.csv" dsd truncover;
+  if _n_ = 1 then do until(done);
+    set work.column_map end=done;
+    output;
+  end;
+  input client_id file_role source_column target_column default_value;
+  output;
+run;
+data work.value_map;
+  length client_id $ 32 target_column $ 32 source_value value_label $ 80;
+  client_id = 'two';
+  target_column = 'gender';
+  source_value = '1';
+  value_label = 'Male';
+  output;
+  source_value = '2';
+  value_label = 'Female';
+  output;
+  target_column = 'region';
+  source_value = '39';
+  value_label = 'PA';
+  output;
+run;
+%read_mapped_csv(client=two, path=&TEST_DIR./two_claims.csv, out=work.two_claims, missing_text=NA,
+  place=Inpatient)
+%read_mapped_csv(client=two, role=members, path=&TEST_DIR./two_members.csv, out=work.two_members,
+  missing_text=NA)
+%join_member_file(claims=work.two_claims, members=work.two_members, out=work.two_source)
+%apply_value_map(client=two, data=work.two_source)
+proc sql noprint;
+  select catx(' ', raw_claim_id, coalescec(raw_diagnosis_code, 'none'), raw_gender,
+              raw_place_of_service)
+    into :TWO_ROWS separated by ' '
+    from work.two_source order by source_row;
+quit;
+%expect(case=18 members and labels are added and codes keep their zeros,
+  actual=&JOIN_PROBLEM.&TWO_ROWS.,
+  expected=3 0389 Female Inpatient 1 none Male Inpatient 2 4019 Female Inpatient)
+%expect(case=19 a code without a label is reported, actual=&VALUE_PROBLEM.,
+  expected=region has a code that config/value_map.csv does not list in 2 row(s))
+
+data work.one_member;
+  set work.two_members;
+  where raw_member_id ne '7';
+run;
+%join_member_file(claims=work.two_claims, members=work.one_member, out=work.lost_source)
+%expect(case=20 a claim without a member is refused, actual=&JOIN_PROBLEM.,
+  expected=1 claim(s) have a member who is not in the members file)
