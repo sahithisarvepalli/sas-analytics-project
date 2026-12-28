@@ -27,6 +27,8 @@ have very limited value for conclusions about real Medicare members. The site sa
 
 Ages are worked out on 31 December 2009, the day of the last claim (`data_as_of`).
 
+Eleven chronic conditions and end-stage renal disease are read, for the condition report and the model.
+
 ## Before You Add a Dataset
 
 1. Find the original source. The license an uploader chose is not enough.
