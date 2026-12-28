@@ -16,7 +16,7 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
    not case-sensitive, so the parameter refers to itself and becomes blank. */
 %macro stage_client(source=, claims=, members=, providers=, as_of=);
   %global STAGE_PROBLEM STAGE_CHECKS;
-  %local as_of_date n_rules n_repeated_ids repeated_rows negative_paid member_conflicts
+  %local as_of_date n_rules n_rows mixed_ids n_repeated_ids repeated_rows negative_paid member_conflicts
          provider_conflicts;
   %let STAGE_CHECKS =;
   %if %length(&as_of.) = 0 %then %do;
@@ -30,49 +30,31 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
   %end;
   %let STAGE_PROBLEM = no claim rows;
   /* REMEMBER: a _TEMPORARY_ array cannot use {*}, so its size must be given. */
-  %let n_rules = 17;
+  %let n_rules = 16;
+
+  /* REMEMBER: no RETAIN, _N_ or END= in this step, so each row is handled on its
+     own. Such a step gives the same result when SAS Viya splits the rows over
+     threads. Whatever needs all rows comes in the steps after it. */
 
   data &claims.(keep=client_id claim_id member_id provider_id service_date diagnosis_code
                      procedure_code billed_amount allowed_amount paid_amount place_of_service)
        work._stage_members(keep=client_id claim_id member_id dob age gender region smoker)
        work._stage_providers(keep=client_id claim_id provider_id specialty in_network
-                                  provider_region);
-    set &source. end=last;
+                                  provider_region)
+       work._violations(keep=rule_no source_row);
+    set &source.;
     length claim_id member_id provider_id service_date 8 diagnosis_code procedure_code $ 8
            billed_amount allowed_amount paid_amount 8 place_of_service $ 20
            dob age 8 gender $ 10 region $ 50 smoker $ 7
-           specialty $ 80 in_network 8 provider_region $ 50
-           problems $ 2000 prefix $ 20;
-    /* The log is public, so a problem names the rule and the first three rows,
-       never the value. */
-    array rule{&n_rules.} $ 40 _temporary_ (
-      'member_id is not 1 to 15 digits' 'provider_id is not 1 to 15 digits'
-      'service_date is not YYYY-MM-DD' 'paid_amount is not a number'
-      'billed_amount is not a number' 'allowed_amount is not a number'
-      'age is not a number' 'dob is not YYYY-MM-DD' 'in_network is not yes or no'
-      'diagnosis_code is over 8 characters' 'procedure_code is over 8 characters'
-      'smoker is not yes or no' 'claim_id is not 1 to 15 digits' 'region is over 50 characters'
-      'service_date is after the as-of date' 'age is not 0 to 120'
-      'an ID has other letters in front');
+           specialty $ 80 in_network 8 provider_region $ 50;
     array is_bad{&n_rules.} _temporary_;
-    array n_bad{&n_rules.} _temporary_ (&n_rules. * 0);
-    array bad_rows{&n_rules.} $ 40 _temporary_;
-    array raw_id{3} raw_claim_id raw_member_id raw_provider_id;
-    array id{3} claim_id member_id provider_id;
-    array first_prefix{3} $ 20 _temporary_;
     format service_date dob yymmdd10. billed_amount allowed_amount paid_amount 14.2;
 
     /* REMEMBER: ?? keeps a bad value from writing "Invalid data" notes, so
        the checks below can report it in plain words instead. */
-    /* Letters in front of an ID are dropped only when every row has the same
-       ones, so two IDs cannot become the same number. */
-    is_bad{17} = 0;
-    do i = 1 to dim(id);
-      id{i} = parse_id(raw_id{i});
-      prefix = compress(raw_id{i}, , 'ds');
-      if _n_ = 1 then first_prefix{i} = prefix;
-      if id{i} ne . and prefix ne first_prefix{i} then is_bad{17} = 1;
-    end;
+    claim_id = parse_id(raw_claim_id);
+    member_id = parse_id(raw_member_id);
+    provider_id = parse_id(raw_provider_id);
     service_date = input(raw_service_date, ?? yymmdd10.);
 
     /* REMEMBER: ROUND(x, 0.01) rounds halves away from zero; ROUNDE
@@ -134,21 +116,60 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
     /* A birth date after the as-of date gives an age below 0. */
     is_bad{16} = (age ne . and not (0 <= age <= 120));
 
-    do i = 1 to dim(is_bad);
-      if is_bad{i} then do;
-        n_bad{i} = n_bad{i} + 1;
-        if n_bad{i} <= 3 then bad_rows{i} = catx(' ', bad_rows{i}, source_row);
-      end;
-    end;
-
-    if last then do;
-      do i = 1 to dim(is_bad);
-        if n_bad{i} > 0 then problems = catx(' - ', problems,
-          catx(' ', rule{i}, 'in', n_bad{i}, 'row(s) such as', bad_rows{i}));
-      end;
-      call symputx('STAGE_PROBLEM', problems, 'G');
+    output &claims. work._stage_members work._stage_providers;
+    do rule_no = 1 to dim(is_bad);
+      if is_bad{rule_no} then output work._violations;
     end;
   run;
+
+  /* Letters in front of an ID are dropped only when every row has the same
+     ones, so two IDs cannot become the same number. A dash stands for no
+     letters, because MIN and MAX leave out blanks. */
+  proc sql noprint;
+    select count(*),
+           catx(' and ', case when min(claim) ne max(claim) then 'claim_id' else ' ' end,
+                         case when min(member) ne max(member) then 'member_id' else ' ' end,
+                         case when min(provider) ne max(provider) then 'provider_id' else ' ' end)
+      into :n_rows trimmed, :mixed_ids trimmed
+      from (select coalescec(compress(raw_claim_id, , 'ka'), '-') as claim,
+                   coalescec(compress(raw_member_id, , 'ka'), '-') as member,
+                   coalescec(compress(raw_provider_id, , 'ka'), '-') as provider
+              from &source.);
+  quit;
+  %if &n_rows. > 0 %then %let STAGE_PROBLEM =;
+
+  /* The log is public, so a problem names the rule and the first three rows,
+     never the value. With no bad rows this step does nothing. */
+  proc sort data=work._violations;
+    by rule_no source_row;
+  run;
+  data _null_;
+    set work._violations end=last;
+    by rule_no;
+    length problems $ 2000 bad_rows $ 40;
+    retain problems bad_rows;
+    array rule{&n_rules.} $ 40 _temporary_ (
+      'member_id is not 1 to 15 digits' 'provider_id is not 1 to 15 digits'
+      'service_date is not YYYY-MM-DD' 'paid_amount is not a number'
+      'billed_amount is not a number' 'allowed_amount is not a number'
+      'age is not a number' 'dob is not YYYY-MM-DD' 'in_network is not yes or no'
+      'diagnosis_code is over 8 characters' 'procedure_code is over 8 characters'
+      'smoker is not yes or no' 'claim_id is not 1 to 15 digits' 'region is over 50 characters'
+      'service_date is after the as-of date' 'age is not 0 to 120');
+    if first.rule_no then do;
+      n_bad = 0;
+      bad_rows = ' ';
+    end;
+    n_bad + 1;
+    if n_bad <= 3 then bad_rows = catx(' ', bad_rows, source_row);
+    if last.rule_no then problems = catx(' - ', problems,
+      catx(' ', rule{rule_no}, 'in', n_bad, 'row(s) such as', bad_rows));
+    if last then call symputx('STAGE_PROBLEM', problems, 'G');
+  run;
+  %if %length(&mixed_ids.) > 0 %then %do;
+    %if %length(&STAGE_PROBLEM.) > 0 %then %let STAGE_PROBLEM = &STAGE_PROBLEM. -;
+    %let STAGE_PROBLEM = &STAGE_PROBLEM. &mixed_ids. with different letters in front;
+  %end;
 
   /* A repeated row can be a claim sent twice or two claims that look the same.
      Without a claim ID nobody can tell, so it is counted, not removed. A repeated
@@ -198,6 +219,6 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
   run;
 
   proc datasets library=work nolist nowarn;
-    delete _stage_members _stage_providers;
+    delete _stage_members _stage_providers _violations;
   quit;
 %mend stage_client;

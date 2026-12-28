@@ -217,7 +217,7 @@ quit;
 %stage_client(source=work.mixed_source, claims=work.mixed_claim, members=work.mixed_member,
   providers=work.mixed_provider, as_of=2026-12-08)
 %expect(case=17 IDs that would become the same number are refused, actual=&STAGE_PROBLEM.,
-  expected=an ID has other letters in front in 1 row(s) such as 2)
+  expected=member_id with different letters in front)
 
 /* 12.5 must not become 125, and 16 digits are more than a number holds. */
 data _null_;
