@@ -1,10 +1,12 @@
 /*
 Purpose: Build the KPI and chart tables for all clients.
-Inputs:  data/processed/dw/ from load_star_schema.sas.
-Outputs: data/processed/kpi/: the tables of src/macros/summarize_claims.sas,
-         and one NOTE per client with its totals.
+Inputs:  data/processed/dw/ from load_star_schema.sas, and MEMBER_CONDITION in
+         data/processed/staging/.
+Outputs: data/processed/kpi/: the tables of src/macros/summarize_claims.sas
+         and summarize_conditions.sas, and one NOTE per client with its totals.
 Usage:   Runs after load_star_schema.sas in run_pipeline.sas. The tables are
-         replaced only when they all add up to the claims in the fact table.
+         replaced only when they add up to the claims in the fact table. The
+         conditions overlap, so they are not part of that check.
 */
 %include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
 
@@ -15,10 +17,13 @@ Usage:   Runs after load_star_schema.sas in run_pipeline.sas. The tables are
     %return;
   %end;
 
+  %summarize_conditions(claims=dw.fact_claims, conditions=staging.member_condition)
+
   %make_folders(root=&PROJECT_ROOT., path=data/processed/kpi)
   libname kpi "&PROJECT_ROOT./data/processed/kpi";
   proc copy in=work out=kpi memtype=data;
     select kpis monthly paid_to_billed network_summary diagnosis_summary
+           provider_summary setting_summary condition_summary
            dash_headline dash_monthly dash_region_network dash_paid_to_billed_region;
   run;
   quit;
@@ -29,5 +34,6 @@ Usage:   Runs after load_star_schema.sas in run_pipeline.sas. The tables are
   run;
 %mend build_kpi_tables;
 
+libname staging "&PROJECT_ROOT./data/processed/staging" access=readonly;
 libname dw "&PROJECT_ROOT./data/processed/dw";
 %build_kpi_tables()

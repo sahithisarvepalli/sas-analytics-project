@@ -2,8 +2,9 @@
 Purpose: Read each client's files into one table with the common columns, as
          text.
 Inputs:  data/raw/<client_id>/ and the files in config/.
-Outputs: WORK.SOURCE_<client_id>, one row per claim, and one NOTE per client with
-         its row count.
+Outputs: WORK.SOURCE_<client_id>, one row per claim; WORK.COND_<client_id>, one
+         row per member and chronic condition; and one NOTE per client with its
+         row count.
 Usage:   Runs after fetch_kaggle_data.sas in run_pipeline.sas.
 */
 %include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
@@ -72,6 +73,11 @@ Usage:   Runs after fetch_kaggle_data.sas in run_pipeline.sas.
   %apply_value_map(client=&client., data=work.source_&client.)
   %if %length(&VALUE_PROBLEM.) > 0 %then %do;
     %pipeline_fail(source=ingest_source_files, message=&client.: &VALUE_PROBLEM..)
+    %return;
+  %end;
+  %stage_conditions(client=&client., members=&member_file., out=work.cond_&client.)
+  %if %length(&CONDITION_PROBLEM.) > 0 %then %do;
+    %pipeline_fail(source=ingest_source_files, message=&client.: &CONDITION_PROBLEM..)
     %return;
   %end;
   proc sql noprint;

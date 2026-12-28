@@ -206,7 +206,7 @@ and each claim has its member, provider and date. If one fails, the last good ta
 
 ### Step 5: Add Up
 
-[`summarize_claims.sas`](../src/macros/summarize_claims.sas) joins the tables and builds nine summaries. Our
+[`summarize_claims.sas`](../src/macros/summarize_claims.sas) joins the tables and builds twelve summaries. Our
 claim becomes part of this row in
 [`kpis.csv`](../results/data/client_a/kpis.csv), if you imagine it in the file:
 
@@ -215,7 +215,7 @@ age_band,member_region,in_network,claims,paid_total,paid_avg
 31-45,northwest,True,96,1117738.19,11643.106146
 ```
 
-The five main tables must each add up to the fact table. A claim lost or doubled in a join stops the run.
+The seven main tables must each add up to the fact table. A claim lost or doubled in a join stops the run.
 
 ### Step 6: Predict
 
@@ -226,7 +226,7 @@ who is in the top 10% by total amount. A fifth of the members is held back for t
 | --- | ---: | ---: | --- |
 | Acme | 0.95 | 93% | Useful, mostly thanks to the smoking column |
 | MedTrust | 0.50 | 50% | A coin toss. Only age is left to learn from |
-| Medicare | 0.53 | 60% | Little better. Only age and state are used |
+| Medicare | 0.78 | 71% | Useful, mostly thanks to the chronic conditions |
 
 Only these scores are saved. The prediction for a single person never is.
 

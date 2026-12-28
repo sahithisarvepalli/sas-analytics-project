@@ -25,7 +25,7 @@ DATA_SUFFIXES = {
 DATA_FOLDERS = re.compile(r"config/[^/]+\.csv|results/data/[^/]+/[^/]+\.csv")
 # Result files hold groups, never a person or a claim: other columns fail.
 RESULT_COLUMN = re.compile(
-    r"age_band|member_region|in_network|month|diagnosis_code|claims|\w+_(?:total|avg|pct)"
+    r"age_band|member_region|in_network|month|diagnosis_code|provider_id|place_of_service|condition|claims|\w+_(?:total|avg|pct)"
     r"|train_members|test_members|auc"
 )
 MIN_CLAIMS = 11  # CMS cell size suppression policy: never publish a count of 1 to 10

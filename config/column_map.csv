@@ -76,21 +76,21 @@ client_c,members,Gender,gender,
 client_c,members,State,region,
 client_c,members,DOD,_IGNORE_,
 client_c,members,Race,_IGNORE_,
-client_c,members,RenalDiseaseIndicator,_IGNORE_,
+client_c,members,RenalDiseaseIndicator,_CONDITION_,End-stage renal disease
 client_c,members,County,_IGNORE_,
 client_c,members,NoOfMonths_PartACov,_IGNORE_,
 client_c,members,NoOfMonths_PartBCov,_IGNORE_,
-client_c,members,ChronicCond_Alzheimer,_IGNORE_,
-client_c,members,ChronicCond_Heartfailure,_IGNORE_,
-client_c,members,ChronicCond_KidneyDisease,_IGNORE_,
-client_c,members,ChronicCond_Cancer,_IGNORE_,
-client_c,members,ChronicCond_ObstrPulmonary,_IGNORE_,
-client_c,members,ChronicCond_Depression,_IGNORE_,
-client_c,members,ChronicCond_Diabetes,_IGNORE_,
-client_c,members,ChronicCond_IschemicHeart,_IGNORE_,
-client_c,members,ChronicCond_Osteoporasis,_IGNORE_,
-client_c,members,ChronicCond_rheumatoidarthritis,_IGNORE_,
-client_c,members,ChronicCond_stroke,_IGNORE_,
+client_c,members,ChronicCond_Alzheimer,_CONDITION_,Alzheimer disease or dementia
+client_c,members,ChronicCond_Heartfailure,_CONDITION_,Heart failure
+client_c,members,ChronicCond_KidneyDisease,_CONDITION_,Chronic kidney disease
+client_c,members,ChronicCond_Cancer,_CONDITION_,Cancer
+client_c,members,ChronicCond_ObstrPulmonary,_CONDITION_,COPD
+client_c,members,ChronicCond_Depression,_CONDITION_,Depression
+client_c,members,ChronicCond_Diabetes,_CONDITION_,Diabetes
+client_c,members,ChronicCond_IschemicHeart,_CONDITION_,Ischemic heart disease
+client_c,members,ChronicCond_Osteoporasis,_CONDITION_,Osteoporosis
+client_c,members,ChronicCond_rheumatoidarthritis,_CONDITION_,Arthritis
+client_c,members,ChronicCond_stroke,_CONDITION_,Stroke
 client_c,members,IPAnnualReimbursementAmt,_IGNORE_,
 client_c,members,IPAnnualDeductibleAmt,_IGNORE_,
 client_c,members,OPAnnualReimbursementAmt,_IGNORE_,

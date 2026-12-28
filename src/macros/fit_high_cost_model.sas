@@ -1,19 +1,22 @@
 /*
 Purpose: Predict which members are in the top 10% by paid total, from age,
-         region, network and smoking, and test it on members the model has not
-         seen.
+         region, network, smoking and chronic conditions, and test it on
+         members the model has not seen.
 Inputs:  data= one row per member of one client: MEMBER_ID, AGE,
          MEMBER_REGION, IN_NETWORK, SMOKER, CLAIMS, PAID_TOTAL. Members
-         without an age are left out.
+         without an age are left out. flags= more columns to predict from, each
+         1 or 0, or blank.
 Outputs: out= one row for model_evaluation.csv. Globals MODEL_PREDICTORS, the
          columns used, and MODEL_PROBLEM: why there is no model, or blank.
          Without a model the scores in the row are missing.
 Usage:   %fit_high_cost_model(data=work.members, out=work.evaluation)
 */
-%macro fit_high_cost_model(data=, out=);
+%macro fit_high_cost_model(data=, out=, flags=);
   %global MODEL_PROBLEM MODEL_PREDICTORS;
-  %local n_high i column n_values classes n_unscored;
+  %local n_high n_flags i column columns n_values classes n_unscored;
   %let MODEL_PREDICTORS =;
+  %let n_flags = 0;
+  %if %length(&flags.) > 0 %then %let n_flags = %sysfunc(countw(&flags.));
   %let MODEL_PROBLEM = no member has an age;
   proc sql;
     create table &out. as
@@ -66,6 +69,7 @@ Usage:   %fit_high_cost_model(data=work.members, out=work.evaluation)
       group by member_region;
     create table work._grouped as
       select s.member_id, s.age, s.in_network, s.smoker, s.high_cost, s.selected,
+             %do i = 1 %to &n_flags.; s.%scan(&flags., &i.), %end;
              case when r.n_members >= 100 then s.member_region
                   when (select sum(n_members) from work._regions where n_members < 100) >= 100
                     then 'Other'
@@ -91,14 +95,15 @@ Usage:   %fit_high_cost_model(data=work.members, out=work.evaluation)
 
   /* A column with one value cannot explain anything. */
   %let classes =;
-  %do i = 1 %to 4;
-    %let column = %scan(age member_region in_network smoker, &i.);
+  %let columns = age member_region in_network smoker &flags.;
+  %do i = 1 %to %sysfunc(countw(&columns.));
+    %let column = %scan(&columns., &i.);
     proc sql noprint;
       select count(distinct &column.) into :n_values trimmed from work._train;
     quit;
     %if &n_values. > 1 %then %do;
       %let MODEL_PREDICTORS = &MODEL_PREDICTORS. &column.;
-      %if &column. ne age %then %let classes = &classes. &column.;
+      %if &i. >= 2 and &i. <= 4 %then %let classes = &classes. &column.;
     %end;
   %end;
   %if %length(&MODEL_PREDICTORS.) = 0 %then %do;

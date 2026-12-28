@@ -53,3 +53,7 @@ client_c,region,51,WV
 client_c,region,52,WI
 client_c,region,53,WY
 client_c,region,54,Other
+client_c,_CONDITION_,0,No
+client_c,_CONDITION_,1,Yes
+client_c,_CONDITION_,2,No
+client_c,_CONDITION_,Y,Yes

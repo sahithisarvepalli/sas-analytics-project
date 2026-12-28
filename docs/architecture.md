@@ -76,10 +76,16 @@ it. The high-cost model reads the staged tables, because it needs the exact age.
 - The run stops if a KPI table's claims or paid total differ from the fact table, so a claim
   lost or doubled in a join cannot go unnoticed.
 
+### Conditions
+
+A member can have several chronic conditions, so they are not a column of `dim_member`. `stage_conditions.sas`
+makes one row per member and condition in `staging.member_condition`, and `summarize_conditions.sas` works
+out what the members with each condition cost. These rows overlap, so they are not part of the totals check.
+
 ## The High-Cost Model
 
 `PROC LOGISTIC` predicts which members are in the top 10% by paid total, from age, region,
-network and smoking.
+network, smoking and chronic conditions.
 
 - A fifth of the members, taken from both classes with a fixed seed, is held back. The scores come
   only from them, and a second run gives the same scores.
@@ -97,7 +103,10 @@ for single members are never saved.
 | --- | --- | --- | --- |
 | `client_a` | 0.95 | 93% | Useful. Without smoking the AUC was 0.52 |
 | `client_b` | 0.50 | 50% | No better than guessing: only age is left to predict from |
-| `client_c` | 0.53 | 60% | Close to guessing: age and state say little about cost |
+| `client_c` | 0.78 | 71% | Useful: the chronic conditions say much more than age and state |
+
+The conditions and claims of `client_c` are from the same year. The model therefore explains high cost and
+does not forecast it.
 
 The files of `client_a` and `client_b` have no member ID, so each row counts as one member with one claim.
 For them the model finds costly rows, not people whose costs add up over several claims.
@@ -122,7 +131,7 @@ every claim has its member, provider and date. A failed run keeps the last good 
 ## The Site
 
 `make site` writes `site/`, which is never committed. Open `site/index.html` in a browser. Each client
-has one page with up to six reports, and an Excel workbook with one sheet per result file.
+has one page with up to nine reports, and an Excel workbook with one sheet per result file.
 
 - A report, column or sheet that holds only a default value, such as `Z00` or in network, is left
   out, and the page says so. `config/column_map.csv` shows which columns a client's file really has.

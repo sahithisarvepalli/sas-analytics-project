@@ -39,6 +39,9 @@ NOTE: [run_pipeline] DONE. All steps passed for RUN_DATE=<date>.
 | `paid_to_billed.csv` | `member_region`, `in_network`, `claims`, `billed_total`, `allowed_total`, `paid_total`, `paid_to_billed_pct`, `allowed_ratio_pct` | `region_detail` = `all` |
 | `network_summary.csv` | `in_network`, `claims`, `paid_total`, `paid_avg`, `utilization_pct` | Every client |
 | `diagnosis_summary.csv` | `diagnosis_code`, `claims`, `paid_total`, `paid_avg`, `billed_total` | Every client |
+| `provider_summary.csv` | `provider_id`, `claims`, `paid_total`, `paid_avg` | Every client |
+| `setting_summary.csv` | `place_of_service`, `claims`, `paid_total`, `paid_avg`, `claims_pct`, `paid_pct` | Every client |
+| `condition_summary.csv` | `condition`, `claims`, `paid_total`, `member_avg` | Clients with conditions, now `client_c` |
 | `dash_headline.csv` | `claims`, `paid_total`, `paid_avg` | Every client |
 | `dash_monthly.csv` | `month`, `claims`, `paid_total` | Every client |
 | `dash_region_network.csv` | `member_region`, `in_network`, `claims`, `paid_total` | Every client, top 10 regions |
@@ -48,6 +51,8 @@ NOTE: [run_pipeline] DONE. All steps passed for RUN_DATE=<date>.
 The `dash_` files feed the charts, so CI never has to sum anything. The top 10 regions are
 those with the highest paid total.
 
+- `member_avg` is the paid total per member. A member with two conditions counts in both, so the rows of
+  `condition_summary.csv` overlap. `All members` is there to compare with.
 - `month` is the first day of the month, `YYYY-MM-DD`. `in_network` is `True` or `False`.
 - Totals and percentages have two decimals, averages six, `auc` four. A missing value is an empty field.
 - A group of fewer than 11 members is left out, and so is the next smallest when the total would give the

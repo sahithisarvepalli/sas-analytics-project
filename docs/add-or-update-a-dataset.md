@@ -71,6 +71,9 @@ which source column means the same thing:
   `client_b,claims,,place_of_service,Hospital`.
 - **A members file:** it feeds `age`, `dob`, `gender`, `region` and `smoker`. Map the member ID in both
   files, because SAS joins them on it.
+- **Chronic conditions:** a yes or no column of the members file maps to `_CONDITION_`, with the name of the
+  condition as the last field, such as `client_c,members,ChronicCond_Diabetes,_CONDITION_,Diabetes`. List its
+  codes in `config/value_map.csv` as `Yes` or `No`, such as `client_c,_CONDITION_,1,Yes`.
 - **Claims in several files:** they must have a claim ID, and it must not repeat between files.
 - **Codes:** add a row to `config/value_map.csv` for every code in the column, such as
   `client_c,gender,1,Male`. A code that is not listed stops the run.

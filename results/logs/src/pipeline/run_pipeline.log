@@ -4,24 +4,24 @@ NOTE: PROCEDURE PRINTTO used (Total process time):
       
 
 
-NOTE: [save_log] START src/pipeline/run_pipeline commit=52a3bc419423af9d0d43bb1d3e59818257698622 sas=9.04.01M9P060525
+NOTE: [save_log] START src/pipeline/run_pipeline commit=1fe96351b52d44f321ee9823d6e011b2ac2688a0 sas=9.04.01M9P060525
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
 NOTE: [save_log] SOURCE src/pipeline/run_pipeline.sas sha256=89d12f47af30c5cb60ea4321bafa1fbb606d428a45000a653fdbbcb33b8ff07f
 NOTE: [save_log] SOURCE ondemand/save_logs.sas sha256=50f616a82a29648db245f61fee1f667adb8904b4a07b650121463833f994da5a
-NOTE: [save_log] SOURCE src/pipeline/build_kpi_tables.sas sha256=7274f902cf096c2c44542578a4c425aa6959abafadc0d833ed0a60d3e20ad55d
-NOTE: [save_log] SOURCE src/pipeline/export_results.sas sha256=43f5423688ff2f4670d482513738a30d2f3e441075721d80957520e7eb8218c6
+NOTE: [save_log] SOURCE src/pipeline/build_kpi_tables.sas sha256=6c7cce284d31c841a51515edaf5ea3b21312f1c0de6d8d73bd405718679ec669
+NOTE: [save_log] SOURCE src/pipeline/export_results.sas sha256=2324fb7618edad3186d13dcce5ec642549fddf8c31736fd10ff90f8ee93ae8c2
 NOTE: [save_log] SOURCE src/pipeline/fetch_kaggle_data.sas sha256=b3ff07037abb56b317a8fd23684c8fef04b9b4c08597ecf977e82911b29250d0
-NOTE: [save_log] SOURCE src/pipeline/ingest_source_files.sas sha256=d9286d05bb10501abeeb568bed92c0714837ebc2b58ff5d130996bbff2a82d6f
-NOTE: [save_log] SOURCE src/pipeline/load_staging.sas sha256=d152537df7dc365e677a75734a902d8adbb02895435da469cbaa58d85e6332e7
+NOTE: [save_log] SOURCE src/pipeline/ingest_source_files.sas sha256=16746858c9a21fa73b0a665bba7e94617f1e7c8b7f131644119694ef3465a3e9
+NOTE: [save_log] SOURCE src/pipeline/load_staging.sas sha256=4a6dc497abcf556e1cf8dfdb6716907fa6fe02d0536fb7d609c02d3761906e84
 NOTE: [save_log] SOURCE src/pipeline/load_star_schema.sas sha256=fff012c5e57e9ba77f5fac7a2b84fa8ea9c350eab8e515edb020d7efe24ef542
-NOTE: [save_log] SOURCE src/pipeline/pipeline_config.sas sha256=ab10e2810edd270b30f0ec160118eb8587015817ca4866f91705200513d7a187
-NOTE: [save_log] SOURCE src/pipeline/score_high_cost_members.sas sha256=16262f5bd92cbcbddc5547533dc25644b57aae41b777f436522a7c94e25932f3
-NOTE: [save_log] SOURCE src/macros/apply_value_map.sas sha256=bb8d1301014e2427faaec554e2064b0e5e3aed24004b523b38753c75d5b8f485
+NOTE: [save_log] SOURCE src/pipeline/pipeline_config.sas sha256=f1fd7afaadb1ac16e92cf0d33893de1fab820d823efd3013db920bf606e94570
+NOTE: [save_log] SOURCE src/pipeline/score_high_cost_members.sas sha256=76fc9f35010ba52132202b71c862214a2bb3e0c9635d1158a4f7f1f596644c83
+NOTE: [save_log] SOURCE src/macros/apply_value_map.sas sha256=08392f6d3bf41a306e1539a96a68f30e923355d66cc9e6380c3a18955dee2ba5
 NOTE: [save_log] SOURCE src/macros/build_star_schema.sas sha256=45ca9094b7b2c243ed3dfdd9792b88ec7c83a3819013af4139c01f39a0bbbe72
 NOTE: [save_log] SOURCE src/macros/check_csv_file.sas sha256=36980a9e26f9190ed2e06375871e546a78435e74f7f612c31a9513c91371e79e
 NOTE: [save_log] SOURCE src/macros/check_star_schema.sas sha256=576f7d1e28eafbae0ac56498272ce8802cb99f07b41ee12f8daf77b08d3a42a8
@@ -30,27 +30,29 @@ NOTE: [save_log] SOURCE src/macros/evaluate_predictions.sas sha256=0a39a4e42aa05
 NOTE: [save_log] SOURCE src/macros/expect.sas sha256=20f402b661ed07218535f0af6eaf00f1b2b2579f3fc166568c1823f51f129046
 NOTE: [save_log] SOURCE src/macros/extract_from_zip.sas sha256=2a28838bfef5b69c168108056a7fa7f9f5bba630efb99483a994c5815493fff4
 NOTE: [save_log] SOURCE src/macros/fail_on_sas_error.sas sha256=607602ae26e5f9b262a203c3a66d468d9fd03092d27c58697ce98eb9806380e8
-NOTE: [save_log] SOURCE src/macros/fit_high_cost_model.sas sha256=9cc053fa48fbb5d81c254b7114347b0464d6317b4efa7083b9c64556f66c25f9
+NOTE: [save_log] SOURCE src/macros/fit_high_cost_model.sas sha256=34ea84de375de04c2a57acb34368961ebf43451757b93567783580b624061795
 NOTE: [save_log] SOURCE src/macros/hide_small_groups.sas sha256=9482ad9fcd0c9860b1799a99aa52cc5264b62a0ff5511601b834f6088644336f
-NOTE: [save_log] SOURCE src/macros/join_member_file.sas sha256=22b5916296fe13f2bc52ba8d2a71eea00e77682cde5dfcfa46c0496408b104f5
+NOTE: [save_log] SOURCE src/macros/join_member_file.sas sha256=766ed412f07e4b68048241c0d7c3252819e69aa45a0ff0804de039a95b2cc44d
 NOTE: [save_log] SOURCE src/macros/make_age_band_format.sas sha256=dc5246fda6a1b54981a76e83b379fe199d3429bc99fa722b1c3e6f3fae01549a
 NOTE: [save_log] SOURCE src/macros/make_folders.sas sha256=6fdbfc3fba7286e6a72ccc6940071b0e970642fd5cb5238f87ff76e62097c82f
 NOTE: [save_log] SOURCE src/macros/pipeline_fail.sas sha256=85137fb8b123771417c354f12c2461eb35c4086e235a7ffd71b4527f69378928
 NOTE: [save_log] SOURCE src/macros/quantile_linear.sas sha256=7cc7c6e53af4a93ca52fc9ee356597f8c1e9d814f2322f595daf685531a0e25d
-NOTE: [save_log] SOURCE src/macros/read_config.sas sha256=50df9c1e4d6ec2b2fa2e5b90f7952a1bd8570ca911289737e52bc873a7572eb1
+NOTE: [save_log] SOURCE src/macros/read_config.sas sha256=095a193e6d27c6242e0bddcfd829b79c6e134e5a8d58e735ec55a6b07dcb232b
 NOTE: [save_log] SOURCE src/macros/read_kaggle_login.sas sha256=08a2ac973c02b75624f0047579f5069cf4237f96bddb9d23141690eda7d2883e
-NOTE: [save_log] SOURCE src/macros/read_mapped_csv.sas sha256=af86f8df201faa754b620b283d383f36c7eb3f5ee704822e6c79f8c9e8047f29
+NOTE: [save_log] SOURCE src/macros/read_mapped_csv.sas sha256=763f4720196e953b3f296eee0236349e59d3254f066e587678fd7f5489a525fd
 NOTE: [save_log] SOURCE src/macros/replace_star_schema.sas sha256=44141ff09f0d620b4acaa709ee789d1d678760bfb6eeab4621955fcc13657f51
 NOTE: [save_log] SOURCE src/macros/stage_client.sas sha256=4643e135b60b982f91d1a407f5fbcfd04b00174cb7bcef67c3d19be624b04a94
-NOTE: [save_log] SOURCE src/macros/summarize_claims.sas sha256=fcff50cfbc338dce4e3a06cd9da69c35e6b1564973dfdcee8330be0a31429ec1
+NOTE: [save_log] SOURCE src/macros/stage_conditions.sas sha256=d9c5ba505fab1ae5571100baa6fd2bb8b75dcb8a55de50451c6417f800343c41
+NOTE: [save_log] SOURCE src/macros/summarize_claims.sas sha256=f90d92e43920de195587e9662d6669dbd873a1423861664cc83769a984db293f
+NOTE: [save_log] SOURCE src/macros/summarize_conditions.sas sha256=375d56d74e80979c45e6873dac5d805a84e39d0fac3804f069bcc4d4feeffaa2
 NOTE: [save_log] SOURCE src/macros/write_csv.sas sha256=6c1fb0d4be24c89d2e4713368eccc4743926d7d384a4da9f29ac25be7588507c
-NOTE: [save_log] SOURCE config/column_map.csv sha256=6749655899fe7c5ce2879919e348e978b118136c4d7067147b928e99d10e2b66
+NOTE: [save_log] SOURCE config/column_map.csv sha256=9797519e3887665e9f017166234328ce747e51c80eabfbd1aca0e251a3716c9a
 NOTE: [save_log] SOURCE config/datasets.csv sha256=800779599458249eacc17f2c7a04f8d4313baf5d921da3cf514c8bb4a043d2ca
 NOTE: [save_log] SOURCE config/source_files.csv sha256=441875e08ddd1c2ad69d83d2c42ec7e193d5b32387ce4a4153cc313fa39c9c7d
-NOTE: [save_log] SOURCE config/value_map.csv sha256=c46f604f796c84e87d161bb2f3363de18f690b946da7e96c74c9f176384a5b73
+NOTE: [save_log] SOURCE config/value_map.csv sha256=7573586bdf653c8b0f3468c7ef4e75336d20e39ec982fe102336bcd6b378cb07
 NOTE: DATA statement used (Total process time):
       real time           0.01 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: [pipeline_config] PROJECT_ROOT=~/sas-analytics-run RUN_DATE=2026-12-28 status=OK
@@ -61,7 +63,7 @@ NOTE: The infile "~/sas-analytics-run/config/datasets.csv" is:
       Filename=~/sas-analytics-run/config/datasets.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:46:10,
+      Last Modified=28Dec2026:17:57:32,
       File Size (bytes)=628
 
 NOTE: 3 records were read from the infile "~/sas-analytics-run/config/datasets.csv".
@@ -78,7 +80,7 @@ NOTE: The infile "~/sas-analytics-run/config/source_files.csv" is:
       Filename=~/sas-analytics-run/config/source_files.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:46:12,
+      Last Modified=28Dec2026:17:57:35,
       File Size (bytes)=685
 
 NOTE: 5 records were read from the infile "~/sas-analytics-run/config/source_files.csv".
@@ -87,7 +89,7 @@ NOTE: 5 records were read from the infile "~/sas-analytics-run/config/source_fil
 NOTE: The data set WORK.SOURCE_FILES has 5 observations and 6 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -101,7 +103,7 @@ NOTE: DATA statement used (Total process time):
 NOTE: There were 5 observations read from the data set WORK.SOURCE_FILES.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -109,12 +111,12 @@ NOTE: The infile "~/sas-analytics-run/config/column_map.csv" is:
       Filename=~/sas-analytics-run/config/column_map.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:46:07,
-      File Size (bytes)=3790
+      Last Modified=28Dec2026:17:57:30,
+      File Size (bytes)=3990
 
 NOTE: 96 records were read from the infile "~/sas-analytics-run/config/column_map.csv".
       The minimum record length was 15.
-      The maximum record length was 58.
+      The maximum record length was 80.
 NOTE: The data set WORK.COLUMN_MAP has 96 observations and 5 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
@@ -126,13 +128,13 @@ NOTE: The infile "~/sas-analytics-run/config/value_map.csv" is:
       Filename=~/sas-analytics-run/config/value_map.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:46:14,
-      File Size (bytes)=1235
+      Last Modified=28Dec2026:17:57:37,
+      File Size (bytes)=1341
 
-NOTE: 54 records were read from the infile "~/sas-analytics-run/config/value_map.csv".
+NOTE: 58 records were read from the infile "~/sas-analytics-run/config/value_map.csv".
       The minimum record length was 20.
-      The maximum record length was 24.
-NOTE: The data set WORK.VALUE_MAP has 54 observations and 4 variables.
+      The maximum record length was 26.
+NOTE: The data set WORK.VALUE_MAP has 58 observations and 4 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       cpu time            0.00 seconds
@@ -174,128 +176,7 @@ NOTE: DATA statement used (Total process time):
       
 
 NOTE: [fetch_kaggle_data] PASS client_b: healthcare_dataset.csv rows=55500 sha256=d8c23c7dddaf0e1f5daf26182eb908c219d28a63bb574377c3ba6cb09be8a342
-
-NOTE: The data set WORK._DL_REQUEST has 1 observations and 2 variables.
-NOTE: DATA statement used (Total process time):
-      real time           0.00 seconds
-      cpu time            0.00 seconds
-      
-
-
-NOTE: The file _DLCODE is:
-      Filename=/saswork/SAS_work35CA0000A00F_odaws02-apse1-2.oda.sas.com/#LN00541,
-      Owner Name=sas-user,Group Name=oda,
-      Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:47:46
-
-NOTE: 2 records were written to the file _DLCODE.
-      The minimum record length was 4.
-      The maximum record length was 173.
-NOTE: There were 1 observations read from the data set WORK._DL_REQUEST.
-NOTE: DATA statement used (Total process time):
-      real time           0.00 seconds
-      cpu time            0.00 seconds
-      
-
-
-NOTE: 302 Moved Temporarily
-NOTE: PROCEDURE HTTP used (Total process time):
-      real time           0.41 seconds
-      cpu time            0.06 seconds
-      
-
-
-NOTE: The infile _DLHEAD is:
-      Filename=/saswork/SAS_work35CA0000A00F_odaws02-apse1-2.oda.sas.com/#LN00540,
-      Owner Name=sas-user,Group Name=oda,
-      Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:47:46,
-      File Size (bytes)=2537
-
-NOTE: 7 records were read from the infile _DLHEAD.
-      The minimum record length was 17.
-      The maximum record length was 852.
-NOTE: The data set WORK._DL_REQUEST has 1 observations and 2 variables.
-NOTE: DATA statement used (Total process time):
-      real time           0.00 seconds
-      cpu time            0.01 seconds
-      
-
-
-NOTE: The file _DLCODE is:
-      Filename=/saswork/SAS_work35CA0000A00F_odaws02-apse1-2.oda.sas.com/#LN00541,
-      Owner Name=sas-user,Group Name=oda,
-      Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:47:46
-
-NOTE: 2 records were written to the file _DLCODE.
-      The minimum record length was 4.
-      The maximum record length was 914.
-NOTE: There were 1 observations read from the data set WORK._DL_REQUEST.
-NOTE: DATA statement used (Total process time):
-      real time           0.00 seconds
-      cpu time            0.00 seconds
-      
-
-
-NOTE: 200 OK
-NOTE: PROCEDURE HTTP used (Total process time):
-      real time           2.66 seconds
-      cpu time            0.18 seconds
-      
-
-
-NOTE: UNBUFFERED is the default with RECFM=N.
-NOTE: The infile _DLOUT is:
-      Filename=/saswork/SAS_work35CA0000A00F_odaws02-apse1-2.oda.sas.com/SAS_workC6C80000A00F_odaws02-apse1-2.oda.sas.com/client_c.zip,
-      Owner Name=sas-user,Group Name=oda,
-      Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:47:49,
-      File Size (bytes)=26631783
-
-NOTE: DATA statement used (Total process time):
-      real time           0.00 seconds
-      cpu time            0.00 seconds
-      
-
-NOTE: Fileref _DLCODE has been deassigned.
-NOTE: Fileref _DLHEAD has been deassigned.
-NOTE: Fileref _DLOUT has been deassigned.
-NOTE: Deleting WORK._DL_REQUEST (memtype=DATA).
-NOTE: PROCEDURE DATASETS used (Total process time):
-      real time           0.00 seconds
-      cpu time            0.01 seconds
-      
-
-
-NOTE: DATA statement used (Total process time):
-      real time           0.00 seconds
-      cpu time            0.00 seconds
-      
-
-NOTE: Fileref _XZIP has been deassigned.
-
-NOTE: The infile _XIN is:
-      Filename=/saswork/SAS_work35CA0000A00F_odaws02-apse1-2.oda.sas.com/SAS_workC6C80000A00F_odaws02-apse1-2.oda.sas.com/client_c.zip,
-      Member Name=Train_Inpatientdata-1542865627584.csv,
-      Size=8572555,Compressed Size=2336077,
-      CRC-32=C56578A9,Date/Time=10-23-2019 09:12:54
-
-NOTE: UNBUFFERED is the default with RECFM=N.
-NOTE: The file _XOUT is:
-      Filename=~/sas-analytics-run/data/raw/client_c/Train_Inpatientdata-1542865627584.csv,
-      Owner Name=sas-user,Group Name=oda,
-      Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:47:49
-
-NOTE: 33487 records were read from the infile _XIN.
-NOTE: DATA statement used (Total process time):
-      real time           0.08 seconds
-      cpu time            0.08 seconds
-      
-
-NOTE: Fileref _XIN has been deassigned.
-NOTE: Fileref _XOUT has been deassigned.
+NOTE: [fetch_kaggle_data] client_c: Train_Inpatientdata-1542865627584.csv is already in data/raw, not downloaded.
 
 NOTE: The infile "~/sas-analytics-run/data/raw/client_c/Train_Inpatientdata-1542865627584.csv" is:
       Filename=~/sas-analytics-run/data/raw/client_c/Train_Inpatientdata-1542865627584.csv,
@@ -309,39 +190,11 @@ NOTE: 40475 records were read from the infile "~/sas-analytics-run/data/raw/clie
       The maximum record length was 571.
 NOTE: DATA statement used (Total process time):
       real time           0.07 seconds
-      cpu time            0.07 seconds
+      cpu time            0.08 seconds
       
 
 NOTE: [fetch_kaggle_data] PASS client_c: Train_Inpatientdata-1542865627584.csv rows=40474 sha256=395bc2d01a102bf44a26ba4b36c63e7086943eaf2d5d1489c776bf47d1613ac0
-
-NOTE: DATA statement used (Total process time):
-      real time           0.00 seconds
-      cpu time            0.00 seconds
-      
-
-NOTE: Fileref _XZIP has been deassigned.
-
-NOTE: The infile _XIN is:
-      Filename=/saswork/SAS_work35CA0000A00F_odaws02-apse1-2.oda.sas.com/SAS_workC6C80000A00F_odaws02-apse1-2.oda.sas.com/client_c.zip,
-      Member Name=Train_Outpatientdata-1542865627584.csv,
-      Size=77391090,Compressed Size=16222519,
-      CRC-32=A21D0A24,Date/Time=10-23-2019 09:12:54
-
-NOTE: UNBUFFERED is the default with RECFM=N.
-NOTE: The file _XOUT is:
-      Filename=~/sas-analytics-run/data/raw/client_c/Train_Outpatientdata-1542865627584.csv,
-      Owner Name=sas-user,Group Name=oda,
-      Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:47:49
-
-NOTE: 302309 records were read from the infile _XIN.
-NOTE: DATA statement used (Total process time):
-      real time           0.66 seconds
-      cpu time            0.51 seconds
-      
-
-NOTE: Fileref _XIN has been deassigned.
-NOTE: Fileref _XOUT has been deassigned.
+NOTE: [fetch_kaggle_data] client_c: Train_Outpatientdata-1542865627584.csv is already in data/raw, not downloaded.
 
 NOTE: The infile "~/sas-analytics-run/data/raw/client_c/Train_Outpatientdata-1542865627584.csv" is:
       Filename=~/sas-analytics-run/data/raw/client_c/Train_Outpatientdata-1542865627584.csv,
@@ -354,40 +207,12 @@ NOTE: 517738 records were read from the infile "~/sas-analytics-run/data/raw/cli
       The minimum record length was 121.
       The maximum record length was 522.
 NOTE: DATA statement used (Total process time):
-      real time           0.82 seconds
-      cpu time            0.81 seconds
+      real time           0.78 seconds
+      cpu time            0.77 seconds
       
 
 NOTE: [fetch_kaggle_data] PASS client_c: Train_Outpatientdata-1542865627584.csv rows=517737 sha256=f532ed7e25f50d6abf3ba89ceeb2a23e2a352792f90d086b13999a561fd23889
-
-NOTE: DATA statement used (Total process time):
-      real time           0.00 seconds
-      cpu time            0.01 seconds
-      
-
-NOTE: Fileref _XZIP has been deassigned.
-
-NOTE: The infile _XIN is:
-      Filename=/saswork/SAS_work35CA0000A00F_odaws02-apse1-2.oda.sas.com/SAS_workC6C80000A00F_odaws02-apse1-2.oda.sas.com/client_c.zip,
-      Member Name=Train_Beneficiarydata-1542865627584.csv,
-      Size=11444821,Compressed Size=2387798,
-      CRC-32=DA6ED16B,Date/Time=10-23-2019 09:12:52
-
-NOTE: UNBUFFERED is the default with RECFM=N.
-NOTE: The file _XOUT is:
-      Filename=~/sas-analytics-run/data/raw/client_c/Train_Beneficiarydata-1542865627584.csv,
-      Owner Name=sas-user,Group Name=oda,
-      Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:47:50
-
-NOTE: 44707 records were read from the infile _XIN.
-NOTE: DATA statement used (Total process time):
-      real time           0.10 seconds
-      cpu time            0.08 seconds
-      
-
-NOTE: Fileref _XIN has been deassigned.
-NOTE: Fileref _XOUT has been deassigned.
+NOTE: [fetch_kaggle_data] client_c: Train_Beneficiarydata-1542865627584.csv is already in data/raw, not downloaded.
 
 NOTE: The infile "~/sas-analytics-run/data/raw/client_c/Train_Beneficiarydata-1542865627584.csv" is:
       Filename=~/sas-analytics-run/data/raw/client_c/Train_Beneficiarydata-1542865627584.csv,
@@ -401,7 +226,7 @@ NOTE: 138557 records were read from the infile "~/sas-analytics-run/data/raw/cli
       The maximum record length was 510.
 NOTE: DATA statement used (Total process time):
       real time           0.17 seconds
-      cpu time            0.17 seconds
+      cpu time            0.16 seconds
       
 
 NOTE: [fetch_kaggle_data] PASS client_c: Train_Beneficiarydata-1542865627584.csv rows=138556 sha256=1fb7fb14efeaae04b970bfeb3176cdf938c755748217377109081d6dae01ecfd
@@ -412,7 +237,7 @@ NOTE: The infile "~/sas-analytics-run/config/datasets.csv" is:
       Filename=~/sas-analytics-run/config/datasets.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:46:10,
+      Last Modified=28Dec2026:17:57:32,
       File Size (bytes)=628
 
 NOTE: 3 records were read from the infile "~/sas-analytics-run/config/datasets.csv".
@@ -429,7 +254,7 @@ NOTE: The infile "~/sas-analytics-run/config/source_files.csv" is:
       Filename=~/sas-analytics-run/config/source_files.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:46:12,
+      Last Modified=28Dec2026:17:57:35,
       File Size (bytes)=685
 
 NOTE: 5 records were read from the infile "~/sas-analytics-run/config/source_files.csv".
@@ -438,7 +263,7 @@ NOTE: 5 records were read from the infile "~/sas-analytics-run/config/source_fil
 NOTE: The data set WORK.SOURCE_FILES has 5 observations and 6 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -452,7 +277,7 @@ NOTE: DATA statement used (Total process time):
 NOTE: There were 5 observations read from the data set WORK.SOURCE_FILES.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -460,12 +285,12 @@ NOTE: The infile "~/sas-analytics-run/config/column_map.csv" is:
       Filename=~/sas-analytics-run/config/column_map.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:46:07,
-      File Size (bytes)=3790
+      Last Modified=28Dec2026:17:57:30,
+      File Size (bytes)=3990
 
 NOTE: 96 records were read from the infile "~/sas-analytics-run/config/column_map.csv".
       The minimum record length was 15.
-      The maximum record length was 58.
+      The maximum record length was 80.
 NOTE: The data set WORK.COLUMN_MAP has 96 observations and 5 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
@@ -477,13 +302,13 @@ NOTE: The infile "~/sas-analytics-run/config/value_map.csv" is:
       Filename=~/sas-analytics-run/config/value_map.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:46:14,
-      File Size (bytes)=1235
+      Last Modified=28Dec2026:17:57:37,
+      File Size (bytes)=1341
 
-NOTE: 54 records were read from the infile "~/sas-analytics-run/config/value_map.csv".
+NOTE: 58 records were read from the infile "~/sas-analytics-run/config/value_map.csv".
       The minimum record length was 20.
-      The maximum record length was 24.
-NOTE: The data set WORK.VALUE_MAP has 54 observations and 4 variables.
+      The maximum record length was 26.
+NOTE: The data set WORK.VALUE_MAP has 58 observations and 4 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       cpu time            0.00 seconds
@@ -508,14 +333,17 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: Table WORK._MAP_COLUMNS created, with 18 rows and 4 columns.
 
+NOTE: Table WORK._MAP_CONDITIONS created, with 0 rows and 3 columns.
+
 NOTE: No rows were selected.
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.01 seconds
-      cpu time            0.02 seconds
+      real time           0.02 seconds
+      cpu time            0.03 seconds
       
 
 
 NOTE: There were 18 observations read from the data set WORK._MAP_COLUMNS.
+NOTE: There were 0 observations read from the data set WORK._MAP_CONDITIONS.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       cpu time            0.00 seconds
@@ -543,6 +371,7 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: Deleting WORK._MAP_HEADER (memtype=DATA).
 NOTE: Deleting WORK._MAP_COLUMNS (memtype=DATA).
+NOTE: Deleting WORK._MAP_CONDITIONS (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
       cpu time            0.00 seconds
@@ -560,13 +389,13 @@ NOTE: Compressing data set WORK.SOURCE_CLIENT_A decreased size by 75.00 percent.
       Compressed is 4 pages; un-compressed would require 16 pages.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
 NOTE: Input data set is empty.
 NOTE: There were 0 observations read from the data set WORK.VALUE_MAP.
-      WHERE client_id='client_a';
+      WHERE (client_id='client_a') and (target_column not = '_CONDITION_');
 NOTE: The data set WORK._CODES has 0 observations and 4 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
@@ -586,6 +415,13 @@ NOTE: PROCEDURE DATASETS used (Total process time):
       cpu time            0.00 seconds
       
 
+
+NOTE: The data set WORK.COND_CLIENT_A has 0 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
       cpu time            0.00 seconds
@@ -595,7 +431,7 @@ NOTE: PROCEDURE SQL used (Total process time):
 NOTE: Deleting WORK.FILE_1 (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: [ingest_source_files] PASS client_a: rows=1338
@@ -618,6 +454,8 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: Table WORK._MAP_COLUMNS created, with 18 rows and 4 columns.
 
+NOTE: Table WORK._MAP_CONDITIONS created, with 0 rows and 3 columns.
+
 NOTE: No rows were selected.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.01 seconds
@@ -626,6 +464,7 @@ NOTE: PROCEDURE SQL used (Total process time):
 
 
 NOTE: There were 18 observations read from the data set WORK._MAP_COLUMNS.
+NOTE: There were 0 observations read from the data set WORK._MAP_CONDITIONS.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       cpu time            0.00 seconds
@@ -653,9 +492,10 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: Deleting WORK._MAP_HEADER (memtype=DATA).
 NOTE: Deleting WORK._MAP_COLUMNS (memtype=DATA).
+NOTE: Deleting WORK._MAP_CONDITIONS (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
@@ -676,7 +516,7 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: Input data set is empty.
 NOTE: There were 0 observations read from the data set WORK.VALUE_MAP.
-      WHERE client_id='client_b';
+      WHERE (client_id='client_b') and (target_column not = '_CONDITION_');
 NOTE: The data set WORK._CODES has 0 observations and 4 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
@@ -696,16 +536,23 @@ NOTE: PROCEDURE DATASETS used (Total process time):
       cpu time            0.00 seconds
       
 
-NOTE: PROCEDURE SQL used (Total process time):
+
+NOTE: The data set WORK.COND_CLIENT_B has 0 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.02 seconds
       
 
 
 NOTE: Deleting WORK.FILE_2 (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.02 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: [ingest_source_files] PASS client_b: rows=55500
@@ -728,14 +575,17 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: Table WORK._MAP_COLUMNS created, with 18 rows and 4 columns.
 
+NOTE: Table WORK._MAP_CONDITIONS created, with 0 rows and 3 columns.
+
 NOTE: No rows were selected.
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.01 seconds
-      cpu time            0.01 seconds
+      real time           0.02 seconds
+      cpu time            0.02 seconds
       
 
 
 NOTE: There were 18 observations read from the data set WORK._MAP_COLUMNS.
+NOTE: There were 0 observations read from the data set WORK._MAP_CONDITIONS.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       cpu time            0.00 seconds
@@ -763,6 +613,7 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: Deleting WORK._MAP_HEADER (memtype=DATA).
 NOTE: Deleting WORK._MAP_COLUMNS (memtype=DATA).
+NOTE: Deleting WORK._MAP_CONDITIONS (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
       cpu time            0.00 seconds
@@ -770,7 +621,7 @@ NOTE: PROCEDURE DATASETS used (Total process time):
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -787,19 +638,22 @@ NOTE: 1 record was read from the infile "~/sas-analytics-run/data/raw/client_c/T
 NOTE: The data set WORK._MAP_HEADER has 27 observations and 2 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: Table WORK._MAP_COLUMNS created, with 18 rows and 4 columns.
 
+NOTE: Table WORK._MAP_CONDITIONS created, with 0 rows and 3 columns.
+
 NOTE: No rows were selected.
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.01 seconds
-      cpu time            0.00 seconds
+      real time           0.02 seconds
+      cpu time            0.02 seconds
       
 
 
 NOTE: There were 18 observations read from the data set WORK._MAP_COLUMNS.
+NOTE: There were 0 observations read from the data set WORK._MAP_CONDITIONS.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       cpu time            0.00 seconds
@@ -820,13 +674,14 @@ NOTE: The data set WORK.FILE_4 has 517737 observations and 21 variables.
 NOTE: Compressing data set WORK.FILE_4 decreased size by 84.70 percent. 
       Compressed is 943 pages; un-compressed would require 6164 pages.
 NOTE: DATA statement used (Total process time):
-      real time           4.00 seconds
-      cpu time            3.97 seconds
+      real time           4.04 seconds
+      cpu time            4.02 seconds
       
 
 
 NOTE: Deleting WORK._MAP_HEADER (memtype=DATA).
 NOTE: Deleting WORK._MAP_COLUMNS (memtype=DATA).
+NOTE: Deleting WORK._MAP_CONDITIONS (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
       cpu time            0.00 seconds
@@ -856,14 +711,17 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: Table WORK._MAP_COLUMNS created, with 6 rows and 4 columns.
 
+NOTE: Table WORK._MAP_CONDITIONS created, with 12 rows and 3 columns.
+
 NOTE: No rows were selected.
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.01 seconds
-      cpu time            0.01 seconds
+      real time           0.02 seconds
+      cpu time            0.02 seconds
       
 
 
 NOTE: There were 6 observations read from the data set WORK._MAP_COLUMNS.
+NOTE: There were 12 observations read from the data set WORK._MAP_CONDITIONS.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       cpu time            0.00 seconds
@@ -880,17 +738,18 @@ NOTE: The infile "~/sas-analytics-run/data/raw/client_c/Train_Beneficiarydata-15
 NOTE: 138556 records were read from the infile "~/sas-analytics-run/data/raw/client_c/Train_Beneficiarydata-1542865627584.csv".
       The minimum record length was 72.
       The maximum record length was 99.
-NOTE: The data set WORK.FILE_5 has 138556 observations and 9 variables.
-NOTE: Compressing data set WORK.FILE_5 decreased size by 75.61 percent. 
-      Compressed is 151 pages; un-compressed would require 619 pages.
+NOTE: The data set WORK.FILE_5 has 138556 observations and 21 variables.
+NOTE: Compressing data set WORK.FILE_5 decreased size by 87.76 percent. 
+      Compressed is 202 pages; un-compressed would require 1650 pages.
 NOTE: DATA statement used (Total process time):
-      real time           0.73 seconds
-      cpu time            0.73 seconds
+      real time           0.85 seconds
+      cpu time            0.85 seconds
       
 
 
 NOTE: Deleting WORK._MAP_HEADER (memtype=DATA).
 NOTE: Deleting WORK._MAP_COLUMNS (memtype=DATA).
+NOTE: Deleting WORK._MAP_CONDITIONS (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
       cpu time            0.01 seconds
@@ -908,13 +767,13 @@ NOTE: The data set WORK.SOURCE_CLIENT_C has 558211 observations and 21 variables
 NOTE: Compressing data set WORK.SOURCE_CLIENT_C decreased size by 84.71 percent. 
       Compressed is 1016 pages; un-compressed would require 6646 pages.
 NOTE: DATA statement used (Total process time):
-      real time           1.34 seconds
-      cpu time            1.33 seconds
+      real time           1.16 seconds
+      cpu time            1.15 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.08 seconds
-      cpu time            0.08 seconds
+      real time           0.10 seconds
+      cpu time            0.09 seconds
       
 
 
@@ -924,13 +783,13 @@ NOTE: The data set WORK.SOURCE_CLIENT_C has 558211 observations and 21 variables
 NOTE: Compressing data set WORK.SOURCE_CLIENT_C decreased size by 84.20 percent. 
       Compressed is 1050 pages; un-compressed would require 6646 pages.
 NOTE: DATA statement used (Total process time):
-      real time           1.40 seconds
-      cpu time            1.39 seconds
+      real time           1.42 seconds
+      cpu time            1.42 seconds
       
 
 
 NOTE: There were 54 observations read from the data set WORK.VALUE_MAP.
-      WHERE client_id='client_c';
+      WHERE (client_id='client_c') and (target_column not = '_CONDITION_');
 NOTE: The data set WORK._CODES has 54 observations and 4 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
@@ -947,7 +806,7 @@ NOTE: There were 54 observations read from the data set WORK._CODES.
 NOTE: The data set WORK._FORMATS has 56 observations and 5 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: Format $MAP_GENDER is already on the library WORK.FORMATS.
@@ -967,15 +826,15 @@ NOTE: The data set WORK.SOURCE_CLIENT_C has 558211 observations and 21 variables
 NOTE: Compressing data set WORK.SOURCE_CLIENT_C decreased size by 83.93 percent. 
       Compressed is 1068 pages; un-compressed would require 6646 pages.
 NOTE: DATA statement used (Total process time):
-      real time           1.41 seconds
-      cpu time            1.40 seconds
+      real time           1.40 seconds
+      cpu time            1.39 seconds
       
 
 
 NOTE: Deleting WORK._FORMATS (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -983,6 +842,36 @@ NOTE: Deleting WORK._CODES (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
       cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 138556 observations read from the data set WORK.FILE_5.
+NOTE: The data set WORK._FLAGS has 1662672 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.36 seconds
+      cpu time            0.37 seconds
+      
+
+NOTE: Table WORK._LABELS created, with 1662672 rows and 4 columns.
+
+NOTE: Table WORK.COND_CLIENT_C created, with 537657 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.65 seconds
+      cpu time            2.38 seconds
+      
+
+
+NOTE: Deleting WORK._FLAGS (memtype=DATA).
+NOTE: Deleting WORK._LABELS (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.06 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
@@ -1013,8 +902,8 @@ NOTE: DATA statement used (Total process time):
       
 
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.02 seconds
-      cpu time            0.01 seconds
+      real time           0.01 seconds
+      cpu time            0.02 seconds
       
 
 
@@ -1058,7 +947,7 @@ NOTE: PROCEDURE DATASETS used (Total process time):
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: [load_staging] PASS client_a: claims=1338 members=1338 providers=1 paid_total=17755825.19 repeated_rows=1 negative_paid=0 member_conflicts=0 provider_conflicts=0
@@ -1069,12 +958,12 @@ NOTE: The data set WORK._STAGE_MEMBERS has 55500 observations and 8 variables.
 NOTE: The data set WORK._STAGE_PROVIDERS has 55500 observations and 6 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.37 seconds
-      cpu time            0.38 seconds
+      cpu time            0.36 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.32 seconds
-      cpu time            0.33 seconds
+      real time           0.31 seconds
+      cpu time            0.32 seconds
       
 
 
@@ -1090,7 +979,7 @@ NOTE: There were 55500 observations read from the data set WORK._STAGE_MEMBERS.
 NOTE: The data set WORK.MEMBER_CLIENT_B has 55500 observations and 7 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.01 seconds
-      cpu time            0.01 seconds
+      cpu time            0.02 seconds
       
 
 
@@ -1098,7 +987,7 @@ NOTE: There were 55500 observations read from the data set WORK._STAGE_PROVIDERS
 NOTE: The data set WORK._STAGE_PROVIDERS has 55500 observations and 6 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.02 seconds
-      cpu time            0.03 seconds
+      cpu time            0.02 seconds
       
 
 
@@ -1113,12 +1002,12 @@ NOTE: Deleting WORK._STAGE_MEMBERS (memtype=DATA).
 NOTE: Deleting WORK._STAGE_PROVIDERS (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: [load_staging] PASS client_b: claims=55500 members=55500 providers=1 paid_total=1417432041.95 repeated_rows=534 negative_paid=108 member_conflicts=0 provider_conflicts=0
@@ -1128,13 +1017,13 @@ NOTE: The data set WORK.CLAIM_CLIENT_C has 558211 observations and 11 variables.
 NOTE: The data set WORK._STAGE_MEMBERS has 558211 observations and 8 variables.
 NOTE: The data set WORK._STAGE_PROVIDERS has 558211 observations and 6 variables.
 NOTE: DATA statement used (Total process time):
-      real time           4.84 seconds
-      cpu time            4.80 seconds
+      real time           4.43 seconds
+      cpu time            4.41 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           2.42 seconds
-      cpu time            2.66 seconds
+      real time           2.25 seconds
+      cpu time            2.50 seconds
       
 
 
@@ -1142,14 +1031,14 @@ NOTE: There were 558211 observations read from the data set WORK._STAGE_MEMBERS.
 NOTE: The data set WORK._STAGE_MEMBERS has 558211 observations and 8 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.11 seconds
-      cpu time            0.24 seconds
+      cpu time            0.23 seconds
       
 
 
 NOTE: There were 558211 observations read from the data set WORK._STAGE_MEMBERS.
 NOTE: The data set WORK.MEMBER_CLIENT_C has 138556 observations and 7 variables.
 NOTE: DATA statement used (Total process time):
-      real time           0.06 seconds
+      real time           0.05 seconds
       cpu time            0.06 seconds
       
 
@@ -1157,7 +1046,7 @@ NOTE: DATA statement used (Total process time):
 NOTE: There were 558211 observations read from the data set WORK._STAGE_PROVIDERS.
 NOTE: The data set WORK._STAGE_PROVIDERS has 558211 observations and 6 variables.
 NOTE: PROCEDURE SORT used (Total process time):
-      real time           0.18 seconds
+      real time           0.19 seconds
       cpu time            0.39 seconds
       
 
@@ -1173,12 +1062,12 @@ NOTE: Deleting WORK._STAGE_MEMBERS (memtype=DATA).
 NOTE: Deleting WORK._STAGE_PROVIDERS (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.02 seconds
-      cpu time            0.02 seconds
+      cpu time            0.03 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.04 seconds
-      cpu time            0.04 seconds
+      cpu time            0.05 seconds
       
 
 NOTE: [load_staging] PASS client_c: claims=558211 members=138556 providers=5410 paid_total=556543140.00 repeated_rows=0 negative_paid=0 member_conflicts=0 provider_conflicts=0
@@ -1191,8 +1080,8 @@ NOTE: There were 55500 observations read from the data set WORK.CLAIM_CLIENT_B.
 NOTE: There were 558211 observations read from the data set WORK.CLAIM_CLIENT_C.
 NOTE: The data set STAGING.CLAIM has 615049 observations and 11 variables.
 NOTE: DATA statement used (Total process time):
-      real time           0.24 seconds
-      cpu time            0.10 seconds
+      real time           0.22 seconds
+      cpu time            0.09 seconds
       
 
 
@@ -1202,7 +1091,7 @@ NOTE: There were 138556 observations read from the data set WORK.MEMBER_CLIENT_C
 NOTE: The data set STAGING.MEMBER has 195394 observations and 7 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.08 seconds
-      cpu time            0.03 seconds
+      cpu time            0.02 seconds
       
 
 
@@ -1211,8 +1100,18 @@ NOTE: There were 1 observations read from the data set WORK.PROVIDER_CLIENT_B.
 NOTE: There were 5410 observations read from the data set WORK.PROVIDER_CLIENT_C.
 NOTE: The data set STAGING.PROVIDER has 5412 observations and 5 variables.
 NOTE: DATA statement used (Total process time):
-      real time           0.02 seconds
-      cpu time            0.01 seconds
+      real time           0.01 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 0 observations read from the data set WORK.COND_CLIENT_A.
+NOTE: There were 0 observations read from the data set WORK.COND_CLIENT_B.
+NOTE: There were 537657 observations read from the data set WORK.COND_CLIENT_C.
+NOTE: The data set STAGING.MEMBER_CONDITION has 537657 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.15 seconds
+      cpu time            0.07 seconds
       
 
 NOTE: [run_pipeline] Starting load_star_schema.
@@ -1250,8 +1149,8 @@ NOTE: Table WORK.DW_CHECKS created, with 7 rows and 2 columns.
 
 NOTE: No rows were selected.
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           1.60 seconds
-      cpu time            2.59 seconds
+      real time           1.63 seconds
+      cpu time            2.60 seconds
       
 
 NOTE: Libref DW was successfully assigned as follows: 
@@ -1274,22 +1173,25 @@ NOTE: Copying WORK.DW_CHECKS to DW.DW_CHECKS (memtype=DATA).
 NOTE: There were 7 observations read from the data set WORK.DW_CHECKS.
 NOTE: The data set DW.DW_CHECKS has 7 observations and 2 variables.
 NOTE: PROCEDURE COPY used (Total process time):
-      real time           0.32 seconds
-      cpu time            0.11 seconds
+      real time           0.34 seconds
+      cpu time            0.10 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.00 seconds
-      cpu time            0.00 seconds
+      real time           0.01 seconds
+      cpu time            0.02 seconds
       
 
 NOTE: [load_star_schema] PASS all clients: claims=615049 members=195394 providers=5412 dates=7302
 NOTE: [run_pipeline] Starting build_kpi_tables.
 NOTE: [pipeline_config] PROJECT_ROOT=~/sas-analytics-run RUN_DATE=2026-12-28 status=OK
+NOTE: Libref STAGING was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: ~/sas-analytics-run/data/processed/staging
 NOTE: Libref DW was successfully assigned as follows: 
       Engine:        V9 
       Physical Name: ~/sas-analytics-run/data/processed/dw
-NOTE: Table WORK._CLAIMS created, with 615049 rows and 11 columns.
+NOTE: Table WORK._CLAIMS created, with 615049 rows and 13 columns.
 
 NOTE: Table WORK.KPIS created, with 45820 rows and 8 columns.
 
@@ -1305,13 +1207,19 @@ NOTE: Table WORK.NETWORK_SUMMARY created, with 3 rows and 7 columns.
 
 NOTE: Table WORK.DIAGNOSIS_SUMMARY created, with 10453 rows and 7 columns.
 
+NOTE: Table WORK.PROVIDER_SUMMARY created, with 5412 rows and 6 columns.
+
+NOTE: Table WORK._SETTINGS created, with 4 rows and 6 columns.
+
+NOTE: Table WORK.SETTING_SUMMARY created, with 4 rows and 8 columns.
+
 NOTE: Table WORK.DASH_MONTHLY created, with 76 rows and 5 columns.
 
 NOTE: Table WORK._REGIONS created, with 39932 rows and 8 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           3.63 seconds
-      cpu time            5.55 seconds
+      real time           4.89 seconds
+      cpu time            7.73 seconds
       
 
 
@@ -1326,22 +1234,42 @@ NOTE: Table WORK.DASH_REGION_NETWORK created, with 24 rows and 6 columns.
 
 NOTE: Table WORK._EXPECTED created, with 3 rows and 3 columns.
 
-NOTE: Table WORK._TOTALS created, with 15 rows and 3 columns.
+NOTE: Table WORK._TOTALS created, with 21 rows and 3 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.14 seconds
-      cpu time            0.27 seconds
+      real time           0.17 seconds
+      cpu time            0.34 seconds
       
 
 
 NOTE: Deleting WORK._CLAIMS (memtype=DATA).
 NOTE: Deleting WORK._NETWORK (memtype=DATA).
+NOTE: Deleting WORK._SETTINGS (memtype=DATA).
 NOTE: Deleting WORK._REGIONS (memtype=DATA).
 NOTE: Deleting WORK._EXPECTED (memtype=DATA).
 NOTE: Deleting WORK._TOTALS (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.01 seconds
-      cpu time            0.02 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK._MEMBER_TOTALS created, with 195394 rows and 4 columns.
+
+NOTE: Table WORK._GROUPS created, with 676213 rows and 4 columns.
+
+NOTE: Table WORK.CONDITION_SUMMARY created, with 13 rows and 6 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.91 seconds
+      cpu time            1.34 seconds
+      
+
+
+NOTE: Deleting WORK._MEMBER_TOTALS (memtype=DATA).
+NOTE: Deleting WORK._GROUPS (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Libref KPI was successfully assigned as follows: 
@@ -1363,6 +1291,15 @@ NOTE: The data set KPI.NETWORK_SUMMARY has 3 observations and 7 variables.
 NOTE: Copying WORK.DIAGNOSIS_SUMMARY to KPI.DIAGNOSIS_SUMMARY (memtype=DATA).
 NOTE: There were 10453 observations read from the data set WORK.DIAGNOSIS_SUMMARY.
 NOTE: The data set KPI.DIAGNOSIS_SUMMARY has 10453 observations and 7 variables.
+NOTE: Copying WORK.PROVIDER_SUMMARY to KPI.PROVIDER_SUMMARY (memtype=DATA).
+NOTE: There were 5412 observations read from the data set WORK.PROVIDER_SUMMARY.
+NOTE: The data set KPI.PROVIDER_SUMMARY has 5412 observations and 6 variables.
+NOTE: Copying WORK.SETTING_SUMMARY to KPI.SETTING_SUMMARY (memtype=DATA).
+NOTE: There were 4 observations read from the data set WORK.SETTING_SUMMARY.
+NOTE: The data set KPI.SETTING_SUMMARY has 4 observations and 8 variables.
+NOTE: Copying WORK.CONDITION_SUMMARY to KPI.CONDITION_SUMMARY (memtype=DATA).
+NOTE: There were 13 observations read from the data set WORK.CONDITION_SUMMARY.
+NOTE: The data set KPI.CONDITION_SUMMARY has 13 observations and 6 variables.
 NOTE: Copying WORK.DASH_HEADLINE to KPI.DASH_HEADLINE (memtype=DATA).
 NOTE: There were 3 observations read from the data set WORK.DASH_HEADLINE.
 NOTE: The data set KPI.DASH_HEADLINE has 3 observations and 5 variables.
@@ -1376,8 +1313,8 @@ NOTE: Copying WORK.DASH_PAID_TO_BILLED_REGION to KPI.DASH_PAID_TO_BILLED_REGION 
 NOTE: There were 24 observations read from the data set WORK.DASH_PAID_TO_BILLED_REGION.
 NOTE: The data set KPI.DASH_PAID_TO_BILLED_REGION has 24 observations and 8 variables.
 NOTE: PROCEDURE COPY used (Total process time):
-      real time           0.20 seconds
-      cpu time            0.04 seconds
+      real time           0.25 seconds
+      cpu time            0.06 seconds
       
 
 
@@ -1398,10 +1335,25 @@ NOTE: Libref STAGING was successfully assigned as follows:
 NOTE: Libref KPI was successfully assigned as follows: 
       Engine:        V9 
       Physical Name: ~/sas-analytics-run/data/processed/kpi
-NOTE: Table WORK.MODEL_MEMBERS created, with 1338 rows and 7 columns.
+NOTE: Table WORK.MODEL_BASE created, with 1338 rows and 7 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.04 seconds
+      cpu time            0.06 seconds
+      
+
+NOTE: No rows were selected.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.MODEL_FLAGS created, with 0 rows and 2 columns.
+
+NOTE: Table WORK.MODEL_MEMBERS created, with 1338 rows and 7 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
       cpu time            0.04 seconds
       
 
@@ -1418,7 +1370,7 @@ NOTE: There were 1338 observations read from the data set WORK.MODEL_MEMBERS.
 NOTE: The data set WORK._MEMBERS has 1338 observations and 7 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -1433,7 +1385,7 @@ NOTE: PROCEDURE SORT used (Total process time):
 
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -1448,12 +1400,12 @@ NOTE: There were 1338 observations read from the data set WORK._MEMBERS.
 NOTE: The data set WORK._MEMBERS has 1338 observations and 8 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -1461,7 +1413,7 @@ NOTE: There were 1338 observations read from the data set WORK._MEMBERS.
 NOTE: The data set WORK._MEMBERS has 1338 observations and 8 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -1480,28 +1432,28 @@ NOTE: Table WORK._CLASS_SIZES created, with 2 rows and 2 columns.
 NOTE: Table WORK._TRAIN created, with 1070 rows and 8 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.01 seconds
+      real time           0.02 seconds
       cpu time            0.02 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
-      
-
-NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.00 seconds
-      cpu time            0.00 seconds
-      
-
-NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.00 seconds
-      cpu time            0.00 seconds
-      
-
-NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.00 seconds
       cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -1512,7 +1464,7 @@ NOTE: There were 1070 observations read from the data set WORK._TRAIN.
 NOTE: The data set WORK._SCORED has 268 observations and 11 variables.
 NOTE: PROCEDURE LOGISTIC used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
@@ -1524,21 +1476,21 @@ NOTE: PROCEDURE SQL used (Total process time):
 NOTE: The data set WORK._RANKED has 268 observations and 12 variables.
 NOTE: PROCEDURE RANK used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: Table WORK._SCORES created, with 1 rows and 4 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
 NOTE: Deleting WORK._RANKED (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Table WORK.CLIENT_EVALUATION created, with 1 rows and 7 columns.
@@ -1575,15 +1527,30 @@ NOTE: There were 1 observations read from the data set WORK.CLIENT_EVALUATION.
 NOTE: The data set WORK.MODEL_EVALUATION has 1 observations and 8 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: [score_high_cost_members] PASS client_a: predictors=age member_region smoker
-NOTE: Table WORK.MODEL_MEMBERS created, with 55500 rows and 7 columns.
+NOTE: Table WORK.MODEL_BASE created, with 55500 rows and 7 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.11 seconds
-      cpu time            0.13 seconds
+      cpu time            0.12 seconds
+      
+
+NOTE: No rows were selected.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: Table WORK.MODEL_FLAGS created, with 0 rows and 2 columns.
+
+NOTE: Table WORK.MODEL_MEMBERS created, with 55500 rows and 7 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.04 seconds
       
 
 NOTE: Table WORK.CLIENT_EVALUATION created, with 1 rows and 7 columns.
@@ -1608,7 +1575,7 @@ NOTE: There were 55500 observations read from the data set WORK._MEMBERS.
 NOTE: The data set WORK._QUANTILE has 55500 observations and 1 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.02 seconds
-      cpu time            0.03 seconds
+      cpu time            0.02 seconds
       
 
 
@@ -1629,12 +1596,12 @@ NOTE: There were 55500 observations read from the data set WORK._MEMBERS.
 NOTE: The data set WORK._MEMBERS has 55500 observations and 8 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.01 seconds
-      cpu time            0.01 seconds
+      cpu time            0.02 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -1661,13 +1628,8 @@ NOTE: Table WORK._CLASS_SIZES created, with 2 rows and 2 columns.
 NOTE: Table WORK._TRAIN created, with 44400 rows and 8 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.14 seconds
-      cpu time            0.17 seconds
-      
-
-NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.00 seconds
-      cpu time            0.00 seconds
+      real time           0.13 seconds
+      cpu time            0.18 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
@@ -1682,7 +1644,12 @@ NOTE: PROCEDURE SQL used (Total process time):
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -1712,14 +1679,14 @@ NOTE: Table WORK._SCORES created, with 1 rows and 4 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
 NOTE: Deleting WORK._RANKED (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.02 seconds
       
 
 NOTE: Table WORK.CLIENT_EVALUATION created, with 1 rows and 7 columns.
@@ -1761,13 +1728,39 @@ NOTE: DATA statement used (Total process time):
       
 
 NOTE: [score_high_cost_members] PASS client_b: predictors=age
-NOTE: Table WORK.MODEL_MEMBERS created, with 138556 rows and 7 columns.
+NOTE: Table WORK.MODEL_BASE created, with 138556 rows and 7 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.61 seconds
-      cpu time            0.79 seconds
+      real time           0.65 seconds
+      cpu time            0.86 seconds
       
 
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.25 seconds
+      cpu time            0.34 seconds
+      
+
+NOTE: Table WORK.MODEL_FLAGS created, with 127475 rows and 14 columns.
+
+NOTE: Table WORK.MODEL_MEMBERS created, with 138556 rows and 19 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.48 seconds
+      cpu time            0.61 seconds
+      
+
+NOTE: [score_high_cost_members] has_condition1 is Alzheimer disease or dementia
+NOTE: [score_high_cost_members] has_condition2 is Arthritis
+NOTE: [score_high_cost_members] has_condition3 is COPD
+NOTE: [score_high_cost_members] has_condition4 is Cancer
+NOTE: [score_high_cost_members] has_condition5 is Chronic kidney disease
+NOTE: [score_high_cost_members] has_condition6 is Depression
+NOTE: [score_high_cost_members] has_condition7 is Diabetes
+NOTE: [score_high_cost_members] has_condition8 is End-stage renal disease
+NOTE: [score_high_cost_members] has_condition9 is Heart failure
+NOTE: [score_high_cost_members] has_condition10 is Ischemic heart disease
+NOTE: [score_high_cost_members] has_condition11 is Osteoporosis
+NOTE: [score_high_cost_members] has_condition12 is Stroke
 NOTE: Table WORK.CLIENT_EVALUATION created, with 1 rows and 7 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
@@ -1778,10 +1771,10 @@ NOTE: PROCEDURE SQL used (Total process time):
 
 NOTE: There were 138556 observations read from the data set WORK.MODEL_MEMBERS.
       WHERE age is not null;
-NOTE: The data set WORK._MEMBERS has 138556 observations and 7 variables.
+NOTE: The data set WORK._MEMBERS has 138556 observations and 19 variables.
 NOTE: DATA statement used (Total process time):
-      real time           0.02 seconds
-      cpu time            0.02 seconds
+      real time           0.03 seconds
+      cpu time            0.04 seconds
       
 
 
@@ -1803,68 +1796,128 @@ NOTE: DATA statement used (Total process time):
 NOTE: Deleting WORK._QUANTILE (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
 NOTE: There were 138556 observations read from the data set WORK._MEMBERS.
-NOTE: The data set WORK._MEMBERS has 138556 observations and 8 variables.
+NOTE: The data set WORK._MEMBERS has 138556 observations and 20 variables.
 NOTE: DATA statement used (Total process time):
-      real time           0.02 seconds
-      cpu time            0.02 seconds
-      
-
-NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.01 seconds
-      cpu time            0.02 seconds
-      
-
-
-NOTE: There were 138556 observations read from the data set WORK._MEMBERS.
-NOTE: The data set WORK._MEMBERS has 138556 observations and 8 variables.
-NOTE: PROCEDURE SORT used (Total process time):
-      real time           0.04 seconds
-      cpu time            0.04 seconds
-      
-
-
-NOTE: The data set WORK._SPLIT has 138556 observations and 11 variables.
-NOTE: PROCEDURE SURVEYSELECT used (Total process time):
       real time           0.02 seconds
       cpu time            0.03 seconds
       
 
-NOTE: Table WORK._REGIONS created, with 52 rows and 2 columns.
-
-NOTE: Table WORK._GROUPED created, with 138556 rows and 7 columns.
-
-NOTE: Table WORK._CLASS_SIZES created, with 2 rows and 2 columns.
-
-NOTE: Table WORK._TRAIN created, with 110844 rows and 8 columns.
-
-NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.20 seconds
-      cpu time            0.34 seconds
-      
-
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.01 seconds
       cpu time            0.02 seconds
       
 
+
+NOTE: There were 138556 observations read from the data set WORK._MEMBERS.
+NOTE: The data set WORK._MEMBERS has 138556 observations and 20 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.07 seconds
+      
+
+
+NOTE: The data set WORK._SPLIT has 138556 observations and 23 variables.
+NOTE: PROCEDURE SURVEYSELECT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+NOTE: Table WORK._REGIONS created, with 52 rows and 2 columns.
+
+NOTE: Table WORK._GROUPED created, with 138556 rows and 19 columns.
+
+NOTE: Table WORK._CLASS_SIZES created, with 2 rows and 2 columns.
+
+NOTE: Table WORK._TRAIN created, with 110844 rows and 20 columns.
+
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.01 seconds
+      real time           0.34 seconds
+      cpu time            0.53 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.03 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.03 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.03 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.03 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.03 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.03 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
       cpu time            0.01 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.01 seconds
-      cpu time            0.01 seconds
+      real time           0.02 seconds
+      cpu time            0.02 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.01 seconds
-      cpu time            0.01 seconds
+      real time           0.02 seconds
+      cpu time            0.02 seconds
       
 
 
@@ -1872,21 +1925,21 @@ NOTE: The NORMALIZE option on the WEIGHT statement is ignored by SCORE statement
 NOTE: PROC LOGISTIC is modeling the probability that high_cost=1.
 NOTE: Convergence criterion (GCONV=1E-8) satisfied.
 NOTE: There were 110844 observations read from the data set WORK._TRAIN.
-NOTE: The data set WORK._SCORED has 27712 observations and 11 variables.
+NOTE: The data set WORK._SCORED has 27712 observations and 23 variables.
 NOTE: PROCEDURE LOGISTIC used (Total process time):
-      real time           0.29 seconds
-      cpu time            0.29 seconds
+      real time           0.83 seconds
+      cpu time            0.83 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
-NOTE: The data set WORK._RANKED has 27712 observations and 12 variables.
+NOTE: The data set WORK._RANKED has 27712 observations and 24 variables.
 NOTE: PROCEDURE RANK used (Total process time):
-      real time           0.01 seconds
+      real time           0.02 seconds
       cpu time            0.02 seconds
       
 
@@ -1894,21 +1947,21 @@ NOTE: Table WORK._SCORES created, with 1 rows and 4 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.01 seconds
-      cpu time            0.01 seconds
+      cpu time            0.03 seconds
       
 
 
 NOTE: Deleting WORK._RANKED (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: Table WORK.CLIENT_EVALUATION created, with 1 rows and 7 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.01 seconds
-      cpu time            0.01 seconds
+      real time           0.02 seconds
+      cpu time            0.04 seconds
       
 
 
@@ -1921,8 +1974,8 @@ NOTE: Deleting WORK._TRAIN (memtype=DATA).
 NOTE: Deleting WORK._SCORED (memtype=DATA).
 NOTE: Deleting WORK._SCORES (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
-      real time           0.01 seconds
-      cpu time            0.01 seconds
+      real time           0.03 seconds
+      cpu time            0.03 seconds
       
 
 
@@ -1930,7 +1983,7 @@ NOTE: There were 1 observations read from the data set WORK.CLIENT_EVALUATION.
 NOTE: The data set WORK.CLIENT_EVALUATION has 1 observations and 8 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -1942,14 +1995,15 @@ NOTE: DATA statement used (Total process time):
       cpu time            0.00 seconds
       
 
-NOTE: [score_high_cost_members] PASS client_c: predictors=age member_region
+NOTE: [score_high_cost_members] PASS client_c: predictors=age member_region has_condition1 has_condition2 has_condition3 has_condition4 has_condition5 has_condition6 has_condition7 has_condition8 has_condition9 has_condition10 has_condition11 
+has_condition12
 
 NOTE: Copying WORK.MODEL_EVALUATION to KPI.MODEL_EVALUATION (memtype=DATA).
 NOTE: There were 3 observations read from the data set WORK.MODEL_EVALUATION.
 NOTE: The data set KPI.MODEL_EVALUATION has 3 observations and 8 variables.
 NOTE: PROCEDURE COPY used (Total process time):
       real time           0.01 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: [run_pipeline] Starting export_results.
@@ -1990,7 +2044,7 @@ NOTE: Table WORK._VISIBLE1 created, with 18 rows and 9 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.02 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: Table WORK._SIZES created, with 4 rows and 4 columns.
@@ -2005,7 +2059,7 @@ NOTE: There were 4 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 4 observations and 4 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -2013,7 +2067,7 @@ NOTE: There were 4 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 4 observations and 6 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Table WORK._VISIBLE2 created, with 18 rows and 9 columns.
@@ -2027,7 +2081,7 @@ NOTE: Table WORK._SIZES created, with 18 rows and 5 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -2035,7 +2089,7 @@ NOTE: There were 18 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 18 observations and 5 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -2058,7 +2112,7 @@ NOTE: There were 18 observations read from the data set WORK._VISIBLE3.
 NOTE: The data set WORK.EXPORT_ROWS has 18 observations and 7 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
@@ -2080,7 +2134,7 @@ NOTE: PROCEDURE DATASETS used (Total process time):
 NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -2088,7 +2142,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_a/kpis.csv" is:
       Filename=~/sas-analytics-run/results/data/client_a/kpis.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:18
+      Last Modified=28Dec2026:18:00:03
 
 NOTE: 19 records were written to the file "~/sas-analytics-run/results/data/client_a/kpis.csv".
       The minimum record length was 44.
@@ -2096,7 +2150,7 @@ NOTE: 19 records were written to the file "~/sas-analytics-run/results/data/clie
 NOTE: There were 18 observations read from the data set WORK.EXPORT_ROWS.
       WHERE client_id='client_a';
 NOTE: DATA statement used (Total process time):
-      real time           0.01 seconds
+      real time           0.00 seconds
       cpu time            0.00 seconds
       
 
@@ -2105,7 +2159,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_a/kpis.csv" is:
       Filename=~/sas-analytics-run/results/data/client_a/kpis.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:18,
+      Last Modified=28Dec2026:18:00:03,
       File Size (bytes)=908
 
 NOTE: 19 records were read from the infile "~/sas-analytics-run/results/data/client_a/kpis.csv".
@@ -2123,14 +2177,14 @@ NOTE: There were 4 observations read from the data set KPI.MONTHLY.
 NOTE: The data set WORK._VISIBLE0 has 4 observations and 8 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: Table WORK._SIZES created, with 1 rows and 3 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -2153,7 +2207,7 @@ NOTE: Table WORK._VISIBLE1 created, with 4 rows and 8 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.02 seconds
       
 
 NOTE: Table WORK._SIZES created, with 4 rows and 4 columns.
@@ -2176,21 +2230,21 @@ NOTE: There were 4 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 4 observations and 6 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Table WORK._VISIBLE2 created, with 4 rows and 8 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.02 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: Table WORK._SIZES created, with 4 rows and 5 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -2213,7 +2267,7 @@ NOTE: Table WORK._VISIBLE3 created, with 4 rows and 8 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -2237,13 +2291,13 @@ NOTE: Deleting WORK._VISIBLE2 (memtype=DATA).
 NOTE: Deleting WORK._VISIBLE3 (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -2251,7 +2305,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_a/monthly.csv" is:
       Filename=~/sas-analytics-run/results/data/client_a/monthly.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:18
+      Last Modified=28Dec2026:18:00:03
 
 NOTE: 5 records were written to the file "~/sas-analytics-run/results/data/client_a/monthly.csv".
       The minimum record length was 40.
@@ -2260,7 +2314,7 @@ NOTE: There were 4 observations read from the data set WORK.EXPORT_ROWS.
       WHERE client_id='client_a';
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -2268,7 +2322,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_a/monthly.csv" is:
       Filename=~/sas-analytics-run/results/data/client_a/monthly.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:18,
+      Last Modified=28Dec2026:18:00:03,
       File Size (bytes)=213
 
 NOTE: 5 records were read from the infile "~/sas-analytics-run/results/data/client_a/monthly.csv".
@@ -2276,7 +2330,7 @@ NOTE: 5 records were read from the infile "~/sas-analytics-run/results/data/clie
       The maximum record length was 48.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: [export_results] OUTPUT results/data/client_a/monthly.csv rows=4 sha256=073e2531c9cc56fa04ca36397a352a3631b145b9c5afcf5adf312545028941e1
@@ -2286,7 +2340,7 @@ NOTE: There were 4 observations read from the data set KPI.PAID_TO_BILLED.
 NOTE: The data set WORK._VISIBLE0 has 4 observations and 11 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Table WORK._SIZES created, with 4 rows and 3 columns.
@@ -2316,14 +2370,14 @@ NOTE: Table WORK._VISIBLE1 created, with 4 rows and 11 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.02 seconds
       
 
 NOTE: Table WORK._SIZES created, with 4 rows and 4 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -2339,14 +2393,14 @@ NOTE: There were 4 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 4 observations and 6 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: Table WORK._VISIBLE2 created, with 4 rows and 11 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.02 seconds
       
 
 
@@ -2375,7 +2429,7 @@ NOTE: PROCEDURE DATASETS used (Total process time):
 NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -2383,7 +2437,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_a/paid_to_billed.csv" is
       Filename=~/sas-analytics-run/results/data/client_a/paid_to_billed.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:18
+      Last Modified=28Dec2026:18:00:03
 
 NOTE: 5 records were written to the file "~/sas-analytics-run/results/data/client_a/paid_to_billed.csv".
       The minimum record length was 41.
@@ -2392,7 +2446,7 @@ NOTE: There were 4 observations read from the data set WORK.EXPORT_ROWS.
       WHERE client_id='client_a';
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -2400,7 +2454,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_a/paid_to_billed.csv" 
       Filename=~/sas-analytics-run/results/data/client_a/paid_to_billed.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:18,
+      Last Modified=28Dec2026:18:00:03,
       File Size (bytes)=275
 
 NOTE: 5 records were read from the infile "~/sas-analytics-run/results/data/client_a/paid_to_billed.csv".
@@ -2408,7 +2462,7 @@ NOTE: 5 records were read from the infile "~/sas-analytics-run/results/data/clie
       The maximum record length was 106.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: [export_results] OUTPUT results/data/client_a/paid_to_billed.csv rows=4 sha256=12b5af0cc5b752f2d8453fdabe70272d510c8c8f83971a7d7ccd2f7352c13713
@@ -2425,7 +2479,7 @@ NOTE: Table WORK._SIZES created, with 1 rows and 3 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -2476,7 +2530,7 @@ NOTE: PROCEDURE DATASETS used (Total process time):
 NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -2484,7 +2538,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_a/network_summary.csv" i
       Filename=~/sas-analytics-run/results/data/client_a/network_summary.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:18
+      Last Modified=28Dec2026:18:00:03
 
 NOTE: 2 records were written to the file "~/sas-analytics-run/results/data/client_a/network_summary.csv".
       The minimum record length was 41.
@@ -2493,7 +2547,7 @@ NOTE: There were 1 observations read from the data set WORK.EXPORT_ROWS.
       WHERE client_id='client_a';
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -2501,7 +2555,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_a/network_summary.csv"
       Filename=~/sas-analytics-run/results/data/client_a/network_summary.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:18,
+      Last Modified=28Dec2026:18:00:03,
       File Size (bytes)=96
 
 NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/client_a/network_summary.csv".
@@ -2509,7 +2563,7 @@ NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/clie
       The maximum record length was 53.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: [export_results] OUTPUT results/data/client_a/network_summary.csv rows=1 sha256=94ca1cadbc0efd0f10bff3b356a3d1924dca25a6c606ad432a8c86d99e8bd5eb
@@ -2534,7 +2588,7 @@ NOTE: There were 1 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 1 observations and 3 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -2549,12 +2603,113 @@ NOTE: Table WORK._VISIBLE1 created, with 1 rows and 8 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
 NOTE: There were 1 observations read from the data set WORK._VISIBLE1.
 NOTE: The data set WORK.EXPORT_ROWS has 1 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: Deleting WORK._SIZES (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE0 (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE1 (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: The file "~/sas-analytics-run/results/data/client_a/diagnosis_summary.csv" is:
+      Filename=~/sas-analytics-run/results/data/client_a/diagnosis_summary.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=28Dec2026:18:00:03
+
+NOTE: 2 records were written to the file "~/sas-analytics-run/results/data/client_a/diagnosis_summary.csv".
+      The minimum record length was 38.
+      The maximum record length was 54.
+NOTE: There were 1 observations read from the data set WORK.EXPORT_ROWS.
+      WHERE client_id='client_a';
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The infile "~/sas-analytics-run/results/data/client_a/diagnosis_summary.csv" is:
+      Filename=~/sas-analytics-run/results/data/client_a/diagnosis_summary.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=28Dec2026:18:00:03,
+      File Size (bytes)=94
+
+NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/client_a/diagnosis_summary.csv".
+      The minimum record length was 38.
+      The maximum record length was 54.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [export_results] OUTPUT results/data/client_a/diagnosis_summary.csv rows=1 sha256=3c8b935e15f5732c4bb4fedad76d2564e3c3ec621de46b500f3ed196f77ed02b
+
+NOTE: There were 1 observations read from the data set KPI.PROVIDER_SUMMARY.
+      WHERE client_id='client_a';
+NOTE: The data set WORK._VISIBLE0 has 1 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK._SIZES created, with 1 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK._SIZES.
+NOTE: The data set WORK._SIZES has 1 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK._SIZES.
+NOTE: The data set WORK._SIZES has 1 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK._VISIBLE1 created, with 1 rows and 7 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK._VISIBLE1.
+NOTE: The data set WORK.EXPORT_ROWS has 1 observations and 5 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
       cpu time            0.01 seconds
@@ -2581,15 +2736,15 @@ NOTE: PROCEDURE SQL used (Total process time):
       
 
 
-NOTE: The file "~/sas-analytics-run/results/data/client_a/diagnosis_summary.csv" is:
-      Filename=~/sas-analytics-run/results/data/client_a/diagnosis_summary.csv,
+NOTE: The file "~/sas-analytics-run/results/data/client_a/provider_summary.csv" is:
+      Filename=~/sas-analytics-run/results/data/client_a/provider_summary.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:18
+      Last Modified=28Dec2026:18:00:03
 
-NOTE: 2 records were written to the file "~/sas-analytics-run/results/data/client_a/diagnosis_summary.csv".
-      The minimum record length was 38.
-      The maximum record length was 54.
+NOTE: 2 records were written to the file "~/sas-analytics-run/results/data/client_a/provider_summary.csv".
+      The minimum record length was 31.
+      The maximum record length was 38.
 NOTE: There were 1 observations read from the data set WORK.EXPORT_ROWS.
       WHERE client_id='client_a';
 NOTE: DATA statement used (Total process time):
@@ -2598,22 +2753,184 @@ NOTE: DATA statement used (Total process time):
       
 
 
-NOTE: The infile "~/sas-analytics-run/results/data/client_a/diagnosis_summary.csv" is:
-      Filename=~/sas-analytics-run/results/data/client_a/diagnosis_summary.csv,
+NOTE: The infile "~/sas-analytics-run/results/data/client_a/provider_summary.csv" is:
+      Filename=~/sas-analytics-run/results/data/client_a/provider_summary.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:18,
-      File Size (bytes)=94
+      Last Modified=28Dec2026:18:00:03,
+      File Size (bytes)=71
 
-NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/client_a/diagnosis_summary.csv".
-      The minimum record length was 38.
-      The maximum record length was 54.
+NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/client_a/provider_summary.csv".
+      The minimum record length was 31.
+      The maximum record length was 38.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: [export_results] OUTPUT results/data/client_a/provider_summary.csv rows=1 sha256=ea29f212ee638ec3bf39643dea863e6d621315beab0feb0d8929e9bd6e094f53
+
+NOTE: There were 1 observations read from the data set KPI.SETTING_SUMMARY.
+      WHERE client_id='client_a';
+NOTE: The data set WORK._VISIBLE0 has 1 observations and 9 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       cpu time            0.00 seconds
       
 
-NOTE: [export_results] OUTPUT results/data/client_a/diagnosis_summary.csv rows=1 sha256=3c8b935e15f5732c4bb4fedad76d2564e3c3ec621de46b500f3ed196f77ed02b
+NOTE: Table WORK._SIZES created, with 1 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK._SIZES.
+NOTE: The data set WORK._SIZES has 1 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK._SIZES.
+NOTE: The data set WORK._SIZES has 1 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK._VISIBLE1 created, with 1 rows and 9 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK._VISIBLE1.
+NOTE: The data set WORK.EXPORT_ROWS has 1 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Deleting WORK._SIZES (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE0 (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE1 (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The file "~/sas-analytics-run/results/data/client_a/setting_summary.csv" is:
+      Filename=~/sas-analytics-run/results/data/client_a/setting_summary.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=28Dec2026:18:00:03
+
+NOTE: 2 records were written to the file "~/sas-analytics-run/results/data/client_a/setting_summary.csv".
+      The minimum record length was 50.
+      The maximum record length was 63.
+NOTE: There were 1 observations read from the data set WORK.EXPORT_ROWS.
+      WHERE client_id='client_a';
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The infile "~/sas-analytics-run/results/data/client_a/setting_summary.csv" is:
+      Filename=~/sas-analytics-run/results/data/client_a/setting_summary.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=28Dec2026:18:00:03,
+      File Size (bytes)=115
+
+NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/client_a/setting_summary.csv".
+      The minimum record length was 50.
+      The maximum record length was 63.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: [export_results] OUTPUT results/data/client_a/setting_summary.csv rows=1 sha256=5c5f17aff91d096c67254e33b48d7fd8bf55e2a9c5b17840351ee1e2697dcbf6
+
+NOTE: There were 0 observations read from the data set KPI.CONDITION_SUMMARY.
+      WHERE client_id='client_a';
+NOTE: The data set WORK._VISIBLE0 has 0 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK._SIZES created, with 0 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Input data set is empty.
+NOTE: The data set WORK._SIZES has 0 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 0 observations read from the data set WORK._SIZES.
+NOTE: The data set WORK._SIZES has 0 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK._VISIBLE1 created, with 0 rows and 7 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Input data set is empty.
+NOTE: The data set WORK.EXPORT_ROWS has 0 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: Deleting WORK._SIZES (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE0 (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE1 (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
 
 NOTE: There were 1 observations read from the data set KPI.DASH_HEADLINE.
       WHERE client_id='client_a';
@@ -2633,7 +2950,7 @@ NOTE: PROCEDURE SORT used (Total process time):
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -2654,7 +2971,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_a/dash_headline.csv" is:
       Filename=~/sas-analytics-run/results/data/client_a/dash_headline.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:18
+      Last Modified=28Dec2026:18:00:03
 
 NOTE: 2 records were written to the file "~/sas-analytics-run/results/data/client_a/dash_headline.csv".
       The minimum record length was 26.
@@ -2671,7 +2988,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_a/dash_headline.csv" i
       Filename=~/sas-analytics-run/results/data/client_a/dash_headline.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:18,
+      Last Modified=28Dec2026:18:00:03,
       File Size (bytes)=57
 
 NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/client_a/dash_headline.csv".
@@ -2679,7 +2996,7 @@ NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/clie
       The maximum record length was 29.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: [export_results] OUTPUT results/data/client_a/dash_headline.csv rows=1 sha256=45999a7161cbec83cf734c2aa64288ba5982d7a64d7cb0f736417a150844eef5
@@ -2689,14 +3006,14 @@ NOTE: There were 1 observations read from the data set KPI.DASH_MONTHLY.
 NOTE: The data set WORK._VISIBLE0 has 1 observations and 6 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: Table WORK._SIZES created, with 1 rows and 3 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -2732,7 +3049,7 @@ NOTE: PROCEDURE SORT used (Total process time):
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -2755,7 +3072,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_a/dash_monthly.csv" is:
       Filename=~/sas-analytics-run/results/data/client_a/dash_monthly.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:18
+      Last Modified=28Dec2026:18:00:03
 
 NOTE: 2 records were written to the file "~/sas-analytics-run/results/data/client_a/dash_monthly.csv".
       The minimum record length was 23.
@@ -2772,7 +3089,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_a/dash_monthly.csv" is
       Filename=~/sas-analytics-run/results/data/client_a/dash_monthly.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:18,
+      Last Modified=28Dec2026:18:00:03,
       File Size (bytes)=52
 
 NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/client_a/dash_monthly.csv".
@@ -2780,7 +3097,7 @@ NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/clie
       The maximum record length was 27.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: [export_results] OUTPUT results/data/client_a/dash_monthly.csv rows=1 sha256=496e4cc9f24c8de4eb89a8c229634f2b410a428dde5354e30b670e6f642a3cdf
@@ -2790,7 +3107,7 @@ NOTE: There were 4 observations read from the data set KPI.DASH_REGION_NETWORK.
 NOTE: The data set WORK._VISIBLE0 has 4 observations and 7 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Table WORK._SIZES created, with 4 rows and 3 columns.
@@ -2820,14 +3137,14 @@ NOTE: Table WORK._VISIBLE1 created, with 4 rows and 7 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Table WORK._SIZES created, with 4 rows and 4 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -2843,7 +3160,7 @@ NOTE: There were 4 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 4 observations and 6 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Table WORK._VISIBLE2 created, with 4 rows and 7 columns.
@@ -2863,7 +3180,7 @@ NOTE: PROCEDURE SORT used (Total process time):
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -2873,13 +3190,13 @@ NOTE: Deleting WORK._VISIBLE1 (memtype=DATA).
 NOTE: Deleting WORK._VISIBLE2 (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -2887,7 +3204,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_a/dash_region_network.cs
       Filename=~/sas-analytics-run/results/data/client_a/dash_region_network.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19
+      Last Modified=28Dec2026:18:00:03
 
 NOTE: 5 records were written to the file "~/sas-analytics-run/results/data/client_a/dash_region_network.csv".
       The minimum record length was 29.
@@ -2896,7 +3213,7 @@ NOTE: There were 4 observations read from the data set WORK.EXPORT_ROWS.
       WHERE client_id='client_a';
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -2904,7 +3221,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_a/dash_region_network.
       Filename=~/sas-analytics-run/results/data/client_a/dash_region_network.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19,
+      Last Modified=28Dec2026:18:00:03,
       File Size (bytes)=163
 
 NOTE: 5 records were read from the infile "~/sas-analytics-run/results/data/client_a/dash_region_network.csv".
@@ -2945,7 +3262,7 @@ NOTE: There were 4 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 4 observations and 5 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: Table WORK._VISIBLE1 created, with 4 rows and 9 columns.
@@ -2980,7 +3297,7 @@ NOTE: PROCEDURE DATASETS used (Total process time):
 NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -2988,7 +3305,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_a/dash_paid_to_billed_re
       Filename=~/sas-analytics-run/results/data/client_a/dash_paid_to_billed_region.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19
+      Last Modified=28Dec2026:18:00:03
 
 NOTE: 5 records were written to the file "~/sas-analytics-run/results/data/client_a/dash_paid_to_billed_region.csv".
       The minimum record length was 35.
@@ -3005,7 +3322,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_a/dash_paid_to_billed_
       Filename=~/sas-analytics-run/results/data/client_a/dash_paid_to_billed_region.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19,
+      Last Modified=28Dec2026:18:00:03,
       File Size (bytes)=222
 
 NOTE: 5 records were read from the infile "~/sas-analytics-run/results/data/client_a/dash_paid_to_billed_region.csv".
@@ -3031,7 +3348,7 @@ NOTE: There were 1 observations read from the data set WORK._VISIBLE0.
 NOTE: The data set WORK.EXPORT_ROWS has 1 observations and 8 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
@@ -3057,7 +3374,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_a/model_evaluation.csv" 
       Filename=~/sas-analytics-run/results/data/client_a/model_evaluation.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19
+      Last Modified=28Dec2026:18:00:03
 
 NOTE: 2 records were written to the file "~/sas-analytics-run/results/data/client_a/model_evaluation.csv".
       The minimum record length was 38.
@@ -3065,7 +3382,7 @@ NOTE: 2 records were written to the file "~/sas-analytics-run/results/data/clien
 NOTE: There were 1 observations read from the data set WORK.EXPORT_ROWS.
       WHERE client_id='client_a';
 NOTE: DATA statement used (Total process time):
-      real time           0.00 seconds
+      real time           0.01 seconds
       cpu time            0.01 seconds
       
 
@@ -3074,7 +3391,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_a/model_evaluation.csv
       Filename=~/sas-analytics-run/results/data/client_a/model_evaluation.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19,
+      Last Modified=28Dec2026:18:00:03,
       File Size (bytes)=122
 
 NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/client_a/model_evaluation.csv".
@@ -3108,7 +3425,7 @@ NOTE: There were 1 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 1 observations and 3 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -3136,7 +3453,7 @@ NOTE: PROCEDURE SORT used (Total process time):
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -3145,7 +3462,7 @@ NOTE: Deleting WORK._VISIBLE0 (memtype=DATA).
 NOTE: Deleting WORK._VISIBLE1 (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
@@ -3159,7 +3476,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_b/network_summary.csv" i
       Filename=~/sas-analytics-run/results/data/client_b/network_summary.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19
+      Last Modified=28Dec2026:18:00:03
 
 NOTE: 2 records were written to the file "~/sas-analytics-run/results/data/client_b/network_summary.csv".
       The minimum record length was 44.
@@ -3176,7 +3493,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_b/network_summary.csv"
       Filename=~/sas-analytics-run/results/data/client_b/network_summary.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19,
+      Last Modified=28Dec2026:18:00:03,
       File Size (bytes)=99
 
 NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/client_b/network_summary.csv".
@@ -3194,6 +3511,107 @@ NOTE: There were 1 observations read from the data set KPI.DIAGNOSIS_SUMMARY.
 NOTE: The data set WORK._VISIBLE0 has 1 observations and 8 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK._SIZES created, with 1 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK._SIZES.
+NOTE: The data set WORK._SIZES has 1 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK._SIZES.
+NOTE: The data set WORK._SIZES has 1 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK._VISIBLE1 created, with 1 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK._VISIBLE1.
+NOTE: The data set WORK.EXPORT_ROWS has 1 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Deleting WORK._SIZES (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE0 (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE1 (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The file "~/sas-analytics-run/results/data/client_b/diagnosis_summary.csv" is:
+      Filename=~/sas-analytics-run/results/data/client_b/diagnosis_summary.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=28Dec2026:18:00:03
+
+NOTE: 2 records were written to the file "~/sas-analytics-run/results/data/client_b/diagnosis_summary.csv".
+      The minimum record length was 41.
+      The maximum record length was 54.
+NOTE: There were 1 observations read from the data set WORK.EXPORT_ROWS.
+      WHERE client_id='client_b';
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The infile "~/sas-analytics-run/results/data/client_b/diagnosis_summary.csv" is:
+      Filename=~/sas-analytics-run/results/data/client_b/diagnosis_summary.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=28Dec2026:18:00:03,
+      File Size (bytes)=97
+
+NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/client_b/diagnosis_summary.csv".
+      The minimum record length was 41.
+      The maximum record length was 54.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [export_results] OUTPUT results/data/client_b/diagnosis_summary.csv rows=1 sha256=a9a6914dc17608c16bb85d39eb6bf3b49e46cdbec69b2227ef94a6bcf7aa3678
+
+NOTE: There were 1 observations read from the data set KPI.PROVIDER_SUMMARY.
+      WHERE client_id='client_b';
+NOTE: The data set WORK._VISIBLE0 has 1 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
       cpu time            0.00 seconds
       
 
@@ -3209,7 +3627,7 @@ NOTE: There were 1 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 1 observations and 3 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -3220,7 +3638,108 @@ NOTE: DATA statement used (Total process time):
       cpu time            0.00 seconds
       
 
-NOTE: Table WORK._VISIBLE1 created, with 1 rows and 8 columns.
+NOTE: Table WORK._VISIBLE1 created, with 1 rows and 7 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK._VISIBLE1.
+NOTE: The data set WORK.EXPORT_ROWS has 1 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Deleting WORK._SIZES (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE0 (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE1 (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The file "~/sas-analytics-run/results/data/client_b/provider_summary.csv" is:
+      Filename=~/sas-analytics-run/results/data/client_b/provider_summary.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=28Dec2026:18:00:04
+
+NOTE: 2 records were written to the file "~/sas-analytics-run/results/data/client_b/provider_summary.csv".
+      The minimum record length was 34.
+      The maximum record length was 38.
+NOTE: There were 1 observations read from the data set WORK.EXPORT_ROWS.
+      WHERE client_id='client_b';
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The infile "~/sas-analytics-run/results/data/client_b/provider_summary.csv" is:
+      Filename=~/sas-analytics-run/results/data/client_b/provider_summary.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=28Dec2026:18:00:04,
+      File Size (bytes)=74
+
+NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/client_b/provider_summary.csv".
+      The minimum record length was 34.
+      The maximum record length was 38.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: [export_results] OUTPUT results/data/client_b/provider_summary.csv rows=1 sha256=0e31b7a94c30c6561274946152b77f0aebcae1927394cdedb8096be841297531
+
+NOTE: There were 1 observations read from the data set KPI.SETTING_SUMMARY.
+      WHERE client_id='client_b';
+NOTE: The data set WORK._VISIBLE0 has 1 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK._SIZES created, with 1 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK._SIZES.
+NOTE: The data set WORK._SIZES has 1 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK._SIZES.
+NOTE: The data set WORK._SIZES has 1 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK._VISIBLE1 created, with 1 rows and 9 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
@@ -3229,7 +3748,7 @@ NOTE: PROCEDURE SQL used (Total process time):
 
 
 NOTE: There were 1 observations read from the data set WORK._VISIBLE1.
-NOTE: The data set WORK.EXPORT_ROWS has 1 observations and 6 variables.
+NOTE: The data set WORK.EXPORT_ROWS has 1 observations and 7 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
       cpu time            0.00 seconds
@@ -3237,7 +3756,7 @@ NOTE: PROCEDURE SORT used (Total process time):
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -3256,39 +3775,100 @@ NOTE: PROCEDURE SQL used (Total process time):
       
 
 
-NOTE: The file "~/sas-analytics-run/results/data/client_b/diagnosis_summary.csv" is:
-      Filename=~/sas-analytics-run/results/data/client_b/diagnosis_summary.csv,
+NOTE: The file "~/sas-analytics-run/results/data/client_b/setting_summary.csv" is:
+      Filename=~/sas-analytics-run/results/data/client_b/setting_summary.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19
+      Last Modified=28Dec2026:18:00:04
 
-NOTE: 2 records were written to the file "~/sas-analytics-run/results/data/client_b/diagnosis_summary.csv".
-      The minimum record length was 41.
-      The maximum record length was 54.
+NOTE: 2 records were written to the file "~/sas-analytics-run/results/data/client_b/setting_summary.csv".
+      The minimum record length was 55.
+      The maximum record length was 63.
 NOTE: There were 1 observations read from the data set WORK.EXPORT_ROWS.
       WHERE client_id='client_b';
 NOTE: DATA statement used (Total process time):
-      real time           0.00 seconds
+      real time           0.01 seconds
       cpu time            0.01 seconds
       
 
 
-NOTE: The infile "~/sas-analytics-run/results/data/client_b/diagnosis_summary.csv" is:
-      Filename=~/sas-analytics-run/results/data/client_b/diagnosis_summary.csv,
+NOTE: The infile "~/sas-analytics-run/results/data/client_b/setting_summary.csv" is:
+      Filename=~/sas-analytics-run/results/data/client_b/setting_summary.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19,
-      File Size (bytes)=97
+      Last Modified=28Dec2026:18:00:04,
+      File Size (bytes)=120
 
-NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/client_b/diagnosis_summary.csv".
-      The minimum record length was 41.
-      The maximum record length was 54.
+NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/client_b/setting_summary.csv".
+      The minimum record length was 55.
+      The maximum record length was 63.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       cpu time            0.00 seconds
       
 
-NOTE: [export_results] OUTPUT results/data/client_b/diagnosis_summary.csv rows=1 sha256=a9a6914dc17608c16bb85d39eb6bf3b49e46cdbec69b2227ef94a6bcf7aa3678
+NOTE: [export_results] OUTPUT results/data/client_b/setting_summary.csv rows=1 sha256=6e94bacde92eda37f3d8749eaae88def9b2b651c47840ca64b59e8b90917287a
+
+NOTE: There were 0 observations read from the data set KPI.CONDITION_SUMMARY.
+      WHERE client_id='client_b';
+NOTE: The data set WORK._VISIBLE0 has 0 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK._SIZES created, with 0 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: Input data set is empty.
+NOTE: The data set WORK._SIZES has 0 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 0 observations read from the data set WORK._SIZES.
+NOTE: The data set WORK._SIZES has 0 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK._VISIBLE1 created, with 0 rows and 7 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: Input data set is empty.
+NOTE: The data set WORK.EXPORT_ROWS has 0 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: Deleting WORK._SIZES (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE0 (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE1 (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
 
 NOTE: There were 1 observations read from the data set KPI.DASH_HEADLINE.
       WHERE client_id='client_b';
@@ -3303,25 +3883,25 @@ NOTE: There were 1 observations read from the data set WORK._VISIBLE0.
 NOTE: The data set WORK.EXPORT_ROWS has 1 observations and 4 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
 NOTE: Deleting WORK._VISIBLE0 (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -3329,7 +3909,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_b/dash_headline.csv" is:
       Filename=~/sas-analytics-run/results/data/client_b/dash_headline.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19
+      Last Modified=28Dec2026:18:00:04
 
 NOTE: 2 records were written to the file "~/sas-analytics-run/results/data/client_b/dash_headline.csv".
       The minimum record length was 26.
@@ -3338,7 +3918,7 @@ NOTE: There were 1 observations read from the data set WORK.EXPORT_ROWS.
       WHERE client_id='client_b';
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -3346,7 +3926,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_b/dash_headline.csv" i
       Filename=~/sas-analytics-run/results/data/client_b/dash_headline.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19,
+      Last Modified=28Dec2026:18:00:04,
       File Size (bytes)=60
 
 NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/client_b/dash_headline.csv".
@@ -3354,7 +3934,7 @@ NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/clie
       The maximum record length was 32.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: [export_results] OUTPUT results/data/client_b/dash_headline.csv rows=1 sha256=54f179a81974f853375cca5ea73a1d2c1074f1ea76bdb6f1a812809095abec0d
@@ -3364,7 +3944,7 @@ NOTE: There were 61 observations read from the data set KPI.DASH_MONTHLY.
 NOTE: The data set WORK._VISIBLE0 has 61 observations and 6 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Table WORK._SIZES created, with 61 rows and 3 columns.
@@ -3394,7 +3974,7 @@ NOTE: Table WORK._VISIBLE1 created, with 61 rows and 6 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.02 seconds
       
 
 
@@ -3416,13 +3996,13 @@ NOTE: Deleting WORK._VISIBLE0 (memtype=DATA).
 NOTE: Deleting WORK._VISIBLE1 (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -3430,7 +4010,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_b/dash_monthly.csv" is:
       Filename=~/sas-analytics-run/results/data/client_b/dash_monthly.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19
+      Last Modified=28Dec2026:18:00:04
 
 NOTE: 62 records were written to the file "~/sas-analytics-run/results/data/client_b/dash_monthly.csv".
       The minimum record length was 23.
@@ -3447,7 +4027,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_b/dash_monthly.csv" is
       Filename=~/sas-analytics-run/results/data/client_b/dash_monthly.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19,
+      Last Modified=28Dec2026:18:00:04,
       File Size (bytes)=1674
 
 NOTE: 62 records were read from the infile "~/sas-analytics-run/results/data/client_b/dash_monthly.csv".
@@ -3480,7 +4060,7 @@ NOTE: There were 10 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 10 observations and 3 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -3510,7 +4090,7 @@ NOTE: There were 10 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 10 observations and 4 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -3525,7 +4105,7 @@ NOTE: Table WORK._VISIBLE2 created, with 10 rows and 7 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -3554,7 +4134,7 @@ NOTE: PROCEDURE DATASETS used (Total process time):
 NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.02 seconds
       
 
 
@@ -3562,7 +4142,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_b/dash_region_network.cs
       Filename=~/sas-analytics-run/results/data/client_b/dash_region_network.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19
+      Last Modified=28Dec2026:18:00:04
 
 NOTE: 11 records were written to the file "~/sas-analytics-run/results/data/client_b/dash_region_network.csv".
       The minimum record length was 27.
@@ -3579,7 +4159,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_b/dash_region_network.
       Filename=~/sas-analytics-run/results/data/client_b/dash_region_network.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19,
+      Last Modified=28Dec2026:18:00:04,
       File Size (bytes)=337
 
 NOTE: 11 records were read from the infile "~/sas-analytics-run/results/data/client_b/dash_region_network.csv".
@@ -3597,7 +4177,7 @@ NOTE: There were 10 observations read from the data set KPI.DASH_PAID_TO_BILLED_
 NOTE: The data set WORK._VISIBLE0 has 10 observations and 9 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: Table WORK._SIZES created, with 10 rows and 3 columns.
@@ -3620,7 +4200,7 @@ NOTE: There were 10 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 10 observations and 5 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Table WORK._VISIBLE1 created, with 10 rows and 9 columns.
@@ -3635,12 +4215,12 @@ NOTE: There were 10 observations read from the data set WORK._VISIBLE1.
 NOTE: The data set WORK.EXPORT_ROWS has 10 observations and 7 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -3649,7 +4229,7 @@ NOTE: Deleting WORK._VISIBLE0 (memtype=DATA).
 NOTE: Deleting WORK._VISIBLE1 (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
@@ -3663,7 +4243,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_b/dash_paid_to_billed_re
       Filename=~/sas-analytics-run/results/data/client_b/dash_paid_to_billed_region.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19
+      Last Modified=28Dec2026:18:00:04
 
 NOTE: 11 records were written to the file "~/sas-analytics-run/results/data/client_b/dash_paid_to_billed_region.csv".
       The minimum record length was 33.
@@ -3671,7 +4251,7 @@ NOTE: 11 records were written to the file "~/sas-analytics-run/results/data/clie
 NOTE: There were 10 observations read from the data set WORK.EXPORT_ROWS.
       WHERE client_id='client_b';
 NOTE: DATA statement used (Total process time):
-      real time           0.00 seconds
+      real time           0.01 seconds
       cpu time            0.00 seconds
       
 
@@ -3680,7 +4260,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_b/dash_paid_to_billed_
       Filename=~/sas-analytics-run/results/data/client_b/dash_paid_to_billed_region.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19,
+      Last Modified=28Dec2026:18:00:04,
       File Size (bytes)=432
 
 NOTE: 11 records were read from the infile "~/sas-analytics-run/results/data/client_b/dash_paid_to_billed_region.csv".
@@ -3688,7 +4268,7 @@ NOTE: 11 records were read from the infile "~/sas-analytics-run/results/data/cli
       The maximum record length was 77.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: [export_results] OUTPUT results/data/client_b/dash_paid_to_billed_region.csv rows=10 sha256=f8048920379dab716030d6f77ffb3b1dd22d2c3b11ba1db48657b6f3457c85ec
@@ -3706,12 +4286,12 @@ NOTE: There were 1 observations read from the data set WORK._VISIBLE0.
 NOTE: The data set WORK.EXPORT_ROWS has 1 observations and 8 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -3732,7 +4312,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_b/model_evaluation.csv" 
       Filename=~/sas-analytics-run/results/data/client_b/model_evaluation.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19
+      Last Modified=28Dec2026:18:00:04
 
 NOTE: 2 records were written to the file "~/sas-analytics-run/results/data/client_b/model_evaluation.csv".
       The minimum record length was 42.
@@ -3749,7 +4329,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_b/model_evaluation.csv
       Filename=~/sas-analytics-run/results/data/client_b/model_evaluation.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19,
+      Last Modified=28Dec2026:18:00:04,
       File Size (bytes)=126
 
 NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/client_b/model_evaluation.csv".
@@ -3767,7 +4347,7 @@ NOTE: There were 208 observations read from the data set KPI.KPIS.
 NOTE: The data set WORK._VISIBLE0 has 208 observations and 9 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Table WORK._SIZES created, with 52 rows and 3 columns.
@@ -3797,7 +4377,7 @@ NOTE: Table WORK._VISIBLE1 created, with 208 rows and 9 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Table WORK._SIZES created, with 52 rows and 4 columns.
@@ -3820,14 +4400,14 @@ NOTE: There were 52 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 52 observations and 6 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: Table WORK._VISIBLE2 created, with 208 rows and 9 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.02 seconds
       
 
 NOTE: Table WORK._SIZES created, with 208 rows and 5 columns.
@@ -3842,7 +4422,7 @@ NOTE: There were 208 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 208 observations and 5 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -3850,14 +4430,14 @@ NOTE: There were 208 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 208 observations and 7 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Table WORK._VISIBLE3 created, with 154 rows and 9 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -3865,7 +4445,7 @@ NOTE: There were 154 observations read from the data set WORK._VISIBLE3.
 NOTE: The data set WORK.EXPORT_ROWS has 154 observations and 7 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
@@ -3880,15 +4460,15 @@ NOTE: Deleting WORK._VISIBLE1 (memtype=DATA).
 NOTE: Deleting WORK._VISIBLE2 (memtype=DATA).
 NOTE: Deleting WORK._VISIBLE3 (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
-      real time           0.00 seconds
-      cpu time            0.00 seconds
+      real time           0.01 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: [export_results] results/data/client_c/kpis.csv leaves out 54 row(s) to protect small groups.
 NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.02 seconds
       
 
 
@@ -3896,7 +4476,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_c/kpis.csv" is:
       Filename=~/sas-analytics-run/results/data/client_c/kpis.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19
+      Last Modified=28Dec2026:18:00:04
 
 NOTE: 155 records were written to the file "~/sas-analytics-run/results/data/client_c/kpis.csv".
       The minimum record length was 35.
@@ -3905,7 +4485,7 @@ NOTE: There were 154 observations read from the data set WORK.EXPORT_ROWS.
       WHERE client_id='client_c';
 NOTE: DATA statement used (Total process time):
       real time           0.01 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -3913,7 +4493,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_c/kpis.csv" is:
       Filename=~/sas-analytics-run/results/data/client_c/kpis.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19,
+      Last Modified=28Dec2026:18:00:04,
       File Size (bytes)=6187
 
 NOTE: 155 records were read from the infile "~/sas-analytics-run/results/data/client_c/kpis.csv".
@@ -3946,7 +4526,7 @@ NOTE: There were 14 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 14 observations and 3 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -3968,7 +4548,7 @@ NOTE: Table WORK._SIZES created, with 624 rows and 4 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -3991,14 +4571,14 @@ NOTE: Table WORK._VISIBLE2 created, with 624 rows and 8 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Table WORK._SIZES created, with 624 rows and 5 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -4006,7 +4586,7 @@ NOTE: There were 624 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 624 observations and 5 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -4014,14 +4594,14 @@ NOTE: There were 624 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 624 observations and 7 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: Table WORK._VISIBLE3 created, with 624 rows and 8 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -4034,7 +4614,7 @@ NOTE: PROCEDURE SORT used (Total process time):
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -4052,7 +4632,7 @@ NOTE: [export_results] results/data/client_c/monthly.csv leaves out 58 row(s) to
 NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -4060,7 +4640,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_c/monthly.csv" is:
       Filename=~/sas-analytics-run/results/data/client_c/monthly.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19
+      Last Modified=28Dec2026:18:00:04
 
 NOTE: 625 records were written to the file "~/sas-analytics-run/results/data/client_c/monthly.csv".
       The minimum record length was 30.
@@ -4068,7 +4648,7 @@ NOTE: 625 records were written to the file "~/sas-analytics-run/results/data/cli
 NOTE: There were 624 observations read from the data set WORK.EXPORT_ROWS.
       WHERE client_id='client_c';
 NOTE: DATA statement used (Total process time):
-      real time           0.01 seconds
+      real time           0.02 seconds
       cpu time            0.02 seconds
       
 
@@ -4077,7 +4657,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_c/monthly.csv" is:
       Filename=~/sas-analytics-run/results/data/client_c/monthly.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19,
+      Last Modified=28Dec2026:18:00:04,
       File Size (bytes)=20936
 
 NOTE: 625 records were read from the infile "~/sas-analytics-run/results/data/client_c/monthly.csv".
@@ -4085,7 +4665,7 @@ NOTE: 625 records were read from the infile "~/sas-analytics-run/results/data/cl
       The maximum record length was 48.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: [export_results] OUTPUT results/data/client_c/monthly.csv rows=624 sha256=c7dc1ba2bcde910098fcbe235091799c57432f6dd2376e1a68f7bc0d861ebcfe
@@ -4102,7 +4682,7 @@ NOTE: Table WORK._SIZES created, with 52 rows and 3 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -4155,7 +4735,7 @@ NOTE: Table WORK._VISIBLE2 created, with 52 rows and 11 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.02 seconds
       
 
 
@@ -4192,7 +4772,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_c/paid_to_billed.csv" is
       Filename=~/sas-analytics-run/results/data/client_c/paid_to_billed.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19
+      Last Modified=28Dec2026:18:00:04
 
 NOTE: 53 records were written to the file "~/sas-analytics-run/results/data/client_c/paid_to_billed.csv".
       The minimum record length was 33.
@@ -4209,7 +4789,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_c/paid_to_billed.csv" 
       Filename=~/sas-analytics-run/results/data/client_c/paid_to_billed.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19,
+      Last Modified=28Dec2026:18:00:04,
       File Size (bytes)=2016
 
 NOTE: 53 records were read from the infile "~/sas-analytics-run/results/data/client_c/paid_to_billed.csv".
@@ -4270,7 +4850,7 @@ NOTE: PROCEDURE SORT used (Total process time):
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -4279,13 +4859,13 @@ NOTE: Deleting WORK._VISIBLE0 (memtype=DATA).
 NOTE: Deleting WORK._VISIBLE1 (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -4293,7 +4873,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_c/network_summary.csv" i
       Filename=~/sas-analytics-run/results/data/client_c/network_summary.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19
+      Last Modified=28Dec2026:18:00:04
 
 NOTE: 2 records were written to the file "~/sas-analytics-run/results/data/client_c/network_summary.csv".
       The minimum record length was 42.
@@ -4310,7 +4890,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_c/network_summary.csv"
       Filename=~/sas-analytics-run/results/data/client_c/network_summary.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19,
+      Last Modified=28Dec2026:18:00:04,
       File Size (bytes)=97
 
 NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/client_c/network_summary.csv".
@@ -4318,7 +4898,7 @@ NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/clie
       The maximum record length was 53.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: [export_results] OUTPUT results/data/client_c/network_summary.csv rows=1 sha256=ff27208963699db9049c1ea222214b6c7440bfd87cbaac0e6832143ad32bb3c7
@@ -4328,7 +4908,7 @@ NOTE: There were 10451 observations read from the data set KPI.DIAGNOSIS_SUMMARY
 NOTE: The data set WORK._VISIBLE0 has 10451 observations and 8 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.02 seconds
       
 
 NOTE: Table WORK._SIZES created, with 10451 rows and 3 columns.
@@ -4343,7 +4923,7 @@ NOTE: There were 10451 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 10451 observations and 3 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -4358,12 +4938,114 @@ NOTE: Table WORK._VISIBLE1 created, with 5814 rows and 8 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.01 seconds
-      cpu time            0.01 seconds
+      cpu time            0.02 seconds
       
 
 
 NOTE: There were 5814 observations read from the data set WORK._VISIBLE1.
 NOTE: The data set WORK.EXPORT_ROWS has 5814 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: Deleting WORK._SIZES (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE0 (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE1 (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [export_results] results/data/client_c/diagnosis_summary.csv leaves out 4637 row(s) to protect small groups.
+NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The file "~/sas-analytics-run/results/data/client_c/diagnosis_summary.csv" is:
+      Filename=~/sas-analytics-run/results/data/client_c/diagnosis_summary.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=28Dec2026:18:00:04
+
+NOTE: 5815 records were written to the file "~/sas-analytics-run/results/data/client_c/diagnosis_summary.csv".
+      The minimum record length was 28.
+      The maximum record length was 54.
+NOTE: There were 5814 observations read from the data set WORK.EXPORT_ROWS.
+      WHERE client_id='client_c';
+NOTE: DATA statement used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.19 seconds
+      
+
+
+NOTE: The infile "~/sas-analytics-run/results/data/client_c/diagnosis_summary.csv" is:
+      Filename=~/sas-analytics-run/results/data/client_c/diagnosis_summary.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=28Dec2026:18:00:05,
+      File Size (bytes)=195058
+
+NOTE: 5815 records were read from the infile "~/sas-analytics-run/results/data/client_c/diagnosis_summary.csv".
+      The minimum record length was 28.
+      The maximum record length was 54.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: [export_results] OUTPUT results/data/client_c/diagnosis_summary.csv rows=5814 sha256=db6f34b2b4cf1303b139f15c2274acc259ed59b3539d56ca8951e05e593aaf9f
+
+NOTE: There were 5410 observations read from the data set KPI.PROVIDER_SUMMARY.
+      WHERE client_id='client_c';
+NOTE: The data set WORK._VISIBLE0 has 5410 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK._SIZES created, with 5410 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 5410 observations read from the data set WORK._SIZES.
+NOTE: The data set WORK._SIZES has 5410 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 5410 observations read from the data set WORK._SIZES.
+NOTE: The data set WORK._SIZES has 5410 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK._VISIBLE1 created, with 3824 rows and 7 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 3824 observations read from the data set WORK._VISIBLE1.
+NOTE: The data set WORK.EXPORT_ROWS has 3824 observations and 5 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
       cpu time            0.01 seconds
@@ -4380,10 +5062,111 @@ NOTE: Deleting WORK._VISIBLE0 (memtype=DATA).
 NOTE: Deleting WORK._VISIBLE1 (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: [export_results] results/data/client_c/provider_summary.csv leaves out 1586 row(s) to protect small groups.
+NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The file "~/sas-analytics-run/results/data/client_c/provider_summary.csv" is:
+      Filename=~/sas-analytics-run/results/data/client_c/provider_summary.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=28Dec2026:18:00:05
+
+NOTE: 3825 records were written to the file "~/sas-analytics-run/results/data/client_c/provider_summary.csv".
+      The minimum record length was 25.
+      The maximum record length was 38.
+NOTE: There were 3824 observations read from the data set WORK.EXPORT_ROWS.
+      WHERE client_id='client_c';
+NOTE: DATA statement used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+
+NOTE: The infile "~/sas-analytics-run/results/data/client_c/provider_summary.csv" is:
+      Filename=~/sas-analytics-run/results/data/client_c/provider_summary.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=28Dec2026:18:00:05,
+      File Size (bytes)=113863
+
+NOTE: 3825 records were read from the infile "~/sas-analytics-run/results/data/client_c/provider_summary.csv".
+      The minimum record length was 25.
+      The maximum record length was 38.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: [export_results] OUTPUT results/data/client_c/provider_summary.csv rows=3824 sha256=6a44ece24b47a4063ebd02eb50e91abca947078b94acb6e5af0c55dec743dac5
+
+NOTE: There were 2 observations read from the data set KPI.SETTING_SUMMARY.
+      WHERE client_id='client_c';
+NOTE: The data set WORK._VISIBLE0 has 2 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
       cpu time            0.00 seconds
       
 
-NOTE: [export_results] results/data/client_c/diagnosis_summary.csv leaves out 4637 row(s) to protect small groups.
+NOTE: Table WORK._SIZES created, with 2 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK._SIZES.
+NOTE: The data set WORK._SIZES has 2 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK._SIZES.
+NOTE: The data set WORK._SIZES has 2 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK._VISIBLE1 created, with 2 rows and 9 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK._VISIBLE1.
+NOTE: The data set WORK.EXPORT_ROWS has 2 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Deleting WORK._SIZES (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE0 (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE1 (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
 NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
@@ -4391,46 +5174,147 @@ NOTE: PROCEDURE SQL used (Total process time):
       
 
 
-NOTE: The file "~/sas-analytics-run/results/data/client_c/diagnosis_summary.csv" is:
-      Filename=~/sas-analytics-run/results/data/client_c/diagnosis_summary.csv,
+NOTE: The file "~/sas-analytics-run/results/data/client_c/setting_summary.csv" is:
+      Filename=~/sas-analytics-run/results/data/client_c/setting_summary.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19
+      Last Modified=28Dec2026:18:00:05
 
-NOTE: 5815 records were written to the file "~/sas-analytics-run/results/data/client_c/diagnosis_summary.csv".
-      The minimum record length was 28.
-      The maximum record length was 54.
-NOTE: There were 5814 observations read from the data set WORK.EXPORT_ROWS.
+NOTE: 3 records were written to the file "~/sas-analytics-run/results/data/client_c/setting_summary.csv".
+      The minimum record length was 52.
+      The maximum record length was 63.
+NOTE: There were 2 observations read from the data set WORK.EXPORT_ROWS.
       WHERE client_id='client_c';
-NOTE: DATA statement used (Total process time):
-      real time           0.09 seconds
-      cpu time            0.09 seconds
-      
-
-
-NOTE: The infile "~/sas-analytics-run/results/data/client_c/diagnosis_summary.csv" is:
-      Filename=~/sas-analytics-run/results/data/client_c/diagnosis_summary.csv,
-      Owner Name=sas-user,Group Name=oda,
-      Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19,
-      File Size (bytes)=195058
-
-NOTE: 5815 records were read from the infile "~/sas-analytics-run/results/data/client_c/diagnosis_summary.csv".
-      The minimum record length was 28.
-      The maximum record length was 54.
 NOTE: DATA statement used (Total process time):
       real time           0.01 seconds
       cpu time            0.01 seconds
       
 
-NOTE: [export_results] OUTPUT results/data/client_c/diagnosis_summary.csv rows=5814 sha256=db6f34b2b4cf1303b139f15c2274acc259ed59b3539d56ca8951e05e593aaf9f
+
+NOTE: The infile "~/sas-analytics-run/results/data/client_c/setting_summary.csv" is:
+      Filename=~/sas-analytics-run/results/data/client_c/setting_summary.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=28Dec2026:18:00:05,
+      File Size (bytes)=171
+
+NOTE: 3 records were read from the infile "~/sas-analytics-run/results/data/client_c/setting_summary.csv".
+      The minimum record length was 52.
+      The maximum record length was 63.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [export_results] OUTPUT results/data/client_c/setting_summary.csv rows=2 sha256=1c8569ec39557dbd289c6060a46f2056d9c7d2a769c7931bd28bf051d32ba5bd
+
+NOTE: There were 13 observations read from the data set KPI.CONDITION_SUMMARY.
+      WHERE client_id='client_c';
+NOTE: The data set WORK._VISIBLE0 has 13 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK._SIZES created, with 13 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 13 observations read from the data set WORK._SIZES.
+NOTE: The data set WORK._SIZES has 13 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 13 observations read from the data set WORK._SIZES.
+NOTE: The data set WORK._SIZES has 13 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK._VISIBLE1 created, with 13 rows and 7 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 13 observations read from the data set WORK._VISIBLE1.
+NOTE: The data set WORK.EXPORT_ROWS has 13 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Deleting WORK._SIZES (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE0 (memtype=DATA).
+NOTE: Deleting WORK._VISIBLE1 (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The file "~/sas-analytics-run/results/data/client_c/condition_summary.csv" is:
+      Filename=~/sas-analytics-run/results/data/client_c/condition_summary.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=28Dec2026:18:00:05
+
+NOTE: 14 records were written to the file "~/sas-analytics-run/results/data/client_c/condition_summary.csv".
+      The minimum record length was 36.
+      The maximum record length was 61.
+NOTE: There were 13 observations read from the data set WORK.EXPORT_ROWS.
+      WHERE client_id='client_c';
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The infile "~/sas-analytics-run/results/data/client_c/condition_summary.csv" is:
+      Filename=~/sas-analytics-run/results/data/client_c/condition_summary.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=28Dec2026:18:00:05,
+      File Size (bytes)=640
+
+NOTE: 14 records were read from the infile "~/sas-analytics-run/results/data/client_c/condition_summary.csv".
+      The minimum record length was 36.
+      The maximum record length was 61.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: [export_results] OUTPUT results/data/client_c/condition_summary.csv rows=13 sha256=c3bcebb4f42c83e6e8a8d3e54a412720681321e1348e549babae1ff24f9844b5
 
 NOTE: There were 1 observations read from the data set KPI.DASH_HEADLINE.
       WHERE client_id='client_c';
 NOTE: The data set WORK._VISIBLE0 has 1 observations and 6 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -4443,7 +5327,7 @@ NOTE: PROCEDURE SORT used (Total process time):
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -4464,7 +5348,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_c/dash_headline.csv" is:
       Filename=~/sas-analytics-run/results/data/client_c/dash_headline.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19
+      Last Modified=28Dec2026:18:00:05
 
 NOTE: 2 records were written to the file "~/sas-analytics-run/results/data/client_c/dash_headline.csv".
       The minimum record length was 26.
@@ -4481,7 +5365,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_c/dash_headline.csv" i
       Filename=~/sas-analytics-run/results/data/client_c/dash_headline.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19,
+      Last Modified=28Dec2026:18:00:05,
       File Size (bytes)=58
 
 NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/client_c/dash_headline.csv".
@@ -4506,7 +5390,7 @@ NOTE: Table WORK._SIZES created, with 14 rows and 3 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -4514,7 +5398,7 @@ NOTE: There were 14 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 14 observations and 3 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -4542,7 +5426,7 @@ NOTE: PROCEDURE SORT used (Total process time):
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -4551,7 +5435,7 @@ NOTE: Deleting WORK._VISIBLE0 (memtype=DATA).
 NOTE: Deleting WORK._VISIBLE1 (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: [export_results] results/data/client_c/dash_monthly.csv leaves out 2 row(s) to protect small groups.
@@ -4566,7 +5450,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_c/dash_monthly.csv" is:
       Filename=~/sas-analytics-run/results/data/client_c/dash_monthly.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19
+      Last Modified=28Dec2026:18:00:05
 
 NOTE: 13 records were written to the file "~/sas-analytics-run/results/data/client_c/dash_monthly.csv".
       The minimum record length was 23.
@@ -4583,7 +5467,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_c/dash_monthly.csv" is
       Filename=~/sas-analytics-run/results/data/client_c/dash_monthly.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:19,
+      Last Modified=28Dec2026:18:00:05,
       File Size (bytes)=372
 
 NOTE: 13 records were read from the infile "~/sas-analytics-run/results/data/client_c/dash_monthly.csv".
@@ -4601,7 +5485,7 @@ NOTE: There were 10 observations read from the data set KPI.DASH_REGION_NETWORK.
 NOTE: The data set WORK._VISIBLE0 has 10 observations and 7 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 NOTE: Table WORK._SIZES created, with 10 rows and 3 columns.
@@ -4616,7 +5500,7 @@ NOTE: There were 10 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 10 observations and 3 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -4638,7 +5522,7 @@ NOTE: Table WORK._SIZES created, with 10 rows and 4 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -4646,7 +5530,7 @@ NOTE: There were 10 observations read from the data set WORK._SIZES.
 NOTE: The data set WORK._SIZES has 10 observations and 4 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -4674,7 +5558,7 @@ NOTE: PROCEDURE SORT used (Total process time):
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -4698,7 +5582,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_c/dash_region_network.cs
       Filename=~/sas-analytics-run/results/data/client_c/dash_region_network.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:20
+      Last Modified=28Dec2026:18:00:05
 
 NOTE: 11 records were written to the file "~/sas-analytics-run/results/data/client_c/dash_region_network.csv".
       The minimum record length was 25.
@@ -4715,7 +5599,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_c/dash_region_network.
       Filename=~/sas-analytics-run/results/data/client_c/dash_region_network.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:20,
+      Last Modified=28Dec2026:18:00:05,
       File Size (bytes)=303
 
 NOTE: 11 records were read from the infile "~/sas-analytics-run/results/data/client_c/dash_region_network.csv".
@@ -4723,7 +5607,7 @@ NOTE: 11 records were read from the infile "~/sas-analytics-run/results/data/cli
       The maximum record length was 42.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.02 seconds
       
 
 NOTE: [export_results] OUTPUT results/data/client_c/dash_region_network.csv rows=10 sha256=2d581cd7288d14c5b66baf227c63141b36dfebc35466ad8fddb14c8c5ce60fb2
@@ -4740,7 +5624,7 @@ NOTE: Table WORK._SIZES created, with 10 rows and 3 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -4763,7 +5647,7 @@ NOTE: Table WORK._VISIBLE1 created, with 10 rows and 9 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -4785,7 +5669,7 @@ NOTE: Deleting WORK._VISIBLE0 (memtype=DATA).
 NOTE: Deleting WORK._VISIBLE1 (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
@@ -4799,7 +5683,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_c/dash_paid_to_billed_re
       Filename=~/sas-analytics-run/results/data/client_c/dash_paid_to_billed_region.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:20
+      Last Modified=28Dec2026:18:00:05
 
 NOTE: 11 records were written to the file "~/sas-analytics-run/results/data/client_c/dash_paid_to_billed_region.csv".
       The minimum record length was 31.
@@ -4816,7 +5700,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_c/dash_paid_to_billed_
       Filename=~/sas-analytics-run/results/data/client_c/dash_paid_to_billed_region.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:20,
+      Last Modified=28Dec2026:18:00:05,
       File Size (bytes)=398
 
 NOTE: 11 records were read from the infile "~/sas-analytics-run/results/data/client_c/dash_paid_to_billed_region.csv".
@@ -4842,7 +5726,7 @@ NOTE: There were 1 observations read from the data set WORK._VISIBLE0.
 NOTE: The data set WORK.EXPORT_ROWS has 1 observations and 8 variables.
 NOTE: PROCEDURE SORT used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: PROCEDURE SQL used (Total process time):
@@ -4854,13 +5738,13 @@ NOTE: PROCEDURE SQL used (Total process time):
 NOTE: Deleting WORK._VISIBLE0 (memtype=DATA).
 NOTE: PROCEDURE DATASETS used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 NOTE: The query as specified involves ordering by an item that doesn't appear in its SELECT clause.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
 
@@ -4868,7 +5752,7 @@ NOTE: The file "~/sas-analytics-run/results/data/client_c/model_evaluation.csv" 
       Filename=~/sas-analytics-run/results/data/client_c/model_evaluation.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:20
+      Last Modified=28Dec2026:18:00:05
 
 NOTE: 2 records were written to the file "~/sas-analytics-run/results/data/client_c/model_evaluation.csv".
       The minimum record length was 44.
@@ -4877,7 +5761,7 @@ NOTE: There were 1 observations read from the data set WORK.EXPORT_ROWS.
       WHERE client_id='client_c';
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.00 seconds
+      cpu time            0.01 seconds
       
 
 
@@ -4885,7 +5769,7 @@ NOTE: The infile "~/sas-analytics-run/results/data/client_c/model_evaluation.csv
       Filename=~/sas-analytics-run/results/data/client_c/model_evaluation.csv,
       Owner Name=sas-user,Group Name=oda,
       Access Permission=-rw-r--r--,
-      Last Modified=28Dec2026:17:48:20,
+      Last Modified=28Dec2026:18:00:05,
       File Size (bytes)=128
 
 NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/client_c/model_evaluation.csv".
@@ -4893,10 +5777,10 @@ NOTE: 2 records were read from the infile "~/sas-analytics-run/results/data/clie
       The maximum record length was 82.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      cpu time            0.01 seconds
+      cpu time            0.00 seconds
       
 
-NOTE: [export_results] OUTPUT results/data/client_c/model_evaluation.csv rows=1 sha256=57ed40c9aa40722fb71b57234b28edd91ee5c752740052b97ed75444f6f912ce
+NOTE: [export_results] OUTPUT results/data/client_c/model_evaluation.csv rows=1 sha256=d633d665542900f141d8901c88f187d4245d84a14c8d1ad59db6138d604f10a1
 NOTE: [run_pipeline] DONE. All steps passed for RUN_DATE=2026-12-28.
 NOTE: [save_log] END src/pipeline/run_pipeline
 

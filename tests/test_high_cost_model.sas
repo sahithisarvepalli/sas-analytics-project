@@ -112,3 +112,19 @@ proc sql noprint;
 quit;
 %expect(case=8 smoking is used and predicts the cost,
   actual=&MODEL_PROBLEM.&FOUND. &MODEL_PREDICTORS., expected=1 age member_region smoker)
+
+/* The cost depends only on a condition, which is not a class column. */
+data work.t_conditions;
+  set work.t_members;
+  if _n_ = 1 then call streaminit(3);
+  has_condition1 = rand('bernoulli', 0.2);
+  has_condition2 = 0;
+  paid_total = 20000 * has_condition1 + rand('normal', 50000, 10000);
+run;
+%fit_high_cost_model(data=work.t_conditions, out=work.t_evaluation,
+  flags=has_condition1 has_condition2)
+proc sql noprint;
+  select auc > 0.65 into :FOUND trimmed from work.t_evaluation;
+quit;
+%expect(case=9 a condition is used and one that nobody has is left out,
+  actual=&MODEL_PROBLEM.&FOUND. &MODEL_PREDICTORS., expected=1 age member_region has_condition1)
