@@ -32,6 +32,8 @@ MADE_FROM = {
     "in_network": "in_network",
     "utilization_pct": "in_network",
     "diagnosis_code": "diagnosis_code",
+    "provider_id": "provider_id",
+    "place_of_service": "place_of_service",
     "billed_total": "billed_amount",
     "paid_to_billed_pct": "billed_amount",
     "allowed_total": "allowed_amount",
@@ -45,6 +47,8 @@ SUBJECT = {
     "dash_paid_to_billed_region": "paid_to_billed_pct",
     "network_summary": "in_network",
     "diagnosis_summary": "diagnosis_code",
+    "provider_summary": "provider_id",
+    "setting_summary": "place_of_service",
 }
 
 
@@ -114,10 +118,17 @@ class Client:
             return f"Total {self.amount}"
         if column == "paid_avg":
             return f"Average {self.amount}"
+        if column == "member_avg":
+            return f"Average {self.amount} per member"
+        if column in ("claims_pct", "paid_pct"):
+            return f"Share of {'claims' if column == 'claims_pct' else self.amount}"
         name = column.removesuffix("_pct").replace("_", " ").capitalize()
-        return {"In network": "Network", "Auc": "AUC", "Paid to billed": "Paid-to-billed"}.get(
-            name, name
-        )
+        return {
+            "In network": "Network",
+            "Provider id": "Provider",
+            "Auc": "AUC",
+            "Paid to billed": "Paid-to-billed",
+        }.get(name, name)
 
 
 def tiles(client: Client, row: Row, columns: list[str]) -> str:
@@ -290,6 +301,25 @@ def diagnosis_tab(client: Client) -> str:
     )
 
 
+def provider_tab(client: Client) -> str:
+    return split_tab(
+        client, "provider_summary", "provider_id", "Every claim has the same provider."
+    )
+
+
+def setting_tab(client: Client) -> str:
+    return split_tab(
+        client, "setting_summary", "place_of_service", "Every claim has the same place of service."
+    )
+
+
+def condition_tab(client: Client) -> str:
+    rows = client.rows("condition_summary")
+    title = f"{client.heading('member_avg')}, by chronic condition"
+    text = "A member with two conditions counts in both, so the rows do not add up to the total."
+    return note(text) + bars(client, rows, ["condition"], "member_avg", title) + table(client, rows)
+
+
 def model_tab(client: Client) -> str:
     row = client.rows("model_evaluation")[0]
     about = note(
@@ -298,6 +328,11 @@ def model_tab(client: Client) -> str:
         "These scores come from members it was not trained on. An AUC of 0.5 is guessing and 1 is "
         "perfect. Sensitivity is the share of high-cost members it finds."
     )
+    if client.rows("condition_summary"):
+        about += note(
+            "It uses chronic conditions recorded in the same year as the claims, so it explains "
+            "high cost and does not forecast it."
+        )
     if not row["auc"]:
         return about + note("This client has too few high-cost members for a model.")
     columns = ["auc", "sensitivity_pct", "specificity_pct", "accuracy_pct"]
@@ -311,6 +346,9 @@ TABS = {
     "Paid-to-billed": (paid_to_billed_tab, "dash_paid_to_billed_region"),
     "Network": (network_tab, "network_summary"),
     "Diagnosis": (diagnosis_tab, "diagnosis_summary"),
+    "Providers": (provider_tab, "provider_summary"),
+    "Place of service": (setting_tab, "setting_summary"),
+    "Conditions": (condition_tab, "condition_summary"),
     "Model": (model_tab, "model_evaluation"),
 }
 
@@ -375,6 +413,10 @@ def main() -> int:
     shutil.rmtree(site, ignore_errors=True)
     site.mkdir()
     column_map = read_csv(ROOT / "config/column_map.csv")
+    # Files split by setting give the place of service without a column.
+    split = {
+        r["client_id"] for r in read_csv(ROOT / "config/source_files.csv") if r["place_of_service"]
+    }
     run = escape(sas_run())
     cards = ""
     for row in read_csv(ROOT / "config/datasets.csv"):
@@ -383,6 +425,8 @@ def main() -> int:
             for r in column_map
             if r["client_id"] == row["client_id"] and r["source_column"]
         }
+        if row["client_id"] in split:
+            source["place_of_service"] = "place of service"
         client = Client(row, source)
         folder = site / client.id
         folder.mkdir()
