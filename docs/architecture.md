@@ -60,7 +60,7 @@ The rules are in `src/macros/stage_client.sas`:
 - A repeated claim ID stops the run. `client_a` and `client_b` have no claim IDs, so there SAS cannot tell a
   claim sent twice from two claims that look the same. It keeps both, and the log counts them.
 
-One unusable row stops the run, and the shared tables keep their last good contents. Claim,
+One unusable row or a SAS error stops the run, and the shared tables keep their last good contents. Claim,
 member and provider IDs must be 1 to 15 digits. Letters in front, as in `CLM123`, are dropped when every ID in
 the column has the same ones. The function `parse_id` in `src/macros/define_functions.sas` holds this rule.
 
@@ -127,7 +127,8 @@ query.
 | `dw_checks` | Check | Number of failures, always 0 after a good run |
 
 The new tables replace the old ones only when no claim is missing or changed, no key repeats, and
-every claim has its member, provider and date. A failed run keeps the last good tables.
+every claim has its member, provider and date. A failed run keeps the last good tables. A SAS
+error counts as a failed check, even when the query that should have found it returned nothing.
 
 ## The Site
 

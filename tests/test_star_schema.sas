@@ -1,6 +1,6 @@
 /*
 Purpose: Test the star schema where it can go wrong: shared IDs, leap years,
-         old claims, broken and repeated keys.
+         old claims, broken and repeated keys, and checks cut short by an error.
 Inputs:  src/macros/, through pipeline_config.sas. Makes its own tables.
 Outputs: One "NOTE: [test_star_schema] PASS" line per case, or an ERROR line
          with FAIL. Saves tables only in a folder under WORK.
@@ -97,3 +97,14 @@ run;
   as_of=2024-02-29)
 %check_star_schema(claims=work.t_old)
 %expect(case=7 a claim from before 2010 has its date, actual=&DW_PROBLEM., expected=)
+
+/* SYSCC is set by hand to the code of a failed step, as in test_fetch_macros.sas.
+   The tables are good, so only the error can make the check fail. */
+%build_star_schema(claims=work.t_claim, members=work.t_member, providers=work.t_provider,
+  as_of=2024-02-29)
+%let syscc = 1012;
+%check_star_schema(claims=work.t_claim)
+%let syscc = 0;
+%let NAMES_ERROR = %eval(%index(%superq(DW_PROBLEM), %str(SYSCC=1012)) > 0);
+%expect(case=8 a SAS error fails the checks even when they count no failures,
+  actual=&NAMES_ERROR., expected=1)
