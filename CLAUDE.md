@@ -7,7 +7,7 @@ only checks what comes back.
 
 | Path | Holds | Rule |
 | --- | --- | --- |
-| `config/` | `datasets.csv`: one row per Kaggle dataset; `column_map.csv`: source column to common column | Settings that change per client go here, not in code |
+| `config/` | `datasets.csv`: one row per client; `source_files.csv`: its files; `column_map.csv`: source column to common column; `value_map.csv`: codes to labels | Settings that change per client go here, not in code |
 | `src/pipeline/` | Pipeline programs | Named by intent; run order lives only in `run_pipeline.sas` |
 | `src/macros/` | One macro per file | File name equals macro name; include it in `pipeline_config.sas` |
 | `tests/` | SAS tests `test_<what>.sas` | PASS NOTE or FAIL ERROR line per case; no network, no Kaggle data |

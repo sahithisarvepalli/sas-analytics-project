@@ -5,7 +5,7 @@ program is in this repo.
 
 | Job | Python tool | SAS | State |
 | --- | --- | --- | --- |
-| Settings | YAML config per client | `config/datasets.csv`, `config/column_map.csv`, `pipeline_config.sas` | Built |
+| Settings | YAML config per client | The CSV files in `config/`, `pipeline_config.sas` | Built |
 | Get the Kaggle files | Download step in the workflow | `fetch_kaggle_data.sas` with `PROC HTTP` and `FILENAME ZIP` | Built |
 | Map columns, load staging | pandas and PostgreSQL | `ingest_source_files.sas`, `load_staging.sas` | Built |
 | KPI tables | pandas | `build_kpi_tables.sas` with `PROC SQL` | Built |

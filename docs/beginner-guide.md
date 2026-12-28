@@ -39,7 +39,7 @@ On this page:
 ## 1. What Comes Out
 
 - A [website](https://sahithisarvepalli.github.io/sas-analytics-project/) with a page and an Excel workbook
-  for each of two made-up clients, Acme Health Plans and MedTrust Group.
+  for each of three made-up clients: Acme Health Plans, MedTrust Group and Medicare Synthetic 2009.
 - The small result tables behind it, in [`results/data/`](../results/data/).
 - The SAS logs that show how each number was made, in [`results/logs/`](../results/logs/).
 
@@ -139,12 +139,15 @@ are skipped.
 
 [`fetch_kaggle_data.sas`](../src/pipeline/fetch_kaggle_data.sas) downloads the files from Kaggle, a website
 for sharing datasets. It then checks the number of rows and the fingerprint against
+[`config/source_files.csv`](../config/source_files.csv). The expected totals are in
 [`config/datasets.csv`](../config/datasets.csv):
 
 | Client | File | Rows | Expected total |
 | --- | --- | ---: | ---: |
 | `client_a` (Acme) | `insurance.csv` | 1,338 | 17,755,825.19 |
 | `client_b` (MedTrust) | `healthcare_dataset.csv` | 55,500 | 1,417,432,041.95 |
+| `client_c` (Medicare) | Two claims files | 558,211 | 556,543,140.00 |
+| | One members file | 138,556 | |
 
 If Kaggle publishes a changed file, the run stops until a person has looked at it. The files stay in SAS
 OnDemand and are never saved in the repo.
@@ -155,13 +158,16 @@ Acme says `charges`, MedTrust says `Billing Amount`, and both mean the amount.
 [`config/column_map.csv`](../config/column_map.csv) says so:
 
 ```text
-client_a,charges,paid_amount,
-client_b,Billing Amount,paid_amount,
-client_a,bmi,_IGNORE_,
+client_a,claims,charges,paid_amount,
+client_b,claims,Billing Amount,paid_amount,
+client_a,claims,bmi,_IGNORE_,
 ```
 
 Every column in the file must be in this map. Ones we do not need are marked `_IGNORE_`. A new column stops
 the run, because it may mean that the file changed or holds personal data.
+
+The Medicare members are in a file of their own, so SAS looks up the member of each claim there. That file
+says `1` for male, and [`config/value_map.csv`](../config/value_map.csv) holds what each code means.
 
 Everything is still text at this point.
 
@@ -182,8 +188,8 @@ Everything is still text at this point.
 A **placeholder** fills a column that the file lacks, so every client's table has the same shape. It is not
 data. Step 7 and the website take care that nobody reads it as data.
 
-Each row is then tested against 16 rules, such as "age is 0 to 120" and "service date is not after the run
-date". One unusable row stops the run. The message gives the rule and the row number but not the value,
+Each row is then tested against 17 rules, such as "age is 0 to 120" and "the paid amount is a
+number". One unusable row stops the run. The message gives the rule and the row number but not the value,
 because the log is public.
 
 Finally the total must equal the expected total in the table above. That number was worked out outside SAS,
@@ -226,7 +232,7 @@ Only these scores are saved. The prediction for a single person never is.
 ### Step 7: Export
 
 [`export_results.sas`](../src/pipeline/export_results.sas) writes the result files. It leaves out groups of
-fewer than 11 claims, and one more when subtraction would reveal them.
+fewer than 11 members, and one more when subtraction would reveal them.
 
 MedTrust gets an extra rule. Its file has no region, so its hospitals are used as regions, and many
 hospitals have only a few claims. For MedTrust, only the ten largest are saved.
@@ -313,11 +319,11 @@ repo. [first-run.md](first-run.md) has every step. In short:
 ```text
 NOTE: [fetch_kaggle_data] PASS client_a: insurance.csv rows=1338 sha256=...
 NOTE: [load_staging] PASS client_a: claims=1338 members=1338 providers=1 paid_total=17755825.19 ...
-NOTE: [load_star_schema] PASS all clients: claims=56838 members=56838 providers=2 dates=6565
+NOTE: [load_star_schema] PASS all clients: claims=615049 members=195394 providers=5412 dates=...
 NOTE: [run_pipeline] DONE. All steps passed for RUN_DATE=2026-12-22.
 ```
 
-1,338 + 55,500 = 56,838, so no claim was lost on the way to the star schema.
+1,338 + 55,500 + 558,211 = 615,049, so no claim was lost on the way to the star schema.
 
 ## 9. Where to Find Things
 
@@ -334,10 +340,11 @@ NOTE: [run_pipeline] DONE. All steps passed for RUN_DATE=2026-12-22.
 ## 10. What It Does Not Do
 
 - **It does not run every night.** It runs when a person starts it.
-- **It cannot follow a person over time.** The files have no member ID, so each row counts as a new member.
+- **It cannot follow a person over time.** Two of the three datasets have
+  no member ID, so each row counts as a new member. The Medicare claims have one, but cover one year.
 - **It keeps no history.** Each run rebuilds the tables.
 - **It has no premiums**, so it cannot show a true loss ratio. It has paid-to-billed instead, which is
-  blank for both clients, because neither file has billed amounts.
+  blank for every client, because no file has billed amounts.
 - **It is not for commercial use.** SAS OnDemand is for learning.
 
 ## 11. Check Yourself
