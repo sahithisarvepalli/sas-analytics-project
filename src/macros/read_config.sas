@@ -42,22 +42,8 @@ Usage:   %read_config()
 
   /* REMEMBER: &&client_id&i. resolves in two passes: first to &client_id1, then
      to its value. */
-  data _null_;
-    set work.datasets;
-    array setting{*} _character_;
-    do i = 1 to dim(setting);
-      call symputx(cats(vname(setting{i}), _n_), setting{i}, 'G');
-    end;
-    call symputx('N_CLIENTS', _n_, 'G');
-  run;
-  data _null_;
-    set work.source_files;
-    array setting{*} _character_;
-    do i = 1 to dim(setting);
-      call symputx(cats(vname(setting{i}), _n_), setting{i}, 'G');
-    end;
-    call symputx('N_FILES', _n_, 'G');
-  run;
+  %make_numbered_vars(data=work.datasets, count=N_CLIENTS)
+  %make_numbered_vars(data=work.source_files, count=N_FILES)
 
   data work.column_map;
     infile "&PROJECT_ROOT./config/column_map.csv" dsd firstobs=2 truncover;

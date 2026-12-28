@@ -10,7 +10,7 @@ Usage:   Runs after build_kpi_tables.sas and before export_results.sas in
 %include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
 
 %macro score_high_cost_members();
-  %local i j n_conditions flags;
+  %local i;
 
   %do i = 1 %to &N_CLIENTS.;
     /* One row per member. In network means every claim was. */
@@ -27,35 +27,10 @@ Usage:   Runs after build_kpi_tables.sas and before export_results.sas in
         where c.client_id = "&&client_id&i."
         group by c.member_id, m.age, m.region, m.smoker;
     quit;
-    /* One column of 1 and 0 per condition. */
-    proc sql noprint;
-      select distinct condition into :condition1- from staging.member_condition
-        where client_id = "&&client_id&i.";
-    quit;
-    %let n_conditions = &sqlobs.;
-    %let flags =;
-    proc sql;
-      create table work.model_flags as
-        select member_id, count(*) as n_conditions
-          %do j = 1 %to &n_conditions.;
-            , max(condition = "&&condition&j.") as has_condition&j.
-          %end;
-        from staging.member_condition
-        where client_id = "&&client_id&i."
-        group by member_id;
-      create table work.model_members as
-        select b.*
-          %do j = 1 %to &n_conditions.;
-            , coalesce(f.has_condition&j., 0) as has_condition&j.
-          %end;
-        from work.model_base as b
-          left join work.model_flags as f on b.member_id = f.member_id;
-    quit;
-    %do j = 1 %to &n_conditions.;
-      %let flags = &flags. has_condition&j.;
-      %put NOTE: [score_high_cost_members] has_condition&j. is &&condition&j..;
-    %end;
-    %fit_high_cost_model(data=work.model_members, out=work.client_evaluation, flags=&flags.)
+    %add_condition_flags(data=work.model_base, conditions=staging.member_condition,
+      client=&&client_id&i., out=work.model_members)
+    %fit_high_cost_model(data=work.model_members, out=work.client_evaluation,
+      flags=&CONDITION_FLAGS.)
     data work.client_evaluation;
       length client_id $ 32;
       set work.client_evaluation;
