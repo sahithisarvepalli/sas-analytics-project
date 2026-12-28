@@ -12,6 +12,8 @@ from pathlib import Path
 REQUIRED_PATHS = [
     "config/column_map.csv",
     "config/datasets.csv",
+    "config/source_files.csv",
+    "config/value_map.csv",
     "ondemand/save_logs.sas",
     "src/pipeline/pipeline_config.sas",
     "src/pipeline/run_pipeline.sas",

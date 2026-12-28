@@ -22,7 +22,7 @@ def save_log(root: Path, message: str = "") -> None:
     """Write a log of the current files, as ondemand/save_logs.sas does."""
     lines = [
         f"NOTE: [save_log] SOURCE {name} sha256={hashlib.sha256((root / name).read_bytes()).hexdigest()}"
-        for name in (f"{PROGRAM}.sas", "config/datasets.csv")
+        for name in (f"{PROGRAM}.sas", "config/source_files.csv")
     ]
     lines += [
         "NOTE: [fetch_kaggle_data] PASS client_a: a.csv rows=3 sha256=x",
@@ -38,7 +38,9 @@ def repo(tmp_path: Path) -> Path:
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
     write(tmp_path, f"{PROGRAM}.sas", "run;\n")
     write(
-        tmp_path, "config/datasets.csv", "client_id,source_file,expected_rows\nclient_a,a.csv,3\n"
+        tmp_path,
+        "config/source_files.csv",
+        "client_id,source_file,expected_rows\nclient_a,a.csv,3\n",
     )
     save_log(tmp_path)
     return tmp_path

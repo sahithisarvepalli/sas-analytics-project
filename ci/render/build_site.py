@@ -23,6 +23,7 @@ PAGE = Template((Path(__file__).parent / "page.html").read_text(encoding="utf-8"
 LOG = ROOT / "results/logs/src/pipeline/run_pipeline.log"
 
 Row = dict[str, str]
+MAX_BARS = 20
 
 # The common column in config/column_map.csv that each result column is made from. When a client's
 # file has no such column, the result holds only the default value and is not a finding.
@@ -56,6 +57,8 @@ def read_csv(path: Path) -> list[Row]:
 
 def show(column: str, value: str) -> str:
     """A value as a reader expects it; the column name says what it is."""
+    if column == "diagnosis_code" and value == "":
+        return "No code"
     if value == "":
         return "n/a"
     if column == "month":
@@ -90,8 +93,8 @@ class Client:
         self.source = source  # common column: the name of the column in the client's file
         # The file's own words, such as Hospital and billing amount.
         self.region = source.get("region", "region").capitalize()
-        self.amount = source["paid_amount"].replace("_", " ").lower()
-        self.top10 = row["region_detail"] == "top10"
+        self.amount = row["amount_name"] or source["paid_amount"].replace("_", " ").lower()
+        self.note = row["data_note"]
 
     def has(self, column: str) -> bool:
         """False when a result column holds only a default value."""
@@ -194,9 +197,11 @@ def line(client: Client, rows: list[Row], value: str, title: str) -> str:
     for i, (row, amount) in enumerate(zip(rows, values, strict=True)):
         x = left + (months[i] - months[0]) * gap
         points.append(f"{x:.1f},{y(amount):.1f}")
-        if row["month"][5:7] == "01":
-            grid += f'<text x="{x:.1f}" y="{height - 8}" text-anchor="middle">'
-            grid += f"{row['month'][:4]}</text>"
+        label = row["month"][:4] if row["month"][5:7] == "01" else ""
+        if months[-1] - months[0] < 24:  # one label a year would be too few
+            label = show("month", row["month"]) if i % 3 == 0 else ""
+        if label:
+            grid += f'<text x="{x:.1f}" y="{height - 8}" text-anchor="middle">{label}</text>'
         hover += (
             f'<g class="point" {tip(client, row, ["month", value])}>'
             f'<rect x="{x - gap / 2:.1f}" y="0" width="{gap:.1f}" height="{height - bottom}"/>'
@@ -221,7 +226,7 @@ def kpis_tab(client: Client) -> str:
     if len({r.get("in_network") for r in regions}) > 1:
         group.append("in_network")
         title += " and network"
-    if client.top10:
+    if len({r["member_region"] for r in regions}) == 10:  # the file holds at most 10
         title += ", 10 highest"
     return (
         tiles(client, client.rows("dash_headline")[0], ["paid_total", "claims", "paid_avg"])
@@ -255,7 +260,10 @@ def paid_to_billed_tab(client: Client) -> str:
 
 
 def split_tab(client: Client, name: str, column: str, single: str) -> str:
-    """A summary with one row per value of *column*. One row is a number, not a chart."""
+    """A summary with one row per value of *column*. One row is a number, not a chart.
+
+    The file is sorted by amount. The page shows the top of a long one, the workbook all of it.
+    """
     rows = client.rows(name)
     if len(rows) == 1:
         return (
@@ -264,6 +272,9 @@ def split_tab(client: Client, name: str, column: str, single: str) -> str:
             + table(client, rows)
         )
     title = f"{client.heading('paid_total')} by {client.heading(column).lower()}"
+    if len(rows) > MAX_BARS:
+        title += f", {MAX_BARS} highest"
+        rows = rows[:MAX_BARS]
     return bars(client, rows, [column], "paid_total", title) + table(client, rows)
 
 
@@ -318,6 +329,7 @@ def dashboard(client: Client) -> str:
     left_out = f"Not shown, because the source file lacks the data: {', '.join(missing)}."
     return (
         f'<p><a href="../index.html">All clients</a> · {download}</p>'
+        + (note(client.note) if client.note else "")
         + (note(left_out) if missing else "")
         + f'<nav aria-label="Reports">{buttons}</nav>{sections}'
     )
