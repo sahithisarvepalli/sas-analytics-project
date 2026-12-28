@@ -103,12 +103,10 @@ for single members are never saved.
 | --- | --- | --- | --- |
 | `client_a` | 0.95 | 93% | Useful. Without smoking the AUC was 0.52 |
 | `client_b` | 0.50 | 50% | No better than guessing: only age is left to predict from |
-| `client_c` | 0.53 | 60% | Close to guessing: age and state say little about cost |
+| `client_c` | 0.78 | 71% | Useful: the chronic conditions say much more than age and state |
 
-The score of `client_c` is from before its conditions were added.
-
-Its conditions and claims are from the same year. The model therefore explains high cost and does not
-forecast it.
+The conditions and claims of `client_c` are from the same year. The model therefore explains high cost and
+does not forecast it.
 
 The files of `client_a` and `client_b` have no member ID, so each row counts as one member with one claim.
 For them the model finds costly rows, not people whose costs add up over several claims.

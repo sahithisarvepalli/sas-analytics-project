@@ -226,7 +226,7 @@ who is in the top 10% by total amount. A fifth of the members is held back for t
 | --- | ---: | ---: | --- |
 | Acme | 0.95 | 93% | Useful, mostly thanks to the smoking column |
 | MedTrust | 0.50 | 50% | A coin toss. Only age is left to learn from |
-| Medicare | 0.53 | 60% | Little better. Only age and state are used |
+| Medicare | 0.78 | 71% | Useful, mostly thanks to the chronic conditions |
 
 Only these scores are saved. The prediction for a single person never is.
 
