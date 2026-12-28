@@ -38,7 +38,7 @@ Usage:   %stage_conditions(client=client_c, members=work.members, out=work.condi
     set &members.;
     length member_id 8 condition $ 50 code $ 80;
     array flag{*} raw_condition1-raw_condition&n_conditions.;
-    member_id = input(compress(raw_member_id, , 'kd'), ?? 32.);
+    member_id = parse_id(raw_member_id);
     do i = 1 to dim(flag);
       condition = vlabel(flag{i});
       code = flag{i};

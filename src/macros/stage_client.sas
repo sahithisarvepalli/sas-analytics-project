@@ -46,12 +46,12 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
     /* The log is public, so a problem names the rule and the first three rows,
        never the value. */
     array rule{&n_rules.} $ 40 _temporary_ (
-      'member_id is not a number' 'provider_id is not a number'
+      'member_id is not 1 to 15 digits' 'provider_id is not 1 to 15 digits'
       'service_date is not YYYY-MM-DD' 'paid_amount is not a number'
       'billed_amount is not a number' 'allowed_amount is not a number'
       'age is not a number' 'dob is not YYYY-MM-DD' 'in_network is not yes or no'
       'diagnosis_code is over 8 characters' 'procedure_code is over 8 characters'
-      'smoker is not yes or no' 'claim_id is not a number' 'region is over 50 characters'
+      'smoker is not yes or no' 'claim_id is not 1 to 15 digits' 'region is over 50 characters'
       'service_date is after the as-of date' 'age is not 0 to 120'
       'an ID has other letters in front');
     array is_bad{&n_rules.} _temporary_;
@@ -68,12 +68,8 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
        ones, so two IDs cannot become the same number. */
     is_bad{17} = 0;
     do i = 1 to dim(id);
-      prefix = ' ';
-      if prxmatch('/^[A-Za-z]+[1-9]\d*\s*$/', raw_id{i}) then do;
-        prefix = compress(raw_id{i}, , 'd');
-        id{i} = input(compress(raw_id{i}, , 'kd'), ?? 32.);
-      end;
-      else id{i} = input(raw_id{i}, ?? 32.);
+      id{i} = parse_id(raw_id{i});
+      prefix = compress(raw_id{i}, , 'ds');
       if _n_ = 1 then first_prefix{i} = prefix;
       if id{i} ne . and prefix ne first_prefix{i} then is_bad{17} = 1;
     end;

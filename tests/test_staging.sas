@@ -219,6 +219,17 @@ quit;
 %expect(case=17 IDs that would become the same number are refused, actual=&STAGE_PROBLEM.,
   expected=an ID has other letters in front in 1 row(s) such as 2)
 
+/* 12.5 must not become 125, and 16 digits are more than a number holds. */
+data _null_;
+  length raw $ 80 ids $ 200;
+  do raw = 'BENE11001', '007', '12.5', '1E5', '-3', 'A01', '12 3', ' ', '1234567890123456';
+    ids = catx(' ', ids, put(parse_id(raw), 16.));
+  end;
+  call symputx('PARSED_IDS', ids, 'G');
+run;
+%expect(case=22 only digits with letters in front are an ID, actual=&PARSED_IDS.,
+  expected=11001 7 . . . . . . .)
+
 /* Client two has its members in a second file, coded values, and NA for none. */
 data _null_;
   file "&TEST_DIR./two_map.csv";

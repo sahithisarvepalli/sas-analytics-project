@@ -60,8 +60,8 @@ The rules are in `src/macros/stage_client.sas`:
   claim sent twice from two claims that look the same. It keeps both, and the log counts them.
 
 One unusable row stops the run, and the shared tables keep their last good contents. Claim,
-member and provider IDs must be numbers. Letters in front, as in `CLM123`, are dropped when every ID in
-the column has the same ones.
+member and provider IDs must be 1 to 15 digits. Letters in front, as in `CLM123`, are dropped when every ID in
+the column has the same ones. The function `parse_id` in `src/macros/define_functions.sas` holds this rule.
 
 ## The KPI Tables
 
