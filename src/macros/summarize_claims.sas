@@ -85,19 +85,17 @@ Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
         inner join work.dash_headline as h on n.client_id = h.client_id
       order by n.client_id, n.in_network;
 
-    /* Position 5 is paid_total: highest first, then by code. */
     create table work.diagnosis_summary as
       select client_id, diagnosis_code, &counts., &paid_total., &paid_avg., &billed_total.
       from work._claims
       group by client_id, diagnosis_code
-      order by 1, 5 desc, 2;
+      order by client_id, paid_total desc, diagnosis_code;
 
-    /* Position 5 is paid_total. */
     create table work.provider_summary as
       select client_id, provider_id format=12., &counts., &paid_total., &paid_avg.
       from work._claims
       group by client_id, provider_id
-      order by 1, 5 desc, 2;
+      order by client_id, paid_total desc, provider_id;
 
     create table work._settings as
       select client_id, place_of_service, &counts., &paid_total., &paid_avg.
@@ -110,7 +108,7 @@ Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
                else . end as paid_pct format=12.2
       from work._settings as s
         inner join work.dash_headline as h on s.client_id = h.client_id
-      order by 1, 5 desc, 2;
+      order by s.client_id, s.paid_total desc, s.place_of_service;
 
     create table work.dash_monthly as
       select client_id, month, &counts., &paid_total.
@@ -118,19 +116,21 @@ Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
       group by client_id, month
       order by client_id, month;
 
-    /* Position 7 is paid_total. */
     create table work._regions as
       select client_id, member_region, &counts.,
              &billed_total., &allowed_total., &paid_total., &paid_to_billed_pct.
       from work._claims
       group by client_id, member_region
-      order by 1, 7 desc, 2;
+      order by client_id, paid_total desc, member_region;
   quit;
 
   /* The charts show the 10 regions with the highest paid total. */
+  /* REMEMBER: name every sort key in BY, not only the group. SAS then stops when
+     the rows come in another order, instead of picking the wrong ten. A CAS table
+     in SAS Viya has no order of its own. */
   data work.dash_paid_to_billed_region;
     set work._regions;
-    by client_id;
+    by client_id descending paid_total member_region;
     if first.client_id then region_rank = 0;
     region_rank + 1;
     if region_rank <= 10;

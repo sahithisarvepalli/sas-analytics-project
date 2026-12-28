@@ -25,7 +25,6 @@ Usage:   %summarize_conditions(claims=dw.fact_claims, conditions=staging.member_
       select client_id, 'All members', claims, paid_total
         from work._member_totals
         where client_id in (select client_id from &conditions.);
-    /* Position 6 is member_avg. */
     create table work.condition_summary as
       select client_id, condition,
              sum(claims) as claims format=12., count(*) as members format=12.,
@@ -33,7 +32,7 @@ Usage:   %summarize_conditions(claims=dw.fact_claims, conditions=staging.member_
              round(mean(paid_total), 0.000001) as member_avg format=20.6
       from work._groups
       group by client_id, condition
-      order by 1, 6 desc, 2;
+      order by client_id, member_avg desc, condition;
   quit;
   proc datasets library=work nolist nowarn;
     delete _member_totals _groups;

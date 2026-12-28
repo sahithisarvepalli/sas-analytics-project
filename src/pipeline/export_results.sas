@@ -14,7 +14,11 @@ Usage:   Runs after score_high_cost_members.sas in run_pipeline.sas.
   %local i j tables table file by_kpis by_monthly by_paid_to_billed by_network_summary
          by_diagnosis_summary by_dash_headline by_dash_monthly by_dash_region_network
          by_dash_paid_to_billed_region by_model_evaluation by_provider_summary
-         by_setting_summary by_condition_summary;
+         by_setting_summary by_condition_summary order_kpis order_monthly
+         order_paid_to_billed order_network_summary order_diagnosis_summary
+         order_provider_summary order_setting_summary order_condition_summary
+         order_dash_headline order_dash_monthly order_dash_region_network
+         order_dash_paid_to_billed_region order_model_evaluation;
   /* What each table is grouped by, outermost first. The others have one row. */
   %let by_kpis = member_region in_network age_band;
   %let by_monthly = month member_region in_network;
@@ -27,6 +31,14 @@ Usage:   Runs after score_high_cost_members.sas in run_pipeline.sas.
   %let by_dash_monthly = month;
   %let by_dash_region_network = member_region in_network;
   %let by_dash_paid_to_billed_region = member_region;
+  /* How each file is sorted, when that is not by the columns above. The keys are
+     named here so the files do not depend on the order of the saved tables. */
+  %let order_kpis = age_band member_region in_network;
+  %let order_diagnosis_summary = descending paid_total diagnosis_code;
+  %let order_provider_summary = descending paid_total provider_id;
+  %let order_setting_summary = descending paid_total place_of_service;
+  %let order_condition_summary = descending member_avg condition;
+  %let order_dash_paid_to_billed_region = descending paid_total member_region;
 
   %do i = 1 %to &N_CLIENTS.;
     %let tables = network_summary diagnosis_summary provider_summary setting_summary
@@ -42,7 +54,7 @@ Usage:   Runs after score_high_cost_members.sas in run_pipeline.sas.
       %let table = %scan(&tables., &j.);
       %let file = results/data/&&client_id&i../&table..csv;
       %hide_small_groups(data=kpi.&table., client=&&client_id&i., by=&&by_&table.,
-        out=work.export_rows)
+        order_by=&&order_&table., out=work.export_rows)
       %if &HIDDEN_ROWS. > 0 %then
         %put NOTE: [export_results] &file. leaves out &HIDDEN_ROWS. row(s) to protect small groups.;
       %if &VISIBLE_ROWS. > 0 %then %do;
