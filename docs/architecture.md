@@ -97,6 +97,7 @@ for single members are never saved.
 | --- | --- | --- | --- |
 | `client_a` | 0.95 | 93% | Useful. Without smoking the AUC was 0.52 |
 | `client_b` | 0.50 | 50% | No better than guessing: only age is left to predict from |
+| `client_c` | 0.53 | 60% | Close to guessing: age and state say little about cost |
 
 The files of `client_a` and `client_b` have no member ID, so each row counts as one member with one claim.
 For them the model finds costly rows, not people whose costs add up over several claims.

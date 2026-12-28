@@ -226,6 +226,7 @@ who is in the top 10% by total amount. A fifth of the members is held back for t
 | --- | ---: | ---: | --- |
 | Acme | 0.95 | 93% | Useful, mostly thanks to the smoking column |
 | MedTrust | 0.50 | 50% | A coin toss. Only age is left to learn from |
+| Medicare | 0.53 | 60% | Little better. Only age and state are used |
 
 Only these scores are saved. The prediction for a single person never is.
 
@@ -319,8 +320,8 @@ repo. [first-run.md](first-run.md) has every step. In short:
 ```text
 NOTE: [fetch_kaggle_data] PASS client_a: insurance.csv rows=1338 sha256=...
 NOTE: [load_staging] PASS client_a: claims=1338 members=1338 providers=1 paid_total=17755825.19 ...
-NOTE: [load_star_schema] PASS all clients: claims=615049 members=195394 providers=5412 dates=...
-NOTE: [run_pipeline] DONE. All steps passed for RUN_DATE=2026-12-22.
+NOTE: [load_star_schema] PASS all clients: claims=615049 members=195394 providers=5412 dates=7302
+NOTE: [run_pipeline] DONE. All steps passed for RUN_DATE=2026-12-28.
 ```
 
 1,338 + 55,500 + 558,211 = 615,049, so no claim was lost on the way to the star schema.

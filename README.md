@@ -55,7 +55,7 @@ and are never committed.
 | Shared claim, member and provider tables | Built; SAS checks claims and paid totals |
 | KPI tables and result files | Built; every table must add up to the claims |
 | Star schema | Built; replaced only when every key check passes |
-| High-cost model | Built. AUC on members it has not seen: 0.95 for the insurance data and 0.50, no better than guessing, for the healthcare data |
+| High-cost model | Built. AUC on members it has not seen: 0.95 for the insurance data, 0.50 for the healthcare data and 0.53 for the Medicare claims, where 0.5 is guessing |
 | Dashboard and Excel workbooks | Built; `make site` draws them, GitHub Pages shows them |
 
 ## Documentation
