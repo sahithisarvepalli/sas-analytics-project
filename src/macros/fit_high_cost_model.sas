@@ -13,7 +13,7 @@ Usage:   %fit_high_cost_model(data=work.members, out=work.evaluation)
 */
 %macro fit_high_cost_model(data=, out=, flags=);
   %global MODEL_PROBLEM MODEL_PREDICTORS;
-  %local n_high n_flags i column columns n_values classes n_unscored;
+  %local n_high n_flags i column columns n_values class_columns classes n_unscored;
   %let MODEL_PREDICTORS =;
   %let n_flags = 0;
   %if %length(&flags.) > 0 %then %let n_flags = %sysfunc(countw(&flags.));
@@ -95,7 +95,8 @@ Usage:   %fit_high_cost_model(data=work.members, out=work.evaluation)
 
   /* A column with one value cannot explain anything. */
   %let classes =;
-  %let columns = age member_region in_network smoker &flags.;
+  %let class_columns = member_region in_network smoker;
+  %let columns = age &class_columns. &flags.;
   %do i = 1 %to %sysfunc(countw(&columns.));
     %let column = %scan(&columns., &i.);
     proc sql noprint;
@@ -103,7 +104,8 @@ Usage:   %fit_high_cost_model(data=work.members, out=work.evaluation)
     quit;
     %if &n_values. > 1 %then %do;
       %let MODEL_PREDICTORS = &MODEL_PREDICTORS. &column.;
-      %if &i. >= 2 and &i. <= 4 %then %let classes = &classes. &column.;
+      %if %sysfunc(findw(&class_columns., &column.)) > 0 %then
+        %let classes = &classes. &column.;
     %end;
   %end;
   %if %length(&MODEL_PREDICTORS.) = 0 %then %do;

@@ -50,6 +50,7 @@ Usage:   Every pipeline program includes this file first. To change a setting
 %include "&PROJECT_ROOT./src/macros/download_file.sas";
 %include "&PROJECT_ROOT./src/macros/extract_from_zip.sas";
 %include "&PROJECT_ROOT./src/macros/check_csv_file.sas";
+%include "&PROJECT_ROOT./src/macros/make_numbered_vars.sas";
 %include "&PROJECT_ROOT./src/macros/read_config.sas";
 %include "&PROJECT_ROOT./src/macros/read_mapped_csv.sas";
 %include "&PROJECT_ROOT./src/macros/join_member_file.sas";
@@ -66,6 +67,7 @@ Usage:   Every pipeline program includes this file first. To change a setting
 %include "&PROJECT_ROOT./src/macros/replace_star_schema.sas";
 %include "&PROJECT_ROOT./src/macros/quantile_linear.sas";
 %include "&PROJECT_ROOT./src/macros/evaluate_predictions.sas";
+%include "&PROJECT_ROOT./src/macros/add_condition_flags.sas";
 %include "&PROJECT_ROOT./src/macros/fit_high_cost_model.sas";
 %include "&PROJECT_ROOT./src/macros/expect.sas";
 

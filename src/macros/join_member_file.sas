@@ -4,8 +4,8 @@ Purpose: Add the member details to each claim, for a client whose members are in
 Inputs:  claims=, members= datasets from read_mapped_csv.sas, with role=claims
          and role=members.
 Outputs: out= the claims in the same order, with the RAW_ columns of members=
-         filled in, except the conditions. Global JOIN_PROBLEM: why the files do not fit together, or
-         blank when every claim has one member.
+         filled in, except the conditions. Global JOIN_PROBLEM: why the files do
+         not fit together, or blank when every claim has one member.
 Usage:   %join_member_file(claims=work.claims, members=work.members, out=work.source)
 */
 %macro join_member_file(claims=, members=, out=);

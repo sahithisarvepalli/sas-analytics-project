@@ -128,3 +128,32 @@ proc sql noprint;
 quit;
 %expect(case=9 a condition is used and one that nobody has is left out,
   actual=&MODEL_PROBLEM.&FOUND. &MODEL_PREDICTORS., expected=1 age member_region has_condition1)
+
+/* Member 2 has no condition, and client b has other ones. */
+data work.t_base;
+  do member_id = 1 to 3;
+    output;
+  end;
+run;
+data work.t_condition;
+  length client_id $ 32 member_id 8 condition $ 50;
+  client_id = 'a';
+  member_id = 1;
+  do condition = 'Stroke', 'Cancer';
+    output;
+  end;
+  member_id = 3;
+  condition = 'Stroke';
+  output;
+  client_id = 'b';
+  member_id = 2;
+  condition = 'Diabetes';
+  output;
+run;
+%add_condition_flags(data=work.t_base, conditions=work.t_condition, client=a, out=work.t_flagged)
+proc sql noprint;
+  select catx(' ', member_id, has_condition1, has_condition2) into :FLAGS separated by ' / '
+    from work.t_flagged order by member_id;
+quit;
+%expect(case=10 a member without a condition gets zeros, actual=&CONDITION_FLAGS. - &FLAGS.,
+  expected=has_condition1 has_condition2 - 1 1 1 / 2 0 0 / 3 0 1)
