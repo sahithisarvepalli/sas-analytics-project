@@ -1,6 +1,6 @@
 /*
 Purpose: Fit and test the high-cost model for each client.
-Inputs:  data/processed/staging/ from load_staging.sas; WORK.DATASETS.
+Inputs:  data/processed/staging/ from load_staging.sas; config/.
 Outputs: MODEL_EVALUATION in data/processed/kpi/: one row of scores per
          client, blank for a client too small to model, and one NOTE each. The
          prediction for each member is not saved.
@@ -12,6 +12,7 @@ Usage:   Runs after build_kpi_tables.sas and before export_results.sas in
 %macro score_high_cost_members();
   %local i;
 
+  %read_config()
   %do i = 1 %to &N_CLIENTS.;
     /* One row per member. In network means every claim was. */
     proc sql;
@@ -51,6 +52,4 @@ Usage:   Runs after build_kpi_tables.sas and before export_results.sas in
   quit;
 %mend score_high_cost_members;
 
-libname staging "&PROJECT_ROOT./data/processed/staging";
-libname kpi "&PROJECT_ROOT./data/processed/kpi";
 %score_high_cost_members()

@@ -15,7 +15,7 @@ logs and results, checks them and pushes them. The SAS login stays on your compu
 
 | Step | Program | What it does |
 | --- | --- | --- |
-| Settings | `src/pipeline/pipeline_config.sas` | Paths, run date, options; includes the macros |
+| Settings | `src/pipeline/pipeline_config.sas` | Paths, libraries, run date, options; includes the macros |
 | Run | `src/pipeline/run_pipeline.sas` | Runs the steps in order; skips the rest after a failed check or any SAS error |
 | 1 | `src/pipeline/fetch_kaggle_data.sas` | Downloads, unzips and checks each file in `config/source_files.csv` |
 | 2 | `src/pipeline/ingest_source_files.sas` | Reads each CSV into the common columns through `config/column_map.csv`, joins a members file, and turns codes into labels |

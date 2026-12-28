@@ -1,8 +1,8 @@
 /*
 Purpose: Build the common claim, member and provider tables for all clients.
 Inputs:  WORK.SOURCE_<client_id> and WORK.COND_<client_id> from
-         ingest_source_files.sas; RUN_DATE, or data_as_of in config/datasets.csv
-         for a client that has one.
+         ingest_source_files.sas, in the same session; RUN_DATE, or data_as_of in
+         config/datasets.csv for a client that has one.
 Outputs: data/processed/staging/: CLAIM, MEMBER, PROVIDER and MEMBER_CONDITION,
          with CLIENT_ID, and one NOTE per client with its totals and the counts of
          repeated rows, negative amounts and conflicting details. The paid
@@ -15,6 +15,7 @@ Usage:   Runs after ingest_source_files.sas in run_pipeline.sas. The tables are
 %macro load_staging();
   %local i as_of n_claims n_members n_providers paid_total counts;
 
+  %read_config()
   %do i = 1 %to &N_CLIENTS.;
     /* Old claims need their own date, or every member would be years too old. */
     %let as_of = &&data_as_of&i.;
@@ -42,8 +43,6 @@ Usage:   Runs after ingest_source_files.sas in run_pipeline.sas. The tables are
     %put NOTE: [load_staging] PASS &&client_id&i.: &counts. paid_total=&paid_total. &STAGE_CHECKS.;
   %end;
 
-  %make_folders(root=&PROJECT_ROOT., path=data/processed/staging)
-  libname staging "&PROJECT_ROOT./data/processed/staging";
   data staging.claim;
     set %do i = 1 %to &N_CLIENTS.; work.claim_&&client_id&i. %end; ;
   run;

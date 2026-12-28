@@ -40,6 +40,7 @@ Usage:   Runs after score_high_cost_members.sas in run_pipeline.sas.
   %let order_condition_summary = descending member_avg condition;
   %let order_dash_paid_to_billed_region = descending paid_total member_region;
 
+  %read_config()
   %do i = 1 %to &N_CLIENTS.;
     %let tables = network_summary diagnosis_summary provider_summary setting_summary
                   condition_summary dash_headline dash_monthly
