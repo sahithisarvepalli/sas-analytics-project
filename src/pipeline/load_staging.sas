@@ -1,9 +1,9 @@
 /*
 Purpose: Build the common claim, member and provider tables for all clients.
-Inputs:  WORK.SOURCE_<client_id> from ingest_source_files.sas; RUN_DATE, or
-         data_as_of in config/datasets.csv for a client that has one.
-Outputs: data/processed/staging/: CLAIM, MEMBER and PROVIDER, with CLIENT_ID,
-         and one NOTE per client with its totals and the counts of
+Inputs:  WORK.SOURCE_<client_id> and WORK.COND_<client_id> from
+         ingest_source_files.sas; RUN_DATE, or data_as_of in config/datasets.csv for a client that has one.
+Outputs: data/processed/staging/: CLAIM, MEMBER, PROVIDER and MEMBER_CONDITION,
+         with CLIENT_ID, and one NOTE per client with its totals and the counts of
          repeated rows, negative amounts and conflicting details. The paid
          total must match config/datasets.csv.
 Usage:   Runs after ingest_source_files.sas in run_pipeline.sas. The tables are
@@ -51,6 +51,9 @@ Usage:   Runs after ingest_source_files.sas in run_pipeline.sas. The tables are
   run;
   data staging.provider;
     set %do i = 1 %to &N_CLIENTS.; work.provider_&&client_id&i. %end; ;
+  run;
+  data staging.member_condition;
+    set %do i = 1 %to &N_CLIENTS.; work.cond_&&client_id&i. %end; ;
   run;
 %mend load_staging;
 

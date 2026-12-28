@@ -4,7 +4,7 @@ Purpose: Add the member details to each claim, for a client whose members are in
 Inputs:  claims=, members= datasets from read_mapped_csv.sas, with role=claims
          and role=members.
 Outputs: out= the claims in the same order, with the RAW_ columns of members=
-         filled in. Global JOIN_PROBLEM: why the files do not fit together, or
+         filled in, except the conditions. Global JOIN_PROBLEM: why the files do not fit together, or
          blank when every claim has one member.
 Usage:   %join_member_file(claims=work.claims, members=work.members, out=work.source)
 */
@@ -19,6 +19,7 @@ Usage:   %join_member_file(claims=work.claims, members=work.members, out=work.so
       where libname = "%upcase(%scan(&members., 1, .))"
         and memname = "%upcase(%scan(&members., 2, .))"
         and lowcase(name) like 'raw^_%' escape '^'
+        and lowcase(name) not like 'raw^_condition%' escape '^'
         and lowcase(name) ne 'raw_member_id';
   quit;
   %if &n_repeated. > 0 %then %do;

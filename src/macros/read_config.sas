@@ -7,6 +7,8 @@ Inputs:  config/datasets.csv: one row per client and its Kaggle dataset.
          client * list every target column, its default, and the file it comes
          from when a client has a members file.
          config/value_map.csv: the label for each code in a column.
+         Target _CONDITION_ is a yes or no column for a chronic condition. Its
+         name is in DEFAULT_VALUE, and its codes map to Yes and No.
 Outputs: WORK.DATASETS, SOURCE_FILES, COLUMN_MAP and VALUE_MAP. Globals
          N_CLIENTS and, for client number 1, 2 and so on, one per column of
          datasets.csv: CLIENT_ID1, REGION_DETAIL1 ... In the same way N_FILES,

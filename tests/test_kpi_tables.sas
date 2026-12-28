@@ -53,6 +53,7 @@ data work.t_claim;
   length client_id $ 32 claim_id member_id provider_id date_key 8 diagnosis_code $ 8
          billed_amount allowed_amount paid_amount 8;
   informat date_key yymmdd10.;
+  place_of_service = 'Office';
   input client_id claim_id member_id provider_id date_key diagnosis_code
         billed_amount allowed_amount paid_amount;
 run;
@@ -93,8 +94,9 @@ run;
 /* Eleven regions paid 1 to 11, and a claim whose member does not exist. */
 data work.t_claim work.t_member(keep=client_id member_id age_band region)
      work.t_provider(keep=client_id provider_id in_network);
-  length client_id $ 32 region $ 50 diagnosis_code $ 8;
+  length client_id $ 32 region $ 50 diagnosis_code $ 8 place_of_service $ 20;
   client_id = 'c';
+  place_of_service = 'Office';
   provider_id = 1;
   in_network = 1;
   output work.t_provider;
@@ -170,3 +172,38 @@ proc sql noprint;
 quit;
 %expect(case=10 many claims of one member are a small group, actual=&VISIBLE. &MEMBER_COLUMNS.,
   expected=A D 0)
+
+/* Member 1 has two claims and two conditions. Member 3 has no claim, and client
+   b has no conditions. */
+data work.t_claim;
+  length client_id $ 32 member_id paid_amount 8;
+  client_id = 'a';
+  member_id = 1;
+  do paid_amount = 10, 30;
+    output;
+  end;
+  member_id = 2;
+  paid_amount = 20;
+  output;
+  client_id = 'b';
+  output;
+run;
+data work.t_condition;
+  length client_id $ 32 member_id 8 condition $ 50;
+  client_id = 'a';
+  member_id = 1;
+  do condition = 'Cancer', 'Stroke';
+    output;
+  end;
+  do member_id = 2 to 3;
+    output;
+  end;
+run;
+%summarize_conditions(claims=work.t_claim, conditions=work.t_condition)
+proc sql noprint;
+  select catx(' ', client_id, condition, claims, members, member_avg)
+    into :CONDITIONS separated by ' / '
+    from work.condition_summary;
+quit;
+%expect(case=11 cost per condition counts members and not claims, actual=&CONDITIONS.,
+  expected=a Cancer 2 1 40 / a All members 3 2 30 / a Stroke 3 2 30)

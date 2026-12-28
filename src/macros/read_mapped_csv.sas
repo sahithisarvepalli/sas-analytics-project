@@ -9,7 +9,8 @@ Outputs: out= with CLIENT_ID, SOURCE_ROW, ROW_SHA256 (the hash of the whole
          line, to find repeated rows) and one text column RAW_<target> per
          target column, or per member column for role=members. Global
          MAP_PROBLEM: every column that is missing or that the map does not
-         mention, or blank when all is well.
+         mention, or blank when all is well. Each _CONDITION_ column of the map
+         becomes RAW_CONDITION1, 2 and so on.
 Usage:   %read_mapped_csv(client=client_a, path=/path/insurance.csv, out=work.source)
          stage_client.sas turns the text into numbers and dates.
 */
@@ -52,12 +53,18 @@ Usage:   %read_mapped_csv(client=client_a, path=/path/insurance.csv, out=work.so
         left join work._map_header as header
           on own.source_column = header.source_column
       order by base.target_column;
+    create table work._map_conditions as
+      select own.source_column, header.position, own.default_value
+      from work.column_map(where=(&own. and target_column = '_CONDITION_')) as own
+        left join work._map_header as header
+          on own.source_column = header.source_column
+      order by own.source_column;
     select count(*) into :n_unknown trimmed
       from work.column_map
       where &own.
         and target_column not in
           (select target_column from work.column_map where &targets.)
-        and target_column ne '_IGNORE_';
+        and target_column not in ('_IGNORE_', '_CONDITION_');
     /* A new column may mean that the file changed or holds personal data, so
        someone should look first. The odd characters could break the message. */
     select coalescec(prxchange('s/[^\w .-]/_/', -1, strip(source_column)), 'a column without a name')
@@ -68,8 +75,12 @@ Usage:   %read_mapped_csv(client=client_a, path=/path/insurance.csv, out=work.so
   quit;
 
   data _null_;
-    set work._map_columns end=last;
+    set work._map_columns work._map_conditions(in=is_condition) end=last;
     length missing $ 500;
+    if is_condition then do;
+      n_conditions + 1;
+      target_column = cats('condition', n_conditions);
+    end;
     retain missing ' ';
     if source_column ne ' ' and position = . then missing = catx(' and ', missing, source_column);
     call symputx(cats('target', _n_), target_column, 'L');
@@ -99,6 +110,12 @@ Usage:   %read_mapped_csv(client=client_a, path=/path/insurance.csv, out=work.so
         %end;
         $ 80;
       array _value{&n_columns.} $ 80 _temporary_;
+      /* The name of a condition is kept as the label of its column. */
+      %do t = 1 %to &n_targets.;
+        %if %index(&&target&t., condition) = 1 %then %do;
+          label raw_&&target&t. = "&&default&t.";
+        %end;
+      %end;
       infile "&path." dsd lrecl=32767 truncover firstobs=2;
       input @;
       _infile_ = compress(_infile_, '0D'x);
@@ -130,6 +147,6 @@ Usage:   %read_mapped_csv(client=client_a, path=/path/insurance.csv, out=work.so
   %end;
 
   proc datasets library=work nolist nowarn;
-    delete _map_header _map_columns;
+    delete _map_header _map_columns _map_conditions;
   quit;
 %mend read_mapped_csv;

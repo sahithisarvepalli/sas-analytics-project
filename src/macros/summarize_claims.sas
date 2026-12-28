@@ -4,8 +4,8 @@ Purpose: Summarize staged claims into the KPI tables, one set of rows per
 Inputs:  claims=, members=, providers= the fact table and the member and
          provider dimensions from build_star_schema.sas, with one or more
          clients in them.
-Outputs: In WORK: KPIS, MONTHLY, PAID_TO_BILLED, NETWORK_SUMMARY and
-         DIAGNOSIS_SUMMARY, then the chart tables DASH_HEADLINE,
+Outputs: In WORK: KPIS, MONTHLY, PAID_TO_BILLED, NETWORK_SUMMARY,
+         DIAGNOSIS_SUMMARY, PROVIDER_SUMMARY and SETTING_SUMMARY, then the chart tables DASH_HEADLINE,
          DASH_MONTHLY, DASH_REGION_NETWORK and DASH_PAID_TO_BILLED_REGION.
          Each has CLAIMS and MEMBERS, the size of the group.
          Global KPI_PROBLEM (blank when every table adds up to the claims).
@@ -22,7 +22,7 @@ Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
       select c.client_id, c.claim_id, c.member_id, m.region as member_region,
              case when p.in_network = 1 then 'True' else 'False' end as in_network length=5,
              m.age_band, intnx('month', c.date_key, 0) as month format=yymmdd10.,
-             c.diagnosis_code, c.billed_amount, c.allowed_amount, c.paid_amount
+             c.provider_id, c.place_of_service, c.diagnosis_code, c.billed_amount, c.allowed_amount, c.paid_amount
       from &claims. as c
         inner join &members. as m
           on c.client_id = m.client_id and c.member_id = m.member_id
@@ -98,6 +98,32 @@ Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
       group by client_id, diagnosis_code
       order by 1, 5 desc, 2;
 
+    /* Position 5 is paid_total. */
+    create table work.provider_summary as
+      select client_id, provider_id format=12.,
+             count(*) as claims format=12., count(distinct member_id) as members format=12.,
+             round(sum(paid_amount), 0.01) as paid_total format=20.2,
+             round(mean(paid_amount), 0.000001) as paid_avg format=20.6
+      from work._claims
+      group by client_id, provider_id
+      order by 1, 5 desc, 2;
+
+    create table work._settings as
+      select client_id, place_of_service,
+             count(*) as claims format=12., count(distinct member_id) as members format=12.,
+             round(sum(paid_amount), 0.01) as paid_total format=20.2,
+             round(mean(paid_amount), 0.000001) as paid_avg format=20.6
+      from work._claims
+      group by client_id, place_of_service;
+    create table work.setting_summary as
+      select s.client_id, s.place_of_service, s.claims, s.members, s.paid_total, s.paid_avg,
+             round(s.claims / h.claims * 100, 0.01) as claims_pct format=12.2,
+             case when h.paid_total > 0 then round(s.paid_total / h.paid_total * 100, 0.01)
+               else . end as paid_pct format=12.2
+      from work._settings as s
+        inner join work.dash_headline as h on s.client_id = h.client_id
+      order by 1, 5 desc, 2;
+
     create table work.dash_monthly as
       select client_id, month,
              count(*) as claims format=12., count(distinct member_id) as members format=12.,
@@ -131,7 +157,8 @@ Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
     drop region_rank;
   run;
 
-  %let tables = kpis monthly paid_to_billed network_summary diagnosis_summary;
+  %let tables = kpis monthly paid_to_billed network_summary diagnosis_summary
+                provider_summary setting_summary;
   proc sql noprint;
     create table work.dash_region_network as
       select l.client_id, l.member_region, l.in_network, l.claims, l.members,
@@ -165,6 +192,6 @@ Usage:   %summarize_claims(claims=dw.fact_claims, members=dw.dim_member,
     %let KPI_PROBLEM = the KPI tables do not add up to the claims;
 
   proc datasets library=work nolist nowarn;
-    delete _claims _network _regions _expected _totals;
+    delete _claims _network _settings _regions _expected _totals;
   quit;
 %mend summarize_claims;

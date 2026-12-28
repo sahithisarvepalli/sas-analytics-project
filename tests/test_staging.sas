@@ -229,15 +229,17 @@ data _null_;
   put 'two,members,person,member_id,';
   put 'two,members,sex,gender,';
   put 'two,members,state,region,';
+  put 'two,members,flag_a,_CONDITION_,Cancer';
+  put 'two,members,flag_b,_CONDITION_,Stroke';
   file "&TEST_DIR./two_claims.csv";
   put 'claim,person,code,paid';
   put '3,8,0389,30';
   put '1,7,NA,10';
   put '2,8,4019,20';
   file "&TEST_DIR./two_members.csv";
-  put 'state,person,sex';
-  put '39,7,1';
-  put '5,8,2';
+  put 'state,person,sex,flag_b,flag_a';
+  put '39,7,1,Y,2';
+  put '5,8,2,0,9';
 run;
 data work.column_map;
   infile "&TEST_DIR./two_map.csv" dsd truncover;
@@ -261,6 +263,14 @@ data work.value_map;
   target_column = 'region';
   source_value = '39';
   value_label = 'PA';
+  output;
+  target_column = '_CONDITION_';
+  value_label = 'No';
+  do source_value = '0', '2';
+    output;
+  end;
+  source_value = 'Y';
+  value_label = 'Yes';
   output;
 run;
 %read_mapped_csv(client=two, path=&TEST_DIR./two_claims.csv, out=work.two_claims, missing_text=NA,
@@ -288,3 +298,12 @@ run;
 %join_member_file(claims=work.two_claims, members=work.one_member, out=work.lost_source)
 %expect(case=20 a claim without a member is refused, actual=&JOIN_PROBLEM.,
   expected=1 claim(s) have a member who is not in the members file)
+
+%stage_conditions(client=two, members=work.two_members, out=work.two_conditions)
+proc sql noprint;
+  select catx(' ', member_id, condition) into :CONDITIONS separated by ' '
+    from work.two_conditions;
+quit;
+%expect(case=21 a condition is listed for its members and an unknown code is reported,
+  actual=&CONDITIONS. - &CONDITION_PROBLEM.,
+  expected=7 Stroke - 1 condition value(s) are not Yes or No in config/value_map.csv)

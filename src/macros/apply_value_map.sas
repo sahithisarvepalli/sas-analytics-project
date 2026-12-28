@@ -5,14 +5,15 @@ Inputs:  client= client_id in WORK.VALUE_MAP (see read_config.sas); data= datase
          with a column RAW_<target> for each target column in the map.
 Outputs: data= with labels instead of codes. A blank stays blank. Global
          VALUE_PROBLEM: the columns with a code that the map does not list, or
-         blank when all is well.
+         blank when all is well. Conditions are left to stage_conditions.sas.
 Usage:   %apply_value_map(client=client_c, data=work.source)
 */
 %macro apply_value_map(client=, data=);
   %global VALUE_PROBLEM;
   %local n_targets t;
   %let VALUE_PROBLEM =;
-  proc sort data=work.value_map(where=(client_id = "&client.")) out=work._codes;
+  proc sort data=work.value_map(where=(client_id = "&client."
+      and target_column ne '_CONDITION_')) out=work._codes;
     by target_column;
   run;
   proc sql noprint;

@@ -10,12 +10,12 @@ Usage:   Runs after build_kpi_tables.sas and before export_results.sas in
 %include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
 
 %macro score_high_cost_members();
-  %local i;
+  %local i j n_conditions flags;
 
   %do i = 1 %to &N_CLIENTS.;
     /* One row per member. In network means every claim was. */
     proc sql;
-      create table work.model_members as
+      create table work.model_base as
         select c.member_id, m.age, m.region as member_region, m.smoker,
                min(p.in_network) as in_network, count(*) as claims,
                round(sum(c.paid_amount), 0.01) as paid_total
@@ -27,7 +27,35 @@ Usage:   Runs after build_kpi_tables.sas and before export_results.sas in
         where c.client_id = "&&client_id&i."
         group by c.member_id, m.age, m.region, m.smoker;
     quit;
-    %fit_high_cost_model(data=work.model_members, out=work.client_evaluation)
+    /* One column of 1 and 0 per condition. */
+    proc sql noprint;
+      select distinct condition into :condition1- from staging.member_condition
+        where client_id = "&&client_id&i.";
+    quit;
+    %let n_conditions = &sqlobs.;
+    %let flags =;
+    proc sql;
+      create table work.model_flags as
+        select member_id, count(*) as n_conditions
+          %do j = 1 %to &n_conditions.;
+            , max(condition = "&&condition&j.") as has_condition&j.
+          %end;
+        from staging.member_condition
+        where client_id = "&&client_id&i."
+        group by member_id;
+      create table work.model_members as
+        select b.*
+          %do j = 1 %to &n_conditions.;
+            , coalesce(f.has_condition&j., 0) as has_condition&j.
+          %end;
+        from work.model_base as b
+          left join work.model_flags as f on b.member_id = f.member_id;
+    quit;
+    %do j = 1 %to &n_conditions.;
+      %let flags = &flags. has_condition&j.;
+      %put NOTE: [score_high_cost_members] has_condition&j. is &&condition&j..;
+    %end;
+    %fit_high_cost_model(data=work.model_members, out=work.client_evaluation, flags=&flags.)
     data work.client_evaluation;
       length client_id $ 32;
       set work.client_evaluation;
