@@ -31,6 +31,8 @@ Usage:   %download_file(url=https://example.com/a.zip, out=/path/a.zip)
   run;
 
   %do hop = 1 %to 5;
+    /* TIMEOUT= is in seconds. Without it a server that stops answering holds the
+       session. A timeout is an ERROR, so it still fails the run. */
     /* REMEMBER: an address with & in it breaks as a macro variable (&X looks
        like another variable). Write the step to a file with the address in
        single quotes and include it; NOSOURCE2 keeps it out of the log. */
@@ -39,7 +41,8 @@ Usage:   %download_file(url=https://example.com/a.zip, out=/path/a.zip)
       file _dlcode lrecl=32767;
       length quoted $ 8200;
       quoted = quote(strip(url), "'");
-      put 'proc http method="GET" out=_dlout headerout=_dlhead nofollowloc url=' quoted ';';
+      put 'proc http method="GET" out=_dlout headerout=_dlhead nofollowloc timeout=300 url='
+        quoted ';';
       if authorization ne ' ' then do;
         quoted = quote(strip(authorization), "'");
         put 'headers "Authorization"=' quoted ';';
