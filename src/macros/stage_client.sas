@@ -109,9 +109,11 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
     is_bad{14} = (lengthn(raw_region) > 50);
     is_bad{15} = (service_date > &as_of_date.);
 
-    /* REMEMBER: whole days / 365, not YRDIF. It drifts from the birthday by
-       the leap days, but it matches a birth date derived from an age above. */
-    if dob ne . then age = floor((&as_of_date. - dob) / 365);
+    /* REMEMBER: YRDIF with 'AGE' counts whole years from the birthday. Days
+       divided by 365 gain a day every four years, so a member turns 61 about
+       two weeks early. A birth date counted back from an age keeps that age. */
+    if raw_dob ne ' ' and dob ne . then age = floor(yrdif(dob, &as_of_date., 'AGE'));
+    else if age ne . then age = floor(age);
     /* A birth date after the as-of date gives an age below 0. */
     is_bad{16} = (age ne . and not (0 <= age <= 120));
     /* REMEMBER: $ 50 is 50 bytes, and LENGTHN counts bytes. In UTF-8 an accented

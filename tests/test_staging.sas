@@ -319,3 +319,20 @@ quit;
 %expect(case=21 a condition is listed for its members and an unknown code is reported,
   actual=&CONDITIONS. - &CONDITION_PROBLEM.,
   expected=7 Stroke - 1 condition value(s) are not Yes or No in config/value_map.csv)
+
+/* Member 9 turns 61 a week after the as-of date, member 10 on it. Days / 365
+   would make both 61. */
+data _null_;
+  file "&TEST_DIR./birthdays.csv";
+  put 'claim_id,member_id,dob,provider_id,in_network,smoker,paid_amount';
+  put '61,9,1965-12-15,3,True,no,10';
+  put '62,10,1965-12-08,3,True,no,10';
+run;
+%read_mapped_csv(client=ids, path=&TEST_DIR./birthdays.csv, out=work.birthday_source)
+%stage_client(source=work.birthday_source, claims=work.birthday_claim,
+  members=work.birthday_member, providers=work.birthday_provider, as_of=2026-12-08)
+proc sql noprint;
+  select age into :BIRTHDAY_AGES separated by ' ' from work.birthday_member order by member_id;
+quit;
+%expect(case=23 a member is a year older on the birthday and not before,
+  actual=&STAGE_PROBLEM.&BIRTHDAY_AGES., expected=60 61)
