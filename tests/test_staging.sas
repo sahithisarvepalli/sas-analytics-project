@@ -170,11 +170,12 @@ run;
 %expect(case=14 a repeated claim ID is refused, actual=&STAGE_PROBLEM.,
   expected=1 claim(s) repeat a claim_id)
 
-/* Row 1 is fine: 120 is the highest age allowed. */
+/* Row 1 is fine: 120 is the highest age allowed. The region in row 3 has 50
+   letters, but the last one is an accented n, which takes two bytes. */
 data _null_;
   file "&TEST_DIR./range.csv";
   length region $ 51;
-  region = repeat('R', 50);
+  region = cats(repeat('R', 48), 'C3B1'x);
   put 'Age,Gender,Date of Admission,Hospital,Billing Amount';
   put '120,Male,2026-12-08,Lee LLC,10';
   put '121,Male,2026-12-09,Lee LLC,10';
@@ -185,7 +186,7 @@ run;
   providers=work.range_provider, as_of=2026-12-08)
 data _null_;
   length expected $ 300;
-  expected = catx(' - ', 'region is over 50 characters in 1 row(s) such as 3',
+  expected = catx(' - ', 'region is over 50 bytes in 1 row(s) such as 3',
     'service_date is after the as-of date in 1 row(s) such as 2',
     'age is not 0 to 120 in 2 row(s) such as 2 3');
   call symputx('ALL_PROBLEMS', expected, 'G');

@@ -16,8 +16,8 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
    not case-sensitive, so the parameter refers to itself and becomes blank. */
 %macro stage_client(source=, claims=, members=, providers=, as_of=);
   %global STAGE_PROBLEM STAGE_CHECKS;
-  %local as_of_date n_rules n_rows mixed_ids n_repeated_ids repeated_rows negative_paid member_conflicts
-         provider_conflicts;
+  %local as_of_date n_rules n_rows mixed_ids n_repeated_ids repeated_rows negative_paid
+         member_conflicts provider_conflicts;
   %let STAGE_CHECKS =;
   %if %length(&as_of.) = 0 %then %do;
     %let STAGE_PROBLEM = as_of is blank;
@@ -30,12 +30,11 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
   %end;
   %let STAGE_PROBLEM = no claim rows;
   /* REMEMBER: a _TEMPORARY_ array cannot use {*}, so its size must be given. */
-  %let n_rules = 16;
+  %let n_rules = 17;
 
   /* REMEMBER: no RETAIN, _N_ or END= in this step, so each row is handled on its
      own. Such a step gives the same result when SAS Viya splits the rows over
      threads. Whatever needs all rows comes in the steps after it. */
-
   data &claims.(keep=client_id claim_id member_id provider_id service_date diagnosis_code
                      procedure_code billed_amount allowed_amount paid_amount place_of_service)
        work._stage_members(keep=client_id claim_id member_id dob age gender region smoker)
@@ -115,6 +114,9 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
     if dob ne . then age = floor((&as_of_date. - dob) / 365);
     /* A birth date after the as-of date gives an age below 0. */
     is_bad{16} = (age ne . and not (0 <= age <= 120));
+    /* REMEMBER: $ 50 is 50 bytes, and LENGTHN counts bytes. In UTF-8 an accented
+       letter takes two. KLENGTH would count letters and let a cut name through. */
+    is_bad{17} = (lengthn(raw_provider_region) > 50);
 
     output &claims. work._stage_members work._stage_providers;
     do rule_no = 1 to dim(is_bad);
@@ -154,8 +156,9 @@ Usage:   %stage_client(source=work.source, claims=work.claim,
       'billed_amount is not a number' 'allowed_amount is not a number'
       'age is not a number' 'dob is not YYYY-MM-DD' 'in_network is not yes or no'
       'diagnosis_code is over 8 characters' 'procedure_code is over 8 characters'
-      'smoker is not yes or no' 'claim_id is not 1 to 15 digits' 'region is over 50 characters'
-      'service_date is after the as-of date' 'age is not 0 to 120');
+      'smoker is not yes or no' 'claim_id is not 1 to 15 digits' 'region is over 50 bytes'
+      'service_date is after the as-of date' 'age is not 0 to 120'
+      'provider_region is over 50 bytes');
     if first.rule_no then do;
       n_bad = 0;
       bad_rows = ' ';
