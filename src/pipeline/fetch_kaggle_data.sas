@@ -14,27 +14,36 @@ Usage:   Runs as the first step of run_pipeline.sas. A file that is already
 */
 %include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
 
-/* Get one zip: without a login first, then with kaggle.json if refused. When
-   Kaggle is busy (HTTP 429 or 5xx), wait and try again: a login would not help.
-   Sets ZIP_OK to 1 only when the response really is a zip file. */
-%macro get_kaggle_zip(url=, zip=);
-  %local attempt busy rc;
-  %let ZIP_OK = 0;
-  %let busy = 1;
+/* Download once, and up to twice more while Kaggle is busy (HTTP 429 or 5xx).
+   Sets DOWNLOAD_BUSY to 1 when the last try was still busy. No answer at all is
+   a SAS error, which fails the step anyway, so it is not tried again. */
+%macro download_with_retry(url=, zip=, login=);
+  %global DOWNLOAD_BUSY;
+  %local attempt rc;
+  %let DOWNLOAD_BUSY = 1;
   %do attempt = 1 %to 3;
-    %if &busy. = 1 %then %do;
+    %if &DOWNLOAD_BUSY. = 1 %then %do;
       %if &attempt. > 1 %then %let rc = %sysfunc(sleep(%eval(15 * (&attempt. - 1)), 1));
-      %download_file(url=&url., out=&zip.)
-      %if &DOWNLOAD_IS_ZIP. = 1 %then %do;
-        %let ZIP_OK = 1;
-        %return;
-      %end;
-      %let busy = %eval(&DOWNLOAD_HTTP_STATUS. = 429 or &DOWNLOAD_HTTP_STATUS. >= 500);
-      %if &busy. = 1 %then
+      %download_file(url=&url., out=&zip., login=&login.)
+      %let DOWNLOAD_BUSY = %eval(&DOWNLOAD_IS_ZIP. = 0
+        and (&DOWNLOAD_HTTP_STATUS. = 429 or &DOWNLOAD_HTTP_STATUS. >= 500));
+      %if &DOWNLOAD_BUSY. = 1 %then
         %put NOTE: [fetch_kaggle_data] Kaggle is busy (HTTP &DOWNLOAD_HTTP_STATUS.), attempt &attempt. of 3.;
     %end;
   %end;
-  %if &busy. = 1 %then %do;
+%mend download_with_retry;
+
+/* Get one zip: without a login first, then with kaggle.json if refused. Both
+   requests wait and try again while Kaggle is busy: a login would not help.
+   Sets ZIP_OK to 1 only when the response really is a zip file. */
+%macro get_kaggle_zip(url=, zip=);
+  %let ZIP_OK = 0;
+  %download_with_retry(url=&url., zip=&zip.)
+  %if &DOWNLOAD_IS_ZIP. = 1 %then %do;
+    %let ZIP_OK = 1;
+    %return;
+  %end;
+  %if &DOWNLOAD_BUSY. = 1 %then %do;
     %pipeline_fail(source=fetch_kaggle_data,
       message=Kaggle is busy (HTTP &DOWNLOAD_HTTP_STATUS.). Run again later.)
     %return;
@@ -47,11 +56,13 @@ Usage:   Runs as the first step of run_pipeline.sas. A file that is already
     %return;
   %end;
   %read_kaggle_login(file=&KAGGLE_LOGIN_FILE., out=work.kaggle_login)
-  %download_file(url=&url., out=&zip., login=work.kaggle_login)
+  %download_with_retry(url=&url., zip=&zip., login=work.kaggle_login)
   proc datasets library=work nolist nowarn;
     delete kaggle_login;
   quit;
   %if &DOWNLOAD_IS_ZIP. = 1 %then %let ZIP_OK = 1;
+  %else %if &DOWNLOAD_BUSY. = 1 %then %pipeline_fail(source=fetch_kaggle_data,
+    message=Kaggle is busy (HTTP &DOWNLOAD_HTTP_STATUS.). Run again later.);
   %else %pipeline_fail(source=fetch_kaggle_data,
     message=Download with the login failed too (HTTP &DOWNLOAD_HTTP_STATUS.). Upload the CSV by hand instead.);
 %mend get_kaggle_zip;

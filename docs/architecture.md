@@ -29,8 +29,9 @@ logs and results, checks them and pushes them. The SAS login stays on your compu
 ## The Kaggle Download
 
 1. A file already in `data/raw/<client_id>/` is checked, not downloaded again.
-2. Otherwise SAS asks Kaggle for the zip without a login. If Kaggle is busy, it tries up to three
-   times. If Kaggle refuses, it uses `kaggle.json` from the SAS OnDemand home folder.
+2. Otherwise SAS asks Kaggle for the zip without a login. If Kaggle refuses, it uses
+   `kaggle.json` from the SAS OnDemand home folder. While Kaggle is busy (HTTP 429 or 5xx), each
+   request is tried up to three times, with and without the login.
 3. Kaggle answers with a redirect to a storage server. The program follows it by hand and sends
    the login to Kaggle only.
 4. The file must be a zip, hold the named CSVs, and match the row count and SHA-256 in
