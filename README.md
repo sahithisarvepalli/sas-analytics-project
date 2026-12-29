@@ -61,8 +61,9 @@ and are never committed.
 
 ## What the Data Can and Cannot Show
 
-- **Paid amounts and ages** come from the source files, and the paid totals reconcile to
-  `config/datasets.csv`.
+- **Paid amount** is the one amount in each file: insurance charges for `client_a`, the billing
+  amount for `client_b` and the reimbursed amount for `client_c`. Its totals reconcile to
+  `config/datasets.csv`. Ages come from the files too.
 - **Billed and allowed amounts** are in none of the files, so they are 0 and paid-to-billed is blank
   for every client. `client_a` and `client_b` also have no diagnosis code, provider or network
   status, so those reports show one default row. `client_a` has no service date, and the region of
