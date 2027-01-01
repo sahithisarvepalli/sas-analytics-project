@@ -94,7 +94,8 @@ network, smoking and chronic conditions.
 - A region needs 100 training members. Smaller ones are grouped as `Other`, or join the largest
   region when that group is too small as well.
 - A column with one value is left out. The log lists the columns used.
-- A client with fewer than 55 high-cost members gets no model and blank scores.
+- A client with fewer than 55 high-cost members, or fewer than 11 among its test members, gets no model and
+  blank scores.
 
 Read the scores together. Calling nobody high-cost is already 90% accurate, so look at sensitivity,
 the share of high-cost members found, and AUC, where 0.5 is guessing and 1 is perfect. Predictions
@@ -135,8 +136,9 @@ error counts as a failed check, even when the query that should have found it re
 `make site` writes `site/`, which is never committed. Open `site/index.html` in a browser. Each client
 has one page with up to nine reports, and an Excel workbook with one sheet per result file.
 
-- A report, column or sheet that holds only a default value, such as `Z00` or in network, is left
-  out, and the page says so. `config/column_map.csv` shows which columns a client's file really has.
+- A column that holds only a default value, such as `Z00` or in network, is never in the result
+  files: `export_results.sas` leaves it out, and CI fails a file that has one. The page says which
+  reports are missing. `config/column_map.csv` shows which columns a client's file really has.
 - Amounts carry the source file's own name, such as `Billing Amount`. SAS calls them `paid_amount`.
 - Every number is read from `results/data/`. Python formats and draws it, and calculates nothing.
 - `.github/workflows/publish-site.yml` publishes to GitHub Pages when results, config or the page

@@ -64,9 +64,9 @@ and are never committed.
 - **Paid amount** is the one amount in each file: insurance charges for `client_a`, the billing
   amount for `client_b` and the reimbursed amount for `client_c`. Its totals reconcile to
   `config/datasets.csv`. Ages come from the files too.
-- **Billed and allowed amounts** are in none of the files, so they are 0 and paid-to-billed is blank
-  for every client. `client_a` and `client_b` also have no diagnosis code, provider or network
-  status, so those reports show one default row. `client_a` has no service date, and the region of
+- **Billed and allowed amounts** are in none of the files, so paid-to-billed is not published for
+  any client. `client_a` and `client_b` also have no diagnosis code, provider or network status, and
+  `client_a` has no service date, so those reports are not published for them. The region of
   `client_b` is the hospital name.
 - **No member months**: members come from claims, so "per member" means per member with a claim.
   PMPM and prevalence cannot be worked out yet.

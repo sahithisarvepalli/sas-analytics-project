@@ -32,10 +32,14 @@ Usage:   Runs after build_kpi_tables.sas and before export_results.sas in
       client=&&client_id&i., out=work.model_members)
     %fit_high_cost_model(data=work.model_members, out=work.client_evaluation,
       flags=&CONDITION_FLAGS.)
+    /* Only 10% are high-cost, so flagging nobody is already 90% accurate:
+       accuracy is not published. Under 0.6 the ranking is too close to guessing
+       to pick members with, and the file says so. */
     data work.client_evaluation;
-      length client_id $ 32;
-      set work.client_evaluation;
+      length client_id $ 32 verdict $ 20;
+      set work.client_evaluation(drop=accuracy_pct);
       client_id = "&&client_id&i.";
+      if auc ne . and auc < 0.6 then verdict = 'Close to guessing';
     run;
     data work.model_evaluation;
       set %if &i. > 1 %then work.model_evaluation; work.client_evaluation;

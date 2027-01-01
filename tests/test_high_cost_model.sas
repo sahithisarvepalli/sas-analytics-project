@@ -97,6 +97,35 @@ quit;
 %expect(case=7 too few high-cost members gives no scores, actual=&SKIPPED. &MODEL_PROBLEM.,
   expected=500 2 only 50 high-cost members and the model needs 55)
 
+/* 55 of 550 members are high-cost, but the 11 held back cost far less than the
+   44 in training, so the training cut-off leaves none to test on. The split
+   depends only on SEED=, the order and the size of each class. */
+data work.t_floor;
+  set work.t_members(drop=paid_total);
+  where member_id <= 550;
+  high_cost = (member_id <= 55);
+run;
+proc sort data=work.t_floor;
+  by high_cost member_id;
+run;
+proc surveyselect data=work.t_floor out=work.t_floor_split method=srs samprate=0.2 seed=42
+                  outall noprint;
+  strata high_cost;
+run;
+data work.t_floor(drop=high_cost selected);
+  set work.t_floor_split(keep=member_id member_region smoker in_network claims age high_cost selected);
+  if high_cost = 0 then paid_total = member_id;
+  else if selected = 1 then paid_total = 1000 + member_id;
+  else paid_total = 1000000 + member_id;
+run;
+%fit_high_cost_model(data=work.t_floor, out=work.t_evaluation)
+proc sql noprint;
+  select catx(' ', claims, nmiss(sensitivity_pct, auc)) into :SKIPPED trimmed
+    from work.t_evaluation;
+quit;
+%expect(case=8 too few high-cost test members gives no scores, actual=&SKIPPED. &MODEL_PROBLEM.,
+  expected=550 2 only 0 high-cost members to test on and the scores need 11)
+
 /* Only smoking changes the cost here. The costs of the two groups overlap,
    or the model could not be estimated. */
 data work.t_smokers;
@@ -110,7 +139,7 @@ run;
 proc sql noprint;
   select auc > 0.65 into :FOUND trimmed from work.t_evaluation;
 quit;
-%expect(case=8 smoking is used and predicts the cost,
+%expect(case=9 smoking is used and predicts the cost,
   actual=&MODEL_PROBLEM.&FOUND. &MODEL_PREDICTORS., expected=1 age member_region smoker)
 
 /* The cost depends only on a condition, which is not a class column. */
@@ -126,7 +155,7 @@ run;
 proc sql noprint;
   select auc > 0.65 into :FOUND trimmed from work.t_evaluation;
 quit;
-%expect(case=9 a condition is used and one that nobody has is left out,
+%expect(case=10 a condition is used and one that nobody has is left out,
   actual=&MODEL_PROBLEM.&FOUND. &MODEL_PREDICTORS., expected=1 age member_region has_condition1)
 
 /* Member 2 has no condition, and client b has other ones. */
@@ -155,5 +184,5 @@ proc sql noprint;
   select catx(' ', member_id, has_condition1, has_condition2) into :FLAGS separated by ' / '
     from work.t_flagged order by member_id;
 quit;
-%expect(case=10 a member without a condition gets zeros, actual=&CONDITION_FLAGS. - &FLAGS.,
+%expect(case=11 a member without a condition gets zeros, actual=&CONDITION_FLAGS. - &FLAGS.,
   expected=has_condition1 has_condition2 - 1 1 1 / 2 0 0 / 3 0 1)

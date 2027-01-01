@@ -107,3 +107,19 @@ def test_source_data_and_small_groups_fail(repo: Path, name: str, text: str, pro
     write(repo, name, text)
     found = "\n".join(check_repo_guardrails.check(repo, required=[]))
     assert problem in found if problem else found == ""
+
+
+def test_result_column_that_holds_only_a_default_fails(repo: Path) -> None:
+    write(
+        repo,
+        "config/column_map.csv",
+        "client_id,file_role,source_column,target_column,default_value\n"
+        "*,claims,,in_network,True\n*,claims,,service_date,2023-01-01\n"
+        "a,claims,Date,service_date,\n",
+    )
+    write(repo, "results/data/a/monthly.csv", "month,claims,paid_total\n2023-01-01,11,5.00\n")
+    write(repo, "results/data/a/network.csv", "in_network,claims,paid_total\nTrue,11,5.00\n")
+    found = check_repo_guardrails.check(repo, required=[])
+    assert found == [
+        "results/data/a/network.csv: holds only a default, the source has no data for: in_network"
+    ]

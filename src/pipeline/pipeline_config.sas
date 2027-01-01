@@ -65,8 +65,10 @@ Usage:   Every pipeline program includes this file first. To change a setting
 %include "&PROJECT_ROOT./src/macros/summarize_conditions.sas";
 %include "&PROJECT_ROOT./src/macros/hide_small_groups.sas";
 %include "&PROJECT_ROOT./src/macros/write_csv.sas";
+%include "&PROJECT_ROOT./src/macros/find_default_columns.sas";
 %include "&PROJECT_ROOT./src/macros/build_star_schema.sas";
 %include "&PROJECT_ROOT./src/macros/check_star_schema.sas";
+%include "&PROJECT_ROOT./src/macros/replace_tables.sas";
 %include "&PROJECT_ROOT./src/macros/replace_star_schema.sas";
 %include "&PROJECT_ROOT./src/macros/quantile_linear.sas";
 %include "&PROJECT_ROOT./src/macros/evaluate_predictions.sas";

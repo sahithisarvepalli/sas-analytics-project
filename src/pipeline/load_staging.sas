@@ -8,7 +8,8 @@ Outputs: data/processed/staging/: CLAIM, MEMBER, PROVIDER and MEMBER_CONDITION,
          repeated rows, negative amounts and conflicting details. The paid
          total must match config/datasets.csv.
 Usage:   Runs after ingest_source_files.sas in run_pipeline.sas. The tables are
-         replaced only when every client passes and SAS reported no error.
+         replaced, all at once, only when every client passes and SAS reported
+         no error.
 */
 %include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
 
@@ -50,18 +51,19 @@ Usage:   Runs after ingest_source_files.sas in run_pipeline.sas. The tables are
       message=SAS reported an error (SYSCC=&syscc.)%str(,) so the saved tables were kept.)
     %return;
   %end;
-  data staging.claim;
+  data work.claim;
     set %do i = 1 %to &N_CLIENTS.; work.claim_&&client_id&i. %end; ;
   run;
-  data staging.member;
+  data work.member;
     set %do i = 1 %to &N_CLIENTS.; work.member_&&client_id&i. %end; ;
   run;
-  data staging.provider;
+  data work.provider;
     set %do i = 1 %to &N_CLIENTS.; work.provider_&&client_id&i. %end; ;
   run;
-  data staging.member_condition;
+  data work.member_condition;
     set %do i = 1 %to &N_CLIENTS.; work.cond_&&client_id&i. %end; ;
   run;
+  %replace_tables(in=work, out=staging, tables=claim member provider member_condition)
 %mend load_staging;
 
 %load_staging()
