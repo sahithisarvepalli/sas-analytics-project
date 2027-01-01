@@ -3,7 +3,9 @@ Purpose: Check the star schema before it replaces the last good one.
 Inputs:  WORK.FACT_CLAIMS, DIM_MEMBER, DIM_PROVIDER and DIM_DATE from
          build_star_schema.sas; claims= the staged claims they came from.
 Outputs: WORK.DW_CHECKS: one row per check with its number of failures.
-         Global DW_PROBLEM (blank when every check has 0 failures).
+         Global DW_PROBLEM: blank only when every check ran and found 0
+         failures. A SAS error in the step so far, such as in
+         build_star_schema.sas or here, counts as a failed check.
 Usage:   %check_star_schema(claims=staging.claim)
 */
 %macro check_star_schema(claims=);
@@ -52,4 +54,8 @@ Usage:   %check_star_schema(claims=staging.claim)
       from work.dw_checks
       where failures > 0;
   quit;
+  /* REMEMBER: a check that could not run finds nothing, so its flag must not
+     read as passed. SYSCC is reset when the step starts (run_pipeline.sas). */
+  %if &syscc. > 4 %then
+    %let DW_PROBLEM = SAS reported an error before the checks finished (SYSCC=&syscc.);
 %mend check_star_schema;

@@ -18,7 +18,8 @@ Usage:   Submit ondemand/save_logs.sas, which runs this file and saves its log.
     %include "&PROJECT_ROOT./src/pipeline/&program..sas";
     /* Ends a statement the program left open, or it would swallow the check. */
     ;
-    %fail_on_sas_error(source=&program.)
+    /* A step that already failed has said why; one message is enough. */
+    %if &PIPELINE_STATUS. = OK %then %fail_on_sas_error(source=&program.);
   %end;
   %else %put NOTE: [run_pipeline] Skipped &program.: an earlier step failed.;
 %mend run_step;

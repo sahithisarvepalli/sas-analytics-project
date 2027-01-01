@@ -72,8 +72,8 @@ proc sql noprint;
   select catx(' ', put(month, yymmdd10.), claims) into :MONTHS separated by ' '
     from work.dash_monthly where client_id = 'a';
 quit;
-%expect(case=2 band edges belong to the lower band and age 0 has none, actual=&BANDS.,
-        expected=46-60 blank 60+ 0-18 19-30)
+%expect(case=2 band edges belong to the lower band and age 0 is in the first, actual=&BANDS.,
+        expected=46-60 0-18 61+ 0-18 19-30)
 %expect(case=3 paid-to-billed is a ratio of sums and missing without billing, actual=&RATIOS.,
         expected=False . True 27.50)
 %expect(case=4 network shares add up per client, actual=&SHARES.,

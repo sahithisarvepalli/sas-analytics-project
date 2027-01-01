@@ -53,14 +53,14 @@ The rules are in `src/macros/stage_client.sas`:
 
 - Amounts are rounded to cents row by row, before any total.
 - Ages are worked out on the run date, or on `data_as_of` in `config/datasets.csv`.
-- Without a birth date, it is that date minus the age times 365.25 days. The age is then the days
-  since birth divided by 365, rounded down.
+- Without a birth date, it is that date minus the age times 365.25 days, and the age stays as given.
+  With a birth date, the age is the whole years since the last birthday (`YRDIF` with `'AGE'`).
 - A member or provider with several claims takes the values of the first one. The log counts those
   whose later claims say something else.
 - A repeated claim ID stops the run. `client_a` and `client_b` have no claim IDs, so there SAS cannot tell a
   claim sent twice from two claims that look the same. It keeps both, and the log counts them.
 
-One unusable row stops the run, and the shared tables keep their last good contents. Claim,
+One unusable row or a SAS error stops the run, and the shared tables keep their last good contents. Claim,
 member and provider IDs must be 1 to 15 digits. Letters in front, as in `CLM123`, are dropped when every ID in
 the column has the same ones. The function `parse_id` in `src/macros/define_functions.sas` holds this rule.
 
@@ -70,7 +70,7 @@ the column has the same ones. The function `parse_id` in `src/macros/define_func
 it. The high-cost model reads the staged tables, because it needs the exact age.
 [output-contract.md](output-contract.md) lists every table and column.
 
-- Age bands are 0-18, 19-30, 31-45, 46-60 and 60+. An age of 0 gets a blank band.
+- Age bands are 0-18, 19-30, 31-45, 46-60 and 61+. A newborn, age 0, is in 0-18.
 - Paid-to-billed is the paid total divided by the billed total. It is blank without billed amounts,
   which no Kaggle file here has. It is not a loss ratio, which compares claims with premiums, and no
   source has premiums.
@@ -127,7 +127,8 @@ query.
 | `dw_checks` | Check | Number of failures, always 0 after a good run |
 
 The new tables replace the old ones only when no claim is missing or changed, no key repeats, and
-every claim has its member, provider and date. A failed run keeps the last good tables.
+every claim has its member, provider and date. A failed run keeps the last good tables. A SAS
+error counts as a failed check, even when the query that should have found it returned nothing.
 
 ## The Site
 

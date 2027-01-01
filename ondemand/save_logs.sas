@@ -99,6 +99,10 @@ options nofullstimer;
   options linesize=256;
   proc printto log="&REPO_DIR./results/logs/&program..log" new; run;
   %save_logs_run_info(&program.)
+  /* Each program starts clean. SYSCC keeps the worst code of the session, and
+     check_star_schema.sas fails on it, so one program's error would otherwise
+     fail the checks of the next. Its ERROR lines stay in its own log. */
+  %let syscc = 0;
   %include "&REPO_DIR./&program..sas";
   /* Ends a statement the program left open, or it would swallow PRINTTO. */
   ;
