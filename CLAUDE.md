@@ -47,7 +47,8 @@ raise coverage.
 - Branch from `main`: `feat/`, `fix/`, `refactor/` or `docs/` plus a short topic.
 - Rebase on `main` to update a branch; never merge `main` into it.
 - Commit subjects follow Conventional Commits: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `ci:`.
-  No AI attribution in commits or PRs.
+  PR titles do too: they become the release notes and set the version. No AI attribution in commits
+  or PRs.
 - State what the SAS code does, for example "rounds amounts to cents per row and derives birth date
   from age". Do not refer to `insurance-analytics-project` or "the Python project"; the README
   credits it once.
