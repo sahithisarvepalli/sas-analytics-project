@@ -1,2 +1,2 @@
-claims,train_members,test_members,accuracy_pct,sensitivity_pct,specificity_pct,auc
-558211,110844,27712,71.30,71.24,71.31,0.7769
+verdict,claims,train_members,test_members,sensitivity_pct,specificity_pct,auc
+,558211,110844,27712,71.24,71.31,0.7769

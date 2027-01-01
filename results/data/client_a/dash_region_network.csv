@@ -1,5 +1,5 @@
-member_region,in_network,claims,paid_total
-northeast,True,324,4343668.64
-northwest,True,325,4035711.93
-southeast,True,364,5363689.80
-southwest,True,325,4012754.82
+member_region,claims,paid_total
+northeast,324,4343668.64
+northwest,325,4035711.93
+southeast,364,5363689.80
+southwest,325,4012754.82
