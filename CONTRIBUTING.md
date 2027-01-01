@@ -62,8 +62,7 @@ Merge with **Create a merge commit**. **Squash and merge** would lose the separa
 
 1. In GitHub, open **Actions > Release > Run workflow** on `main`. Leave **bump** on `auto`, or pick
    `patch`, `minor` or `major`. It stops if the last CI run on `main` failed or a draft is open.
-2. Open the draft it links to. The notes list the pull requests merged since the last release, the
-   headline results and the SAS run.
+2. Open the draft it links to. The notes list the pull requests merged since the last release.
 3. Select **Publish release**. That creates the tag.
 
 `cliff.toml` turns pull request titles into the notes and the version:

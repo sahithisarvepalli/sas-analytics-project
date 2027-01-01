@@ -25,6 +25,7 @@ jobs:
       contents: write # create the draft
     env:
       GH_TOKEN: ${{ github.token }}
+      CI_WORKFLOW: validate.yml
       BUMP: ${{ inputs.bump }}
       GIT_CLIFF: git-cliff==2.14.2
     steps:
@@ -36,7 +37,7 @@ jobs:
         run: |
           fail() { echo "::error::$1"; exit 1; }
           [[ "$GITHUB_REF" == refs/heads/main ]] || fail "Run this on main"
-          ci=$(gh run list --workflow validate.yml --branch main --event push --limit 1 \
+          ci=$(gh run list --workflow "$CI_WORKFLOW" --branch main --event push --limit 1 \
             --json status,conclusion --jq '.[0] | .status + " " + .conclusion')
           [[ "$ci" == "completed success" ]] || fail "The last CI run on main is not green: $ci"
           draft=$(gh release list --json tagName,isDraft --jq '[.[] | select(.isDraft).tagName] | join(", ")')
@@ -54,6 +55,5 @@ jobs:
       - name: Draft the release
         run: |
           pipx run "$GIT_CLIFF" --unreleased --tag "$VERSION" --output notes.md
-          { echo; python3 ci/release_notes.py "$VERSION"; } >> notes.md
           url=$(gh release create "$VERSION" --draft --target "$GITHUB_SHA" --title "$VERSION" --notes-file notes.md)
           { echo "**[Review and publish the draft]($url)**"; echo; cat notes.md; } >> "$GITHUB_STEP_SUMMARY"
