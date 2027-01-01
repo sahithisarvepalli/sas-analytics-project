@@ -335,8 +335,13 @@ def model_tab(client: Client) -> str:
         )
     if not row["auc"]:
         return about + note("This client has too few high-cost members for a model.")
-    columns = ["auc", "sensitivity_pct", "specificity_pct", "accuracy_pct"]
-    return about + tiles(client, row, columns) + table(client, [row])
+    if row.get("verdict"):
+        about += note(
+            f"{row['verdict']}: an AUC under 0.6 is too close to guessing to pick members with."
+        )
+    columns = ["auc", "sensitivity_pct", "specificity_pct"]
+    scores = {column: value for column, value in row.items() if column != "verdict"}
+    return about + tiles(client, row, columns) + table(client, [scores])
 
 
 # Each report and the table it needs.

@@ -1,7 +1,8 @@
 /*
 Purpose: Predict which members are in the top 10% by paid total, from age,
          region, network, smoking and chronic conditions, and test it on
-         members the model has not seen.
+         members the model has not seen. The top 10% is worked out on the
+         training members.
 Inputs:  data= one row per member of one client: MEMBER_ID, AGE,
          MEMBER_REGION, IN_NETWORK, SMOKER, CLAIMS, PAID_TOTAL. Members
          without an age are left out. flags= more columns to predict from, each
@@ -55,6 +56,18 @@ Usage:   %fit_high_cost_model(data=work.members, out=work.evaluation)
   proc surveyselect data=work._members out=work._split method=srs samprate=0.2 seed=42
                     outall noprint;
     strata high_cost;
+  run;
+  /* The split is stratified on the cut-off over all members, so both parts get
+     their share of high-cost members. The labels use the training members'
+     cut-off, so test members do not set their own labels. */
+  data work._train_paid;
+    set work._split(keep=paid_total selected);
+    where selected = 0;
+  run;
+  %quantile_linear(data=work._train_paid, var=paid_total, p=0.9)
+  data work._split;
+    set work._split;
+    high_cost = (paid_total > &QUANTILE.);
   run;
 
   /* A region needs 100 training members, about 10 of them high-cost. Smaller
@@ -140,6 +153,6 @@ Usage:   %fit_high_cost_model(data=work.members, out=work.evaluation)
   quit;
   %let MODEL_PROBLEM =;
   proc datasets library=work nolist nowarn;
-    delete _members _split _regions _grouped _class_sizes _train _scored _scores;
+    delete _members _split _train_paid _regions _grouped _class_sizes _train _scored _scores;
   quit;
 %mend fit_high_cost_model;

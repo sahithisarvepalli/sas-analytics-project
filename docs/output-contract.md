@@ -46,13 +46,15 @@ NOTE: [run_pipeline] DONE. All steps passed for RUN_DATE=<date>.
 | `dash_monthly.csv` | `month`, `claims`, `paid_total` | Clients with a service date |
 | `dash_region_network.csv` | `member_region`, `in_network`, `claims`, `paid_total` | Every client, top 10 regions; `in_network` only with network status |
 | `dash_paid_to_billed_region.csv` | `member_region`, `claims`, `billed_total`, `allowed_total`, `paid_total`, `paid_to_billed_pct` | Clients with a billed amount: none now |
-| `model_evaluation.csv` | `claims`, `train_members`, `test_members`, `accuracy_pct`, `sensitivity_pct`, `specificity_pct`, `auc` | Every client, one row |
+| `model_evaluation.csv` | `verdict`, `claims`, `train_members`, `test_members`, `sensitivity_pct`, `specificity_pct`, `auc` | Every client, one row |
 
 The `dash_` files feed the charts, so CI never has to sum anything. The top 10 regions are
 those with the highest paid total.
 
 - `member_avg` is the paid total per member. A member with two conditions counts in both, so the rows of
   `condition_summary.csv` overlap. `All members` is there to compare with.
+- `verdict` is `Close to guessing` when `auc` is under 0.6, and empty otherwise. Accuracy is not
+  published: only 10% of members are high-cost, so flagging nobody is already 90% accurate.
 - `month` is the first day of the month, `YYYY-MM-DD`. `in_network` is `True` or `False`.
 - Totals and percentages have two decimals, averages six, `auc` four. A missing value is an empty field.
 - A group of fewer than 11 members is left out, and so is the next smallest when the total would give the
