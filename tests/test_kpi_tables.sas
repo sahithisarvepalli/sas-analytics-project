@@ -141,7 +141,8 @@ data work.t_groups;
   input client_id member_region in_network claims;
   members = claims;
 run;
-%hide_small_groups(data=work.t_groups, client=a, by=member_region in_network, out=work.t_visible)
+%hide_small_groups(data=work.t_groups, client=a, by=member_region in_network,
+  order_by=descending claims, out=work.t_visible)
 proc sql noprint;
   select catx(' ', member_region, in_network, claims) into :VISIBLE separated by ' '
     from work.t_visible;

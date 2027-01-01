@@ -19,8 +19,6 @@ Usage:   Runs after load_star_schema.sas in run_pipeline.sas. The tables are
 
   %summarize_conditions(claims=dw.fact_claims, conditions=staging.member_condition)
 
-  %make_folders(root=&PROJECT_ROOT., path=data/processed/kpi)
-  libname kpi "&PROJECT_ROOT./data/processed/kpi";
   proc copy in=work out=kpi memtype=data;
     select kpis monthly paid_to_billed network_summary diagnosis_summary
            provider_summary setting_summary condition_summary
@@ -34,6 +32,4 @@ Usage:   Runs after load_star_schema.sas in run_pipeline.sas. The tables are
   run;
 %mend build_kpi_tables;
 
-libname staging "&PROJECT_ROOT./data/processed/staging" access=readonly;
-libname dw "&PROJECT_ROOT./data/processed/dw";
 %build_kpi_tables()

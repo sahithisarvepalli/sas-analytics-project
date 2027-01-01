@@ -3,8 +3,9 @@ Purpose: Leave out the groups that are too small to publish: a count of 1 to 10
          members could point to one person. A member can have many claims, so
          counting claims alone is not enough.
 Inputs:  data= summary table with CLIENT_ID and MEMBERS; client= client_id to
-         keep; by= the columns it is grouped by, outermost first, or blank.
-Outputs: out= the rows that can be published, in the same order
+         keep; by= the columns it is grouped by, outermost first, or blank;
+         order_by= how to sort the result, the same as by= when blank.
+Outputs: out= the rows that can be published, sorted by order_by=
          and without MEMBERS. Globals VISIBLE_ROWS and HIDDEN_ROWS.
 Usage:   %hide_small_groups(data=kpi.monthly, client=client_a, out=work.export,
                             by=month member_region)
@@ -13,19 +14,19 @@ Usage:   %hide_small_groups(data=kpi.monthly, client=client_a, out=work.export,
 /* REMEMBER: hiding one small group is not enough, because the total minus the
    visible groups gives it away. Leave out the next smallest too, until the
    hidden groups together have enough members. */
-%macro hide_small_groups(data=, client=, by=, out=, min_members=11);
+%macro hide_small_groups(data=, client=, by=, order_by=, out=, min_members=11);
   %global VISIBLE_ROWS HIDDEN_ROWS;
   %local depths depth column outer keys match n_rows dsid has_members;
   %let dsid = %sysfunc(open(&data.));
   %let has_members = %sysfunc(varnum(&dsid., members));
   %let dsid = %sysfunc(close(&dsid.));
+  %if %length(&order_by.) = 0 %then %let order_by = &by.;
   %let depths = 0;
   %if %length(&by.) > 0 %then %let depths = %sysfunc(countw(&by.));
 
   data work._visible0;
     set &data.;
     where client_id = "&client.";
-    _order = _n_;
   run;
 
   %let outer = client_id;
@@ -64,9 +65,9 @@ Usage:   %hide_small_groups(data=kpi.monthly, client=client_a, out=work.export,
     %let outer = &outer. &column.;
   %end;
 
-  proc sort data=work._visible&depths. out=&out.(drop=_order
-    %if &has_members. > 0 %then members; );
-    by _order;
+  proc sort data=work._visible&depths. out=&out.
+    %if &has_members. > 0 %then (drop=members); ;
+    by client_id &order_by.;
   run;
   proc sql noprint;
     select count(*) into :n_rows trimmed from work._visible0;

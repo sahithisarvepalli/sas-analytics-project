@@ -170,11 +170,12 @@ run;
 %expect(case=14 a repeated claim ID is refused, actual=&STAGE_PROBLEM.,
   expected=1 claim(s) repeat a claim_id)
 
-/* Row 1 is fine: 120 is the highest age allowed. */
+/* Row 1 is fine: 120 is the highest age allowed. The region in row 3 has 50
+   letters, but the last one is an accented n, which takes two bytes. */
 data _null_;
   file "&TEST_DIR./range.csv";
   length region $ 51;
-  region = repeat('R', 50);
+  region = cats(repeat('R', 48), 'C3B1'x);
   put 'Age,Gender,Date of Admission,Hospital,Billing Amount';
   put '120,Male,2026-12-08,Lee LLC,10';
   put '121,Male,2026-12-09,Lee LLC,10';
@@ -185,7 +186,7 @@ run;
   providers=work.range_provider, as_of=2026-12-08)
 data _null_;
   length expected $ 300;
-  expected = catx(' - ', 'region is over 50 characters in 1 row(s) such as 3',
+  expected = catx(' - ', 'region is over 50 bytes in 1 row(s) such as 3',
     'service_date is after the as-of date in 1 row(s) such as 2',
     'age is not 0 to 120 in 2 row(s) such as 2 3');
   call symputx('ALL_PROBLEMS', expected, 'G');
@@ -217,7 +218,18 @@ quit;
 %stage_client(source=work.mixed_source, claims=work.mixed_claim, members=work.mixed_member,
   providers=work.mixed_provider, as_of=2026-12-08)
 %expect(case=17 IDs that would become the same number are refused, actual=&STAGE_PROBLEM.,
-  expected=an ID has other letters in front in 1 row(s) such as 2)
+  expected=member_id with different letters in front)
+
+/* 12.5 must not become 125, and 16 digits are more than a number holds. */
+data _null_;
+  length raw $ 80 ids $ 200;
+  do raw = 'BENE11001', '007', '12.5', '1E5', '-3', 'A01', '12 3', ' ', '1234567890123456';
+    ids = catx(' ', ids, put(parse_id(raw), 16.));
+  end;
+  call symputx('PARSED_IDS', ids, 'G');
+run;
+%expect(case=22 only digits with letters in front are an ID, actual=&PARSED_IDS.,
+  expected=11001 7 . . . . . . .)
 
 /* Client two has its members in a second file, coded values, and NA for none. */
 data _null_;

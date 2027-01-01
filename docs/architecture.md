@@ -15,7 +15,7 @@ logs and results, checks them and pushes them. The SAS login stays on your compu
 
 | Step | Program | What it does |
 | --- | --- | --- |
-| Settings | `src/pipeline/pipeline_config.sas` | Paths, run date, options; includes the macros |
+| Settings | `src/pipeline/pipeline_config.sas` | Paths, libraries, run date, options; includes the macros |
 | Run | `src/pipeline/run_pipeline.sas` | Runs the steps in order; skips the rest after a failed check or any SAS error |
 | 1 | `src/pipeline/fetch_kaggle_data.sas` | Downloads, unzips and checks each file in `config/source_files.csv` |
 | 2 | `src/pipeline/ingest_source_files.sas` | Reads each CSV into the common columns through `config/column_map.csv`, joins a members file, and turns codes into labels |
@@ -30,7 +30,8 @@ logs and results, checks them and pushes them. The SAS login stays on your compu
 
 1. A file already in `data/raw/<client_id>/` is checked, not downloaded again.
 2. Otherwise SAS asks Kaggle for the zip without a login. If Kaggle refuses, it uses
-   `kaggle.json` from the SAS OnDemand home folder.
+   `kaggle.json` from the SAS OnDemand home folder. While Kaggle is busy (HTTP 429 or 5xx), each
+   request is tried up to three times, with and without the login.
 3. Kaggle answers with a redirect to a storage server. The program follows it by hand and sends
    the login to Kaggle only.
 4. The file must be a zip, hold the named CSVs, and match the row count and SHA-256 in
@@ -60,8 +61,8 @@ The rules are in `src/macros/stage_client.sas`:
   claim sent twice from two claims that look the same. It keeps both, and the log counts them.
 
 One unusable row stops the run, and the shared tables keep their last good contents. Claim,
-member and provider IDs must be numbers. Letters in front, as in `CLM123`, are dropped when every ID in
-the column has the same ones.
+member and provider IDs must be 1 to 15 digits. Letters in front, as in `CLM123`, are dropped when every ID in
+the column has the same ones. The function `parse_id` in `src/macros/define_functions.sas` holds this rule.
 
 ## The KPI Tables
 

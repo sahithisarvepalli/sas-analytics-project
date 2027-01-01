@@ -15,8 +15,6 @@ Usage:   Runs after load_staging.sas in run_pipeline.sas. The tables are
     providers=staging.provider, as_of=&RUN_DATE.)
   %check_star_schema(claims=staging.claim)
 
-  %make_folders(root=&PROJECT_ROOT., path=data/processed/dw)
-  libname dw "&PROJECT_ROOT./data/processed/dw";
   %replace_star_schema(out=dw)
   %if %length(&DW_PROBLEM.) > 0 %then %do;
     %pipeline_fail(source=load_star_schema, message=&DW_PROBLEM..)
@@ -33,5 +31,4 @@ Usage:   Runs after load_staging.sas in run_pipeline.sas. The tables are
   %put NOTE: [load_star_schema] PASS all clients: &counts.;
 %mend load_star_schema;
 
-libname staging "&PROJECT_ROOT./data/processed/staging";
 %load_star_schema()

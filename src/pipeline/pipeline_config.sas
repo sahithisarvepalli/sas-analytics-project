@@ -1,10 +1,11 @@
 /*
 Purpose: The one settings file. Sets PROJECT_ROOT, the run date, folders and
-         options, and loads the shared macros.
+         options, and loads the shared macros and functions.
 Inputs:  PROJECT_ROOT environment variable (set by ondemand/save_logs.sas and
          ondemand/check_setup.sas).
 Outputs: Global macro variables PROJECT_ROOT, RUN_DATE, FORCE_DOWNLOAD,
          PIPELINE_DEBUG, KAGGLE_LOGIN_FILE, RAW_DIR and PIPELINE_STATUS.
+         Libraries STAGING, DW and KPI.
 Usage:   Every pipeline program includes this file first. To change a setting
          for one session, submit it before the pipeline, for example:
            %let RUN_DATE = 2026-12-08;
@@ -46,6 +47,8 @@ Usage:   Every pipeline program includes this file first. To change a setting
 %include "&PROJECT_ROOT./src/macros/pipeline_fail.sas";
 %include "&PROJECT_ROOT./src/macros/fail_on_sas_error.sas";
 %include "&PROJECT_ROOT./src/macros/make_folders.sas";
+%include "&PROJECT_ROOT./src/macros/assign_libraries.sas";
+%include "&PROJECT_ROOT./src/macros/define_functions.sas";
 %include "&PROJECT_ROOT./src/macros/read_kaggle_login.sas";
 %include "&PROJECT_ROOT./src/macros/download_file.sas";
 %include "&PROJECT_ROOT./src/macros/extract_from_zip.sas";
@@ -88,5 +91,7 @@ Usage:   Every pipeline program includes this file first. To change a setting
     %pipeline_fail(source=pipeline_config, message=RUN_DATE is not a real date.);
 %mend set_pipeline_options;
 %set_pipeline_options()
+%assign_libraries(root=&PROJECT_ROOT.)
+%define_functions()
 
 %put NOTE: [pipeline_config] PROJECT_ROOT=&PROJECT_ROOT. RUN_DATE=&RUN_DATE. status=&PIPELINE_STATUS.;
