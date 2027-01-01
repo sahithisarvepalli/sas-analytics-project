@@ -5,8 +5,8 @@ Inputs:  data/processed/dw/ from load_star_schema.sas, and MEMBER_CONDITION in
 Outputs: data/processed/kpi/: the tables of src/macros/summarize_claims.sas
          and summarize_conditions.sas, and one NOTE per client with its totals.
 Usage:   Runs after load_star_schema.sas in run_pipeline.sas. The tables are
-         replaced only when they add up to the claims in the fact table and SAS
-         reported no error. The conditions overlap, so they are not part of the
+         replaced, all at once, only when they add up to the claims in the fact
+         table and SAS reported no error. The conditions overlap, so they are not part of the
          sum check.
 */
 %include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
@@ -26,12 +26,11 @@ Usage:   Runs after load_star_schema.sas in run_pipeline.sas. The tables are
       message=SAS reported an error (SYSCC=&syscc.)%str(,) so the saved tables were kept.)
     %return;
   %end;
-  proc copy in=work out=kpi memtype=data;
-    select kpis monthly paid_to_billed network_summary diagnosis_summary
+  %replace_tables(in=work, out=kpi,
+    tables=kpis monthly paid_to_billed network_summary diagnosis_summary
            provider_summary setting_summary condition_summary
-           dash_headline dash_monthly dash_region_network dash_paid_to_billed_region;
-  run;
-  quit;
+           dash_headline dash_monthly dash_region_network dash_paid_to_billed_region)
+  %if &PIPELINE_STATUS. ne OK %then %return;
 
   data _null_;
     set kpi.dash_headline;

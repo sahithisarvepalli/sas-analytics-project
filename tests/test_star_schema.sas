@@ -1,9 +1,12 @@
 /*
 Purpose: Test the star schema where it can go wrong: shared IDs, leap years,
-         old claims, broken and repeated keys, and checks cut short by an error.
+         old claims, broken and repeated keys, checks cut short by an error, and
+         an error while the saved tables are replaced.
 Inputs:  src/macros/, through pipeline_config.sas. Makes its own tables.
 Outputs: One "NOTE: [test_star_schema] PASS" line per case, or an ERROR line
-         with FAIL. Saves tables only in a folder under WORK.
+         with FAIL. Saves tables only in a folder under WORK. Case 9 causes one
+         error on purpose:
+         EXPECT-LOG: 1 ERROR SAS reported an error (SYSCC=1012) while writing to t_saved
 Usage:   %save_log(tests/test_star_schema) in ondemand/save_logs.sas.
 */
 %include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
@@ -108,3 +111,20 @@ run;
 %let NAMES_ERROR = %eval(%index(%superq(DW_PROBLEM), %str(SYSCC=1012)) > 0);
 %expect(case=8 a SAS error fails the checks even when they count no failures,
   actual=&NAMES_ERROR., expected=1)
+
+/* The tables in WORK are good, so only the error can stop the swap. */
+proc sql noprint;
+  select count(*) into :SAVED_BEFORE trimmed from t_saved.fact_claims;
+quit;
+%let syscc = 1012;
+%replace_tables(in=work, out=t_saved, tables=fact_claims dim_date)
+%let syscc = 0;
+%let SWAP_STATUS = &PIPELINE_STATUS.;
+%let PIPELINE_STATUS = OK;
+proc sql noprint;
+  select count(*) into :SAVED_AFTER trimmed from t_saved.fact_claims;
+  select count(*) into :LEFT_OVER trimmed from dictionary.tables
+    where libname = 'T_SAVED' and memname like '_NEW_%';
+quit;
+%expect(case=9 an error while writing keeps every saved table and no half-written copy,
+  actual=&SWAP_STATUS. &LEFT_OVER. %eval(&SAVED_AFTER. = &SAVED_BEFORE.), expected=FAILED 0 1)

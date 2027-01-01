@@ -20,6 +20,7 @@ Usage:   Runs after load_staging.sas in run_pipeline.sas. The tables are
     %pipeline_fail(source=load_star_schema, message=&DW_PROBLEM..)
     %return;
   %end;
+  %if &PIPELINE_STATUS. ne OK %then %return;
 
   proc sql noprint;
     select count(*) into :n_claims trimmed from dw.fact_claims;
