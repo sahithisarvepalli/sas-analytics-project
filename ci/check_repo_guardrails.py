@@ -8,11 +8,13 @@ import subprocess
 import sys
 from pathlib import Path
 
+COLUMN_MAP = "config/column_map.csv"
+SOURCE_FILES = "config/source_files.csv"
 # Only the files every run starts from. A new program or guide does not belong here.
 REQUIRED_PATHS = [
-    "config/column_map.csv",
+    COLUMN_MAP,
     "config/datasets.csv",
-    "config/source_files.csv",
+    SOURCE_FILES,
     "config/value_map.csv",
     "ondemand/save_logs.sas",
     "src/pipeline/pipeline_config.sas",
@@ -75,12 +77,12 @@ def tracked_files(root: Path) -> list[str]:
 def supplied_columns(root: Path) -> dict[str, set[str]]:
     """The common columns each client's files really have, from config/."""
     supplied: dict[str, set[str]] = {}
-    with (root / "config/column_map.csv").open(newline="", encoding="utf-8") as f:
+    with (root / COLUMN_MAP).open(newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             if row["client_id"] != "*" and row["source_column"]:
                 supplied.setdefault(row["client_id"], set()).add(row["target_column"])
     # Files split by setting give the place of service without a column.
-    with (root / "config/source_files.csv").open(newline="", encoding="utf-8") as f:
+    with (root / SOURCE_FILES).open(newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             if row.get("place_of_service"):
                 supplied.setdefault(row["client_id"], set()).add("place_of_service")
@@ -113,10 +115,20 @@ def result_problems(name: str, path: Path) -> list[str]:
         ]
 
 
+def committed_result_problems(
+    name: str, path: Path, supplied: dict[str, set[str]] | None
+) -> list[str]:
+    """Problems of one committed result file; defaults are checked when config/ is there."""
+    problems = result_problems(name, path)
+    if supplied is not None:
+        problems += default_problems(name, path, supplied.get(Path(name).parts[2], set()))
+    return problems
+
+
 def check(root: Path = Path("."), required: list[str] | None = None) -> list[str]:
     paths = REQUIRED_PATHS if required is None else required
     problems = [f"missing required path: {p}" for p in paths if not (root / p).exists()]
-    config = [root / "config/column_map.csv", root / "config/source_files.csv"]
+    config = [root / COLUMN_MAP, root / SOURCE_FILES]
     supplied = supplied_columns(root) if all(p.is_file() for p in config) else None
     for name in tracked_files(root):
         path = root / name
@@ -125,10 +137,7 @@ def check(root: Path = Path("."), required: list[str] | None = None) -> list[str
         elif path.suffix.lower() in DATA_SUFFIXES and not DATA_FOLDERS.fullmatch(name):
             problems.append(f"{name}: data files belong in data/, which is never committed")
         elif name.startswith("results/data/") and path.is_file():
-            problems.extend(result_problems(name, path))
-            if supplied is not None:
-                client = Path(name).parts[2]
-                problems.extend(default_problems(name, path, supplied.get(client, set())))
+            problems.extend(committed_result_problems(name, path, supplied))
         if path.name in LOGIN_FILES:
             problems.append(f"{name}: a login file must not be committed")
         if path.is_file():
