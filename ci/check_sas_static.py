@@ -27,6 +27,8 @@ RISKY_EXECUTION_PATTERNS = {
 
 
 BLOCK_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)
+# SAS stops on a macro, variable or table name over 32 characters.
+LONG_NAME = re.compile(r"\b[A-Za-z_]\w{32,}")
 
 
 def macro_file_violations(root: Path = Path(".")) -> list[str]:
@@ -84,6 +86,9 @@ def main() -> int:
         for label, pattern in RISKY_EXECUTION_PATTERNS.items():
             if pattern.search(text):
                 violations.append(f"{path}: risky shell execution pattern found ({label})")
+
+        for name in sorted(set(LONG_NAME.findall(BLOCK_COMMENT.sub("", text)))):
+            violations.append(f"{path}: {name} has {len(name)} characters, SAS allows 32")
 
     violations.extend(hardcoded_path_violations(sas_files))
     violations.extend(macro_file_violations())

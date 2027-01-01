@@ -19,12 +19,12 @@ Usage:   Runs after score_high_cost_members.sas in run_pipeline.sas.
          order_paid_to_billed order_network_summary order_diagnosis_summary
          order_provider_summary order_setting_summary order_condition_summary
          order_dash_headline order_dash_monthly order_dash_region_network
-         order_dash_paid_to_billed_region order_model_evaluation subject_kpis
-         subject_monthly subject_paid_to_billed subject_network_summary
-         subject_diagnosis_summary subject_provider_summary subject_setting_summary
-         subject_condition_summary subject_dash_headline subject_dash_monthly
-         subject_dash_region_network subject_dash_paid_to_billed_region
-         subject_model_evaluation;
+         order_dash_paid_to_billed_region order_model_evaluation about_kpis
+         about_monthly about_paid_to_billed about_network_summary
+         about_diagnosis_summary about_provider_summary about_setting_summary
+         about_condition_summary about_dash_headline about_dash_monthly
+         about_dash_region_network about_dash_paid_to_billed_region
+         about_model_evaluation;
   /* What each table is grouped by, outermost first. The others have one row. */
   %let by_kpis = member_region in_network age_band;
   %let by_monthly = month member_region in_network;
@@ -47,14 +47,14 @@ Usage:   Runs after score_high_cost_members.sas in run_pipeline.sas.
   %let order_dash_paid_to_billed_region = descending paid_total member_region;
   /* What a table is about. Without it in the client's files there is nothing to
      publish, so the table is not written. */
-  %let subject_monthly = month;
-  %let subject_dash_monthly = month;
-  %let subject_paid_to_billed = paid_to_billed_pct;
-  %let subject_dash_paid_to_billed_region = paid_to_billed_pct;
-  %let subject_network_summary = in_network;
-  %let subject_diagnosis_summary = diagnosis_code;
-  %let subject_provider_summary = provider_id;
-  %let subject_setting_summary = place_of_service;
+  %let about_monthly = month;
+  %let about_dash_monthly = month;
+  %let about_paid_to_billed = paid_to_billed_pct;
+  %let about_dash_paid_to_billed_region = paid_to_billed_pct;
+  %let about_network_summary = in_network;
+  %let about_diagnosis_summary = diagnosis_code;
+  %let about_provider_summary = provider_id;
+  %let about_setting_summary = place_of_service;
 
   %read_config()
   %do i = 1 %to &N_CLIENTS.;
@@ -76,9 +76,9 @@ Usage:   Runs after score_high_cost_members.sas in run_pipeline.sas.
         %put NOTE: [export_results] &file. leaves out &HIDDEN_ROWS. row(s) to protect small groups.;
       /* A default such as Z00 or in network is not data, so it is never published. */
       %find_default_columns(data=work.export_rows, client=&&client_id&i.)
-      %if %length(&DEFAULT_COLUMNS.) > 0 and %length(&&subject_&table.) > 0 %then %do;
-        %if %sysfunc(findw(&DEFAULT_COLUMNS., &&subject_&table.)) > 0 %then %do;
-          %put NOTE: [export_results] &file. is not written: the source has no &&subject_&table..;
+      %if %length(&DEFAULT_COLUMNS.) > 0 and %length(&&about_&table.) > 0 %then %do;
+        %if %sysfunc(findw(&DEFAULT_COLUMNS., &&about_&table.)) > 0 %then %do;
+          %put NOTE: [export_results] &file. is not written: the source has no &&about_&table..;
           %let VISIBLE_ROWS = 0;
         %end;
       %end;
