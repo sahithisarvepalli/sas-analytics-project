@@ -29,6 +29,21 @@ RESULT_COLUMN = re.compile(
     r"|train_members|test_members|auc"
 )
 MIN_CLAIMS = 11  # CMS cell size suppression policy: never publish a count of 1 to 10
+# The common column in config/column_map.csv that each result column is made from. When a client's
+# files lack it, the column holds only a default such as Z00 or in network, which is not data.
+# src/macros/find_default_columns.sas leaves the same columns out.
+MADE_FROM = {
+    "month": "service_date",
+    "in_network": "in_network",
+    "utilization_pct": "in_network",
+    "diagnosis_code": "diagnosis_code",
+    "provider_id": "provider_id",
+    "place_of_service": "place_of_service",
+    "billed_total": "billed_amount",
+    "paid_to_billed_pct": "billed_amount",
+    "allowed_total": "allowed_amount",
+    "allowed_ratio_pct": "allowed_amount",
+}
 LOGIN_FILES = {"kaggle.json", ".authinfo", "_authinfo", "sascfg_personal.py"}
 SECRET_PATTERNS = {
     "Kaggle token": re.compile(r"KGAT_[0-9A-Za-z]{16,}"),
@@ -57,6 +72,31 @@ def tracked_files(root: Path) -> list[str]:
     return sorted({name for name in out.stdout.split("\0") if name})
 
 
+def supplied_columns(root: Path) -> dict[str, set[str]]:
+    """The common columns each client's files really have, from config/."""
+    supplied: dict[str, set[str]] = {}
+    with (root / "config/column_map.csv").open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["client_id"] != "*" and row["source_column"]:
+                supplied.setdefault(row["client_id"], set()).add(row["target_column"])
+    # Files split by setting give the place of service without a column.
+    with (root / "config/source_files.csv").open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row.get("place_of_service"):
+                supplied.setdefault(row["client_id"], set()).add("place_of_service")
+    return supplied
+
+
+def default_problems(name: str, path: Path, supplied: set[str]) -> list[str]:
+    """Columns of a result file that hold only a default, because the client's files lack them."""
+    with path.open(newline="", encoding="utf-8", errors="replace") as f:
+        header = next(csv.reader(f), [])
+    made_up = [c for c in header if c in MADE_FROM and MADE_FROM[c] not in supplied]
+    if not made_up:
+        return []
+    return [f"{name}: holds only a default, the source has no data for: {', '.join(made_up)}"]
+
+
 def result_problems(name: str, path: Path) -> list[str]:
     """Columns that are not totals of a group, and groups small enough to reveal a claim."""
     with path.open(newline="", encoding="utf-8", errors="replace") as f:
@@ -76,6 +116,8 @@ def result_problems(name: str, path: Path) -> list[str]:
 def check(root: Path = Path("."), required: list[str] | None = None) -> list[str]:
     paths = REQUIRED_PATHS if required is None else required
     problems = [f"missing required path: {p}" for p in paths if not (root / p).exists()]
+    config = [root / "config/column_map.csv", root / "config/source_files.csv"]
+    supplied = supplied_columns(root) if all(p.is_file() for p in config) else None
     for name in tracked_files(root):
         path = root / name
         if name.startswith("data/"):
@@ -84,6 +126,9 @@ def check(root: Path = Path("."), required: list[str] | None = None) -> list[str
             problems.append(f"{name}: data files belong in data/, which is never committed")
         elif name.startswith("results/data/") and path.is_file():
             problems.extend(result_problems(name, path))
+            if supplied is not None:
+                client = Path(name).parts[2]
+                problems.extend(default_problems(name, path, supplied.get(client, set())))
         if path.name in LOGIN_FILES:
             problems.append(f"{name}: a login file must not be committed")
         if path.is_file():

@@ -5,7 +5,8 @@ Inputs:  data/processed/kpi/ from build_kpi_tables.sas and
 Outputs: results/data/<client_id>/<table>.csv, and one OUTPUT line per file
          with its rows and SHA-256, which CI compares with the file. Groups
          of fewer than 11 members are left out; a table with nothing else in it
-         is not written.
+         is not written. A column that holds only a default value, because the
+         client's files lack it, is left out, and so is a table about one.
 Usage:   Runs after score_high_cost_members.sas in run_pipeline.sas.
 */
 %include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
@@ -18,7 +19,12 @@ Usage:   Runs after score_high_cost_members.sas in run_pipeline.sas.
          order_paid_to_billed order_network_summary order_diagnosis_summary
          order_provider_summary order_setting_summary order_condition_summary
          order_dash_headline order_dash_monthly order_dash_region_network
-         order_dash_paid_to_billed_region order_model_evaluation;
+         order_dash_paid_to_billed_region order_model_evaluation subject_kpis
+         subject_monthly subject_paid_to_billed subject_network_summary
+         subject_diagnosis_summary subject_provider_summary subject_setting_summary
+         subject_condition_summary subject_dash_headline subject_dash_monthly
+         subject_dash_region_network subject_dash_paid_to_billed_region
+         subject_model_evaluation;
   /* What each table is grouped by, outermost first. The others have one row. */
   %let by_kpis = member_region in_network age_band;
   %let by_monthly = month member_region in_network;
@@ -39,6 +45,16 @@ Usage:   Runs after score_high_cost_members.sas in run_pipeline.sas.
   %let order_setting_summary = descending paid_total place_of_service;
   %let order_condition_summary = descending member_avg condition;
   %let order_dash_paid_to_billed_region = descending paid_total member_region;
+  /* What a table is about. Without it in the client's files there is nothing to
+     publish, so the table is not written. */
+  %let subject_monthly = month;
+  %let subject_dash_monthly = month;
+  %let subject_paid_to_billed = paid_to_billed_pct;
+  %let subject_dash_paid_to_billed_region = paid_to_billed_pct;
+  %let subject_network_summary = in_network;
+  %let subject_diagnosis_summary = diagnosis_code;
+  %let subject_provider_summary = provider_id;
+  %let subject_setting_summary = place_of_service;
 
   %read_config()
   %do i = 1 %to &N_CLIENTS.;
@@ -58,6 +74,19 @@ Usage:   Runs after score_high_cost_members.sas in run_pipeline.sas.
         order_by=&&order_&table., out=work.export_rows)
       %if &HIDDEN_ROWS. > 0 %then
         %put NOTE: [export_results] &file. leaves out &HIDDEN_ROWS. row(s) to protect small groups.;
+      /* A default such as Z00 or in network is not data, so it is never published. */
+      %find_default_columns(data=work.export_rows, client=&&client_id&i.)
+      %if %length(&DEFAULT_COLUMNS.) > 0 and %length(&&subject_&table.) > 0 %then %do;
+        %if %sysfunc(findw(&DEFAULT_COLUMNS., &&subject_&table.)) > 0 %then %do;
+          %put NOTE: [export_results] &file. is not written: the source has no &&subject_&table..;
+          %let VISIBLE_ROWS = 0;
+        %end;
+      %end;
+      %if &VISIBLE_ROWS. > 0 and %length(&DEFAULT_COLUMNS.) > 0 %then %do;
+        data work.export_rows;
+          set work.export_rows(drop=&DEFAULT_COLUMNS.);
+        run;
+      %end;
       %if &VISIBLE_ROWS. > 0 %then %do;
         %write_csv(data=work.export_rows, client=&&client_id&i., path=&PROJECT_ROOT./&file.)
         /* Read the file back for its rows and SHA-256. */
