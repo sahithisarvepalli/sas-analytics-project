@@ -112,10 +112,11 @@ run;
 %expect(case=8 a SAS error fails the checks even when they count no failures,
   actual=&NAMES_ERROR., expected=1)
 
-/* The tables in WORK are good, so only the error can stop the swap. */
-proc sql noprint;
-  select count(*) into :SAVED_BEFORE trimmed from t_saved.fact_claims;
-quit;
+/* WORK has one claim and the saved table two, so the count shows which is there.
+   The tables in WORK are good, so only the error can stop the swap. */
+data work.fact_claims;
+  set work.fact_claims(obs=1);
+run;
 %let syscc = 1012;
 %replace_tables(in=work, out=t_saved, tables=fact_claims dim_date)
 %let syscc = 0;
@@ -127,4 +128,13 @@ proc sql noprint;
     where libname = 'T_SAVED' and memname like '_NEW_%';
 quit;
 %expect(case=9 an error while writing keeps every saved table and no half-written copy,
-  actual=&SWAP_STATUS. &LEFT_OVER. %eval(&SAVED_AFTER. = &SAVED_BEFORE.), expected=FAILED 0 1)
+  actual=&SWAP_STATUS. &LEFT_OVER. &SAVED_AFTER., expected=FAILED 0 2)
+
+%replace_tables(in=work, out=t_saved, tables=fact_claims dim_date)
+proc sql noprint;
+  select count(*) into :SAVED_AFTER trimmed from t_saved.fact_claims;
+  select count(*) into :LEFT_OVER trimmed from dictionary.tables
+    where libname = 'T_SAVED' and memname like '_NEW_%';
+quit;
+%expect(case=10 a good run replaces tables that are already saved,
+  actual=&PIPELINE_STATUS. &LEFT_OVER. &SAVED_AFTER., expected=OK 0 1)

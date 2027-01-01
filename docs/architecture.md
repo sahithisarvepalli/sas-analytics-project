@@ -94,7 +94,8 @@ network, smoking and chronic conditions.
 - A region needs 100 training members. Smaller ones are grouped as `Other`, or join the largest
   region when that group is too small as well.
 - A column with one value is left out. The log lists the columns used.
-- A client with fewer than 55 high-cost members gets no model and blank scores.
+- A client with fewer than 55 high-cost members, or fewer than 11 among its test members, gets no model and
+  blank scores.
 
 Read the scores together. Calling nobody high-cost is already 90% accurate, so look at sensitivity,
 the share of high-cost members found, and AUC, where 0.5 is guessing and 1 is perfect. Predictions

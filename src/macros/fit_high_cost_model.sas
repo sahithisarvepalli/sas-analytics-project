@@ -69,6 +69,15 @@ Usage:   %fit_high_cost_model(data=work.members, out=work.evaluation)
     set work._split;
     high_cost = (paid_total > &QUANTILE.);
   run;
+  /* The training cut-off can be above the one that sized the split, so count
+     the high-cost test members again. */
+  proc sql noprint;
+    select sum(high_cost) into :n_high trimmed from work._split where selected = 1;
+  quit;
+  %if &n_high. < 11 %then %do;
+    %let MODEL_PROBLEM = only &n_high. high-cost members to test on and the scores need 11;
+    %return;
+  %end;
 
   /* A region needs 100 training members, about 10 of them high-cost. Smaller
      ones share the group Other, because client_b has far more hospitals than a

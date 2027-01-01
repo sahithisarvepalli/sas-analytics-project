@@ -25,32 +25,6 @@ LOG = ROOT / "results/logs/src/pipeline/run_pipeline.log"
 Row = dict[str, str]
 MAX_BARS = 20
 
-# The common column in config/column_map.csv that each result column is made from. When a client's
-# file has no such column, the result holds only the default value and is not a finding.
-MADE_FROM = {
-    "month": "service_date",
-    "in_network": "in_network",
-    "utilization_pct": "in_network",
-    "diagnosis_code": "diagnosis_code",
-    "provider_id": "provider_id",
-    "place_of_service": "place_of_service",
-    "billed_total": "billed_amount",
-    "paid_to_billed_pct": "billed_amount",
-    "allowed_total": "allowed_amount",
-    "allowed_ratio_pct": "allowed_amount",
-}
-# What a table is about. Without that column in the client's file, there is nothing to show.
-SUBJECT = {
-    "monthly": "month",
-    "dash_monthly": "month",
-    "paid_to_billed": "paid_to_billed_pct",
-    "dash_paid_to_billed_region": "paid_to_billed_pct",
-    "network_summary": "in_network",
-    "diagnosis_summary": "diagnosis_code",
-    "provider_summary": "provider_id",
-    "setting_summary": "place_of_service",
-}
-
 
 def read_csv(path: Path) -> list[Row]:
     if not path.is_file():
@@ -100,16 +74,9 @@ class Client:
         self.amount = row["amount_name"] or source["paid_amount"].replace("_", " ").lower()
         self.note = row["data_note"]
 
-    def has(self, column: str) -> bool:
-        """False when a result column holds only a default value."""
-        return column not in MADE_FROM or MADE_FROM[column] in self.source
-
     def rows(self, table: str) -> list[Row]:
-        """The rows of a result file, without the columns that hold only a default value."""
-        if table in SUBJECT and not self.has(SUBJECT[table]):
-            return []
-        rows = read_csv(RESULTS / self.id / f"{table}.csv")
-        return [{c: v for c, v in row.items() if self.has(c)} for row in rows]
+        """The rows of a result file. SAS writes none for data the client's file lacks."""
+        return read_csv(RESULTS / self.id / f"{table}.csv")
 
     def heading(self, column: str) -> str:
         if column == "member_region":
@@ -418,10 +385,6 @@ def main() -> int:
     shutil.rmtree(site, ignore_errors=True)
     site.mkdir()
     column_map = read_csv(ROOT / "config/column_map.csv")
-    # Files split by setting give the place of service without a column.
-    split = {
-        r["client_id"] for r in read_csv(ROOT / "config/source_files.csv") if r["place_of_service"]
-    }
     run = escape(sas_run())
     cards = ""
     for row in read_csv(ROOT / "config/datasets.csv"):
@@ -430,8 +393,6 @@ def main() -> int:
             for r in column_map
             if r["client_id"] == row["client_id"] and r["source_column"]
         }
-        if row["client_id"] in split:
-            source["place_of_service"] = "place of service"
         client = Client(row, source)
         folder = site / client.id
         folder.mkdir()
